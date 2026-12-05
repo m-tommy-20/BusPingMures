@@ -626,6 +626,10 @@ Working and building (`net10.0-android`):
   keeps the last direction while the bus is stopped, and refreshes every 10 s.
 - Watch names: a user-typed name is shown on the cards; auto-generated names
   are not repeated under the line/direction title.
+- Commute (v1, direct trips only): nearest/picked boarding stop, live options
+  ranked by arrival, review-and-start, heads-up boarding prompt with an
+  "I'm on board" action, ongoing stops-to-destination notification, destination
+  alerts, and an OSM/Leaflet stop picker for both ends. Localisation is deferred.
 - Background watching lives in Settings; the foreground notification is
   static (Android requires it for a foreground service) and no longer updates
   on every poll. The developer section can hide itself again, gates the

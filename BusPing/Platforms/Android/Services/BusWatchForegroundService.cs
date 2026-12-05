@@ -68,6 +68,7 @@ public sealed class BusWatchForegroundService : Service
             var services = IPlatformApplication.Current?.Services;
             var engine = services?.GetService<IAlertEngine>();
             var settings = services?.GetService<ISettingsService>();
+            var commute = services?.GetService<ICommuteService>();
 
             if (engine is null)
             {
@@ -82,6 +83,12 @@ public sealed class BusWatchForegroundService : Service
                 try
                 {
                     await engine.TickAsync(cancellationToken);
+
+                    if (commute?.Active is not null)
+                    {
+                        await commute.TickAsync(cancellationToken);
+                    }
+
                     delay = TimeSpan.FromSeconds(settings?.Current.PollSeconds ?? 10);
                 }
                 catch (System.OperationCanceledException)

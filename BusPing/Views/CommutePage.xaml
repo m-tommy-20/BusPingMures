@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BusPing.Views.CommutePage"
+    x:Name="Root"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:components="clr-namespace:BusPing.Components"
+    Title="Commute">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}"
+                             Spacing="{StaticResource SpaceLg}">
+
+            <!-- Active commute -->
+            <VerticalStackLayout Spacing="{StaticResource SpaceLg}"
+                                 IsVisible="{Binding IsActive}">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceSm}">
+                        <Label Text="{Binding ActiveTitle}" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding ActiveStatus}"
+                               FontFamily="{StaticResource FontSemibold}"
+                               FontSize="{StaticResource FontXl}"
+                               TextColor="{StaticResource AccentGreenDark}" />
+                        <Label Text="{Binding ActiveDetail}" Style="{StaticResource Caption}" />
+                        <Label Text="{Binding ActiveWalk}" Style="{StaticResource Caption}" />
+                        <HorizontalStackLayout Spacing="{StaticResource SpaceSm}" Margin="0,8,0,0">
+                            <Button Text="I'm on board"
+                                    IsVisible="{Binding IsWaiting}"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding ConfirmBoardingCommand}" />
+                            <Button Text="Cancel commute"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CancelCommuteCommand}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="The destination countdown continues in the notification while the screen is off."
+                       Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+
+            <!-- Planner -->
+            <VerticalStackLayout Spacing="{StaticResource SpaceLg}"
+                                 IsVisible="{Binding IsPlanning}">
+
+                <components:SectionHeader Title="From" />
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
+                    <Entry Grid.Column="0"
+                           Placeholder="e.g. Piața Trandafirilor"
+                           Text="{Binding FromText}" />
+                    <Button Grid.Column="1"
+                            Text="📍"
+                            FontSize="18"
+                            Padding="12,8"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding OpenFromMapCommand}" />
+                </Grid>
+
+                <Label Text="Location unavailable — search for your boarding stop."
+                       IsVisible="{Binding ShowNoNearest}"
+                       Style="{StaticResource Caption}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding NearestStops}"
+                                     Spacing="{StaticResource SpaceXs}"
+                                     IsVisible="{Binding ShowNearest}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Padding="12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.SelectNearestCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="1">
+                                    <Label Text="{Binding Stop.Name}"
+                                           FontFamily="{StaticResource FontSemibold}"
+                                           FontSize="{StaticResource FontSm}" />
+                                    <Label Text="{Binding Detail}" Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding FromResults}"
+                                     Spacing="{StaticResource SpaceXs}"
+                                     IsVisible="{Binding ShowFromResults}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Padding="12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.SelectFromResultCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Stop.Name}"
+                                       FontFamily="{StaticResource FontSemibold}"
+                                       FontSize="{StaticResource FontSm}" />
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <components:SectionHeader Title="To" />
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
+                    <Entry Grid.Column="0"
+                           Placeholder="e.g. Shopping City"
+                           Text="{Binding ToText}" />
+                    <Button Grid.Column="1"
+                            Text="📍"
+                            FontSize="18"
+                            Padding="12,8"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding OpenToMapCommand}" />
+                </Grid>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ToResults}"
+                                     Spacing="{StaticResource SpaceXs}"
+                                     IsVisible="{Binding ShowToResults}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Padding="12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.SelectToResultCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Stop.Name}"
+                                       FontFamily="{StaticResource FontSemibold}"
+                                       FontSize="{StaticResource FontSm}" />
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasOptions}">
+                    <Label Grid.Column="0" Text="Departures" Style="{StaticResource SectionTitle}" />
+                    <Button Grid.Column="1"
+                            Text="Refresh"
+                            FontSize="11"
+                            Padding="10,4"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding RefreshOptionsCommand}" />
+                </Grid>
+
+                <ActivityIndicator IsRunning="{Binding IsLoadingOptions}"
+                                   IsVisible="{Binding IsLoadingOptions}"
+                                   HorizontalOptions="Start" />
+
+                <Label Text="No direct bus found for that pair right now."
+                       IsVisible="{Binding ShowNoOptions}"
+                       Style="{StaticResource Caption}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Options}"
+                                     Spacing="{StaticResource SpaceSm}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Padding="12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.SelectOptionCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding DirectionTitle}"
+                                           FontFamily="{StaticResource FontSemibold}"
+                                           FontSize="{StaticResource FontSm}" />
+                                    <Label Text="{Binding TimingText}" Style="{StaticResource Body}" />
+                                    <Label Text="{Binding DestinationText}" Style="{StaticResource Caption}" />
+                                    <HorizontalStackLayout Spacing="{StaticResource SpaceSm}">
+                                        <Label Text="{Binding WalkText}" Style="{StaticResource Caption}" />
+                                        <Label Text="{Binding ArrivalText}" Style="{StaticResource Caption}" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource Card}"
+                        IsVisible="{Binding ShowReview}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceSm}">
+                        <Label Text="{Binding SelectedOption.DirectionTitle}"
+                               Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding SelectedOption.BoardingStop.Name, StringFormat='Board at {0}'}"
+                               Style="{StaticResource Body}" />
+                        <Label Text="{Binding SelectedOption.DestinationText}"
+                               Style="{StaticResource Body}" />
+                        <Label Text="{Binding SelectedOption.TimingText}"
+                               Style="{StaticResource Caption}" />
+                        <Label Text="{Binding SelectedOption.WalkText}"
+                               Style="{StaticResource Caption}" />
+                        <Button Text="Start commute"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding StartCommuteCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="{Binding StatusMessage}"
+                       IsVisible="{Binding HasError}"
+                       TextColor="{StaticResource Danger}"
+                       Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

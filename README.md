@@ -19,6 +19,7 @@ close to yours.
 | Tab | What it does |
 |---|---|
 | **Dashboard** | Schedule/live status, per-watch live card (matched bus, ETA, next departure); pull to refresh or updates every minute |
+| **Commute** | Direct A→B planner: nearest/picked boarding stop, live bus options, active trip with boarding prompt, onboard stop countdown and destination alerts |
 | **Routes** | Search lines, switch direction, inspect the stop timeline |
 | **Watches** | List, create, edit, delete and enable/disable watch rules |
 | **Alerts** | Fired alerts with filters/summary: per-day counts, average ETA. Reached through the hidden developer section: tap **About** ten times in Settings, then **Alert history**. |

@@ -28,6 +28,9 @@ public static class MauiProgram
         builder.Services.AddSingleton<IEtaService, EtaService>();
         builder.Services.AddSingleton<IWatchScheduleSynchronizer, WatchScheduleSynchronizer>();
         builder.Services.AddSingleton<IGtfsRefreshScheduler, GtfsRefreshScheduler>();
+        builder.Services.AddSingleton<ICommuteService, CommuteService>();
+        builder.Services.AddSingleton<ICommuteNotifier, BusPing.Services.Android.AndroidCommuteNotifier>();
+        builder.Services.AddSingleton<ILocationProvider, BusPing.Services.Android.AndroidLocationProvider>();
         builder.Services.AddSingleton<IWatchScheduler, BusPing.Services.Android.AndroidWatchScheduler>();
         builder.Services.AddSingleton<IBatteryOptimizationService, BusPing.Services.Android.AndroidBatteryOptimizationService>();
         builder.Services.AddSingleton<IAlertEngine, AlertEngine>();
@@ -42,6 +45,7 @@ public static class MauiProgram
         builder.Services.AddTransient<SettingsViewModel>();
         builder.Services.AddTransient<WatchEditorViewModel>();
         builder.Services.AddTransient<BatteryHelpViewModel>();
+        builder.Services.AddTransient<CommuteViewModel>();
 
         // Pages and the shell.
         builder.Services.AddTransient<DashboardPage>();
@@ -52,6 +56,8 @@ public static class MauiProgram
         builder.Services.AddTransient<WatchEditorPage>();
         builder.Services.AddTransient<EditWatchPage>();
         builder.Services.AddTransient<BatteryHelpPage>();
+        builder.Services.AddTransient<CommutePage>();
+        builder.Services.AddTransient<StopMapPage>();
         builder.Services.AddSingleton<AppShell>();
 
 #if DEBUG
