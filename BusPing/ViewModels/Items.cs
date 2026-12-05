@@ -375,6 +375,31 @@ public sealed partial class RouteDepartureItem : ObservableObject
     }
 }
 
+/// <summary>A commute suggestion with its own inline expansion state.</summary>
+public sealed partial class CommuteOptionItem : ObservableObject
+{
+    public CommuteOptionItem(CommuteOption option)
+    {
+        Option = option;
+    }
+
+    public CommuteOption Option { get; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Chevron))]
+    private bool _isExpanded;
+
+    public string DirectionTitle => Option.DirectionTitle;
+    public string TimingText => Option.TimingText;
+    public string DestinationText => Option.DestinationText;
+    public string WalkText => Option.WalkText;
+    public string WalkDetailText => Option.WalkDetailText;
+    public string ArrivalText => Option.ArrivalText;
+    public string BoardingText => $"Board at {Option.BoardingStop.Name}";
+    public string RideText => $"{Option.RideMinutes} min ride";
+    public string Chevron => IsExpanded ? "▴" : "▾";
+}
+
 /// <summary>Live position summary for a route's vehicles.</summary>
 public sealed class CurrentLocationItem
 {

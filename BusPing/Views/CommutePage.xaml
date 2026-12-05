@@ -159,43 +159,45 @@
                             <Border Style="{StaticResource Card}" Padding="12">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer
-                                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.SelectOptionCommand}"
+                                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.ToggleOptionCommand}"
                                         CommandParameter="{Binding .}" />
                                 </Border.GestureRecognizers>
                                 <VerticalStackLayout Spacing="2">
-                                    <Label Text="{Binding DirectionTitle}"
-                                           FontFamily="{StaticResource FontSemibold}"
-                                           FontSize="{StaticResource FontSm}" />
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding DirectionTitle}"
+                                               FontFamily="{StaticResource FontSemibold}"
+                                               FontSize="{StaticResource FontSm}" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Chevron}"
+                                               Style="{StaticResource Caption}" />
+                                    </Grid>
                                     <Label Text="{Binding TimingText}" Style="{StaticResource Body}" />
                                     <Label Text="{Binding DestinationText}" Style="{StaticResource Caption}" />
                                     <HorizontalStackLayout Spacing="{StaticResource SpaceSm}">
                                         <Label Text="{Binding WalkText}" Style="{StaticResource Caption}" />
                                         <Label Text="{Binding ArrivalText}" Style="{StaticResource Caption}" />
                                     </HorizontalStackLayout>
+
+                                    <VerticalStackLayout Spacing="{StaticResource SpaceSm}"
+                                                         IsVisible="{Binding IsExpanded}"
+                                                         Margin="0,8,0,0">
+                                        <BoxView Style="{StaticResource Divider}"
+                                                 Margin="0,0,0,4" />
+                                        <Label Text="{Binding BoardingText}" Style="{StaticResource Body}" />
+                                        <Label Text="{Binding WalkDetailText}" Style="{StaticResource Caption}" />
+                                        <Label Text="{Binding RideText}" Style="{StaticResource Caption}" />
+                                        <Label Text="{Binding ArrivalText}" Style="{StaticResource Caption}" />
+                                        <Button Text="Start commute"
+                                                Style="{StaticResource PrimaryButton}"
+                                                Command="{Binding Source={x:Reference Root}, Path=BindingContext.StartCommuteCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout>
                                 </VerticalStackLayout>
                             </Border>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
-
-                <Border Style="{StaticResource Card}"
-                        IsVisible="{Binding ShowReview}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceSm}">
-                        <Label Text="{Binding SelectedOption.DirectionTitle}"
-                               Style="{StaticResource CardTitle}" />
-                        <Label Text="{Binding SelectedOption.BoardingStop.Name, StringFormat='Board at {0}'}"
-                               Style="{StaticResource Body}" />
-                        <Label Text="{Binding SelectedOption.DestinationText}"
-                               Style="{StaticResource Body}" />
-                        <Label Text="{Binding SelectedOption.TimingText}"
-                               Style="{StaticResource Caption}" />
-                        <Label Text="{Binding SelectedOption.WalkText}"
-                               Style="{StaticResource Caption}" />
-                        <Button Text="Start commute"
-                                Style="{StaticResource PrimaryButton}"
-                                Command="{Binding StartCommuteCommand}" />
-                    </VerticalStackLayout>
-                </Border>
 
                 <Label Text="{Binding StatusMessage}"
                        IsVisible="{Binding HasError}"

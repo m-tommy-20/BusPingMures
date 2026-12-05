@@ -57,9 +57,6 @@ public sealed partial class CommuteViewModel : BaseViewModel
     private Stop? _selectedTo;
 
     [ObservableProperty]
-    private CommuteOption? _selectedOption;
-
-    [ObservableProperty]
     private bool _hasLocation;
 
     [ObservableProperty]
@@ -89,7 +86,7 @@ public sealed partial class CommuteViewModel : BaseViewModel
     public ObservableCollection<StopChoiceItem> NearestStops { get; } = [];
     public ObservableCollection<StopChoiceItem> FromResults { get; } = [];
     public ObservableCollection<StopChoiceItem> ToResults { get; } = [];
-    public ObservableCollection<CommuteOption> Options { get; } = [];
+    public ObservableCollection<CommuteOptionItem> Options { get; } = [];
 
     public bool ShowNearest => HasLocation && NearestStops.Count > 0 && FromResults.Count == 0;
     public bool ShowNoNearest => !HasLocation && FromResults.Count == 0;
@@ -97,15 +94,12 @@ public sealed partial class CommuteViewModel : BaseViewModel
     public bool ShowToResults => ToResults.Count > 0;
     public bool HasOptions => Options.Count > 0;
     public bool ShowNoOptions => SelectedFrom is not null && SelectedTo is not null && !IsLoadingOptions && Options.Count == 0;
-    public bool ShowReview => SelectedOption is not null;
 
     public bool IsPlanning => !IsActive;
 
     partial void OnIsActiveChanged(bool value) => OnPropertyChanged(nameof(IsPlanning));
 
     partial void OnHasLocationChanged(bool value) => NotifyPlanState();
-
-    partial void OnSelectedOptionChanged(CommuteOption? value) => NotifyPlanState();
 
     partial void OnIsLoadingOptionsChanged(bool value) => NotifyPlanState();
 
@@ -195,6 +189,7 @@ public sealed partial class CommuteViewModel : BaseViewModel
 
         SelectedFrom = null;
         FromResults.Clear();
+        Options.Clear();
 
         var query = SearchText.Fold(value);
         if (query.Length < 2)
@@ -224,7 +219,6 @@ public sealed partial class CommuteViewModel : BaseViewModel
         SelectedTo = null;
         ToResults.Clear();
         Options.Clear();
-        SelectedOption = null;
 
         var query = SearchText.Fold(value);
         if (query.Length < 2)
@@ -300,7 +294,6 @@ public sealed partial class CommuteViewModel : BaseViewModel
             from.Id == to.Id)
         {
             Options.Clear();
-            SelectedOption = null;
             NotifyPlanState();
             return;
         }
@@ -310,8 +303,10 @@ public sealed partial class CommuteViewModel : BaseViewModel
 
         try
         {
+            // -1 means the walking distance cannot be measured because the
+            // user denied location or picked a stop without an origin fix.
             var meters = _originPoint is null
-                ? 0
+                ? -1
                 : Geo.DistanceMeters(from, new VehiclePosition
                 {
                     VehicleId = "origin",
@@ -323,10 +318,9 @@ public sealed partial class CommuteViewModel : BaseViewModel
             Options.Clear();
             foreach (var option in options)
             {
-                Options.Add(option);
+                Options.Add(new CommuteOptionItem(option));
             }
 
-            SelectedOption = null;
             HasError = false;
         }
         catch (Exception ex)
@@ -342,24 +336,35 @@ public sealed partial class CommuteViewModel : BaseViewModel
     }
 
     [RelayCommand]
-    private void SelectOption(CommuteOption? option)
+    private void ToggleOption(CommuteOptionItem? item)
     {
-        SelectedOption = option;
-        NotifyPlanState();
-    }
-
-    [RelayCommand]
-    private async Task StartCommuteAsync()
-    {
-        if (SelectedOption is null)
+        if (item is null)
         {
             return;
         }
 
-        await _commute.StartAsync(SelectedOption);
+        var expand = !item.IsExpanded;
+        foreach (var option in Options)
+        {
+            option.IsExpanded = false;
+        }
+
+        item.IsExpanded = expand;
+    }
+
+    [RelayCommand]
+    private async Task StartCommuteAsync(CommuteOptionItem? item)
+    {
+        if (item is null)
+        {
+            return;
+        }
+
+        // Start the service first so the ongoing commute notification can take
+        // over the foreground-service notification immediately.
         await _host.StartAsync();
+        await _commute.StartAsync(item.Option);
         Options.Clear();
-        SelectedOption = null;
         UpdateActiveState();
     }
 
@@ -378,7 +383,7 @@ public sealed partial class CommuteViewModel : BaseViewModel
     {
         await _commute.CancelAsync();
         UpdateActiveState();
-        NotifyPlanState();
+        await LoadOptionsAsync();
     }
 
     [RelayCommand]
@@ -437,9 +442,11 @@ public sealed partial class CommuteViewModel : BaseViewModel
         ActiveDetail = $"Board at {active.BoardingStopName} · get off at {active.DestinationStopName}";
 
         var walkMinutes = (int)Math.Ceiling(active.BoardingWalkMeters / 66.7);
-        ActiveWalk = active.BoardingWalkMeters > 5
-            ? $"~{Math.Max(1, walkMinutes)} min walk to the stop ({active.BoardingWalkMeters:0} m)"
-            : "You are at the boarding stop";
+        ActiveWalk = active.BoardingWalkMeters < 0
+            ? "Walk time unavailable"
+            : active.BoardingWalkMeters > 5
+                ? $"~{Math.Max(1, walkMinutes)} min walk to the stop ({active.BoardingWalkMeters:0} m)"
+                : "You are at the boarding stop";
 
         if (active.State == CommuteState.Waiting)
         {
@@ -469,6 +476,5 @@ public sealed partial class CommuteViewModel : BaseViewModel
         OnPropertyChanged(nameof(ShowToResults));
         OnPropertyChanged(nameof(HasOptions));
         OnPropertyChanged(nameof(ShowNoOptions));
-        OnPropertyChanged(nameof(ShowReview));
     }
 }

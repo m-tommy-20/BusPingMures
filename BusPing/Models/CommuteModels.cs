@@ -68,7 +68,10 @@ public sealed record CommuteOption(
     bool IsLive,
     DateTimeOffset ArrivalAt)
 {
-    public int WalkMinutes => (int)Math.Ceiling(WalkMeters / 66.7); // 4 km/h
+    /// <summary>Walking time at 4 km/h; 0 when the distance is unknown.</summary>
+    public int WalkMinutes => WalkMeters < 0
+        ? 0
+        : (int)Math.Ceiling(WalkMeters / 66.7);
 
     public int RideMinutes =>
         Math.Max(1, (int)Math.Round((DestinationArrivalSeconds - BoardingDepartureSeconds) / 60.0));
@@ -79,9 +82,17 @@ public sealed record CommuteOption(
         ? $"Line {RouteShortName}"
         : $"Line {RouteShortName} → {Headsign}";
 
-    public string WalkText => WalkMinutes <= 1
-        ? "at the stop"
-        : $"~{WalkMinutes} min walk";
+    public string WalkText => WalkMeters < 0
+        ? "walk time unavailable"
+        : WalkMeters <= 5
+            ? "at the stop"
+            : $"~{WalkMinutes} min walk";
+
+    public string WalkDetailText => WalkMeters < 0
+        ? "Walk time unavailable"
+        : WalkMeters <= 5
+            ? "You are at the stop"
+            : $"~{WalkMinutes} min walk ({WalkMeters:0} m)";
 
     public string TimingText => IsLive
         ? $"Bus in {Math.Max(0, LiveEtaMinutes ?? 0):0} min · {RideMinutes} min ride"

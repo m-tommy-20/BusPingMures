@@ -14,36 +14,21 @@ namespace BusPing.Services.Android;
 
 public sealed class AndroidCommuteNotifier : ICommuteNotifier
 {
-    public const string ActiveChannelId = "commute_active";
-
     private const int BusSoonId = 2001;
     private const int BoardingPromptId = 2002;
     private const int DestinationSoonId = 2003;
     private const int ArrivedId = 2004;
-    private const int OnboardId = 3000;
 
-    public static void EnsureChannel()
-    {
-        if (Build.VERSION.SdkInt < BuildVersionCodes.O)
-        {
-            return;
-        }
+    // Onboard notifications used a separate ongoing notification before v47;
+    // keep cancelling the old id so upgrades do not leave a ghost behind.
+    private const int LegacyOnboardId = 3000;
 
-        var context = global::Android.App.Application.Context;
-        var manager = (NotificationManager?)context.GetSystemService(Context.NotificationService);
-        if (manager is null)
-        {
-            return;
-        }
-
-        var channel = new NotificationChannel(
-            ActiveChannelId, "Active commute", NotificationImportance.Low)
-        {
-            Description = "Stops remaining during an active commute",
-        };
-        channel.SetShowBadge(false);
-        manager.CreateNotificationChannel(channel);
-    }
+    /// <summary>
+    /// The foreground-service notification doubles as the active-commute
+    /// notification. While a trip is active its title/text show the commute
+    /// instead of the generic "Watching your saved buses" line.
+    /// </summary>
+    private const int OngoingId = AndroidNotificationService.ServiceNotificationId;
 
     public Task ShowBusSoonAsync(
         ActiveCommute trip, double minutes, CancellationToken cancellationToken = default)
@@ -52,7 +37,6 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
             BusSoonId,
             $"Line {trip.RouteShortName} in {Math.Max(0, minutes):0} min",
             $"Bus is approaching {trip.BoardingStopName}.",
-            highPriority: true,
             trip);
         return Task.CompletedTask;
     }
@@ -84,29 +68,34 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
         return Task.CompletedTask;
     }
 
+    public Task UpdateWaitingAsync(
+        ActiveCommute trip, double? minutes, CancellationToken cancellationToken = default)
+    {
+        var bus = minutes is { } value
+            ? $"Bus in {Math.Max(0, value):0} min"
+            : "Locating bus…";
+
+        var text = trip.BoardingWalkMeters switch
+        {
+            < 0 => bus,
+            <= 5 => $"At the stop · {bus}",
+            _ => $"~{WalkMinutes(trip.BoardingWalkMeters)} min walk " +
+                 $"({trip.BoardingWalkMeters:0} m) · {bus}",
+        };
+
+        UpdateOngoing(trip, text);
+        return Task.CompletedTask;
+    }
+
     public Task UpdateOnboardAsync(
         ActiveCommute trip,
         int stopsRemaining,
         double? minutes,
         CancellationToken cancellationToken = default)
     {
-        EnsureChannel();
-
-        var context = global::Android.App.Application.Context;
         var stops = Math.Max(0, stopsRemaining);
         var eta = minutes is { } value ? $" · {Math.Max(0, value):0} min" : string.Empty;
-
-        var builder = new NotificationCompat.Builder(context, ActiveChannelId)
-            .SetSmallIcon(Resource.Drawable.ic_bus_notification)
-            .SetContentTitle($"Line {trip.RouteShortName} to {trip.DestinationStopName}")
-            .SetContentText($"{stops} stop{(stops == 1 ? string.Empty : "s")} remaining{eta}")
-            .SetOngoing(true)
-            .SetOnlyAlertOnce(true)
-            .SetSilent(true)
-            .SetPriority(NotificationCompat.PriorityLow)
-            .SetContentIntent(OpenApp(context, trip));
-
-        NotificationManagerCompat.From(context).Notify(OnboardId, builder.Build());
+        UpdateOngoing(trip, $"{stops} stop{(stops == 1 ? string.Empty : "s")} remaining{eta}");
         return Task.CompletedTask;
     }
 
@@ -117,7 +106,6 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
             DestinationSoonId,
             $"{Math.Max(1, stopsRemaining)} stops to {trip.DestinationStopName}",
             "Get ready to get off.",
-            highPriority: true,
             trip);
         return Task.CompletedTask;
     }
@@ -128,7 +116,6 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
             ArrivedId,
             $"You've arrived at {trip.DestinationStopName}",
             $"Line {trip.RouteShortName} reached your stop.",
-            highPriority: true,
             trip);
         return Task.CompletedTask;
     }
@@ -140,13 +127,43 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
         manager.Cancel(BusSoonId);
         manager.Cancel(BoardingPromptId);
         manager.Cancel(DestinationSoonId);
-        manager.Cancel(OnboardId);
-        manager.Cancel(ArrivedId);
+        manager.Cancel(LegacyOnboardId);
+
+        // Hand the ongoing notification back to the foreground service. If the
+        // service is no longer running there is nothing to keep showing.
+        if (BusWatchForegroundService.IsRunning)
+        {
+            var generic = AndroidNotificationService.BuildServiceNotification(
+                context, "Watching your saved buses");
+            manager.Notify(AndroidNotificationService.ServiceNotificationId, generic);
+        }
+        else
+        {
+            manager.Cancel(AndroidNotificationService.ServiceNotificationId);
+        }
+
         return Task.CompletedTask;
     }
 
-    private static void Show(
-        int id, string title, string text, bool highPriority, ActiveCommute trip)
+    private static void UpdateOngoing(ActiveCommute trip, string text)
+    {
+        var context = global::Android.App.Application.Context;
+
+        var builder = new NotificationCompat.Builder(context, AndroidNotificationService.ServiceChannelId)
+            .SetSmallIcon(Resource.Drawable.ic_bus_notification)
+            .SetContentTitle($"Line {trip.RouteShortName} → {trip.DestinationStopName}")
+            .SetContentText(text)
+            .SetStyle(new NotificationCompat.BigTextStyle().BigText(text))
+            .SetOngoing(true)
+            .SetOnlyAlertOnce(true)
+            .SetSilent(true)
+            .SetPriority(NotificationCompat.PriorityLow)
+            .SetContentIntent(OpenApp(context, trip));
+
+        NotificationManagerCompat.From(context).Notify(OngoingId, builder.Build());
+    }
+
+    private static void Show(int id, string title, string text, ActiveCommute trip)
     {
         var context = global::Android.App.Application.Context;
 
@@ -157,20 +174,20 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
             return;
         }
 
-        var channel = highPriority
-            ? AndroidNotificationService.AlertChannelId
-            : ActiveChannelId;
-
-        var builder = new NotificationCompat.Builder(context, channel)
+        var builder = new NotificationCompat.Builder(context, AndroidNotificationService.AlertChannelId)
             .SetSmallIcon(Resource.Drawable.ic_bus_notification)
             .SetContentTitle(title)
             .SetContentText(text)
-            .SetPriority(highPriority ? NotificationCompat.PriorityHigh : NotificationCompat.PriorityLow)
+            .SetStyle(new NotificationCompat.BigTextStyle().BigText(text))
+            .SetPriority(NotificationCompat.PriorityHigh)
             .SetAutoCancel(true)
             .SetContentIntent(OpenApp(context, trip));
 
         NotificationManagerCompat.From(context).Notify(id, builder.Build());
     }
+
+    private static int WalkMinutes(double meters) =>
+        meters < 0 ? 0 : (int)Math.Ceiling(meters / 66.7); // 4 km/h
 
     private static PendingIntent OpenApp(Context context, ActiveCommute trip)
     {

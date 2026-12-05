@@ -39,6 +39,13 @@ public interface ICommuteNotifier
     /// <summary>Heads-up with an "I'm on board" action.</summary>
     Task ShowBoardingPromptAsync(ActiveCommute trip, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Updates the always-on foreground notification while the user is waiting:
+    /// walk to the stop and live bus ETA.
+    /// </summary>
+    Task UpdateWaitingAsync(
+        ActiveCommute trip, double? minutes, CancellationToken cancellationToken = default);
+
     Task UpdateOnboardAsync(
         ActiveCommute trip, int stopsRemaining, double? minutes, CancellationToken cancellationToken = default);
 

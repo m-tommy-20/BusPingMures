@@ -11,7 +11,7 @@ public partial class AppShell : Shell
 
         var tabs = new TabBar();
         tabs.Items.Add(CreateTab("Dashboard", "tab_home.png", services.GetRequiredService<DashboardPage>));
-        tabs.Items.Add(CreateTab("Commute", "tab_commute.png", services.GetRequiredService<CommutePage>));
+        tabs.Items.Add(CreateTab("Commute", "tab_map.png", services.GetRequiredService<CommutePage>));
         tabs.Items.Add(CreateTab("Routes", "tab_routes.png", services.GetRequiredService<RoutesPage>));
         tabs.Items.Add(CreateTab("Watches", "tab_watches.png", services.GetRequiredService<WatchesPage>));
         tabs.Items.Add(CreateTab("Settings", "tab_settings.png", services.GetRequiredService<SettingsPage>));

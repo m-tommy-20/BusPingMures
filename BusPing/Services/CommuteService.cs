@@ -208,8 +208,21 @@ public sealed class CommuteService : ICommuteService
             }
         }
 
-        options.AddRange(scheduled.Values);
-        return options
+        // Live matching is not always exact: a delayed vehicle can map to the
+        // same scheduled trip that the fallback also lists. Collapse those on
+        // the trip's boarding call, always keeping the live entry.
+        var unique = new Dictionary<string, CommuteOption>(StringComparer.Ordinal);
+        foreach (var option in options)
+        {
+            unique.TryAdd(OptionKey(option), option);
+        }
+
+        foreach (var option in scheduled.Values)
+        {
+            unique.TryAdd(OptionKey(option), option);
+        }
+
+        return unique.Values
             .OrderBy(o => o.ArrivalAt)
             .Take(20)
             .ToList();
@@ -244,6 +257,7 @@ public sealed class CommuteService : ICommuteService
         Status = null;
         await _notifier.ClearAsync(cancellationToken);
         await PersistAsync(cancellationToken);
+        await _notifier.UpdateWaitingAsync(Active!, null, cancellationToken);
         _logger.LogInformation(
             "Commute started: line {Line} {From} -> {To}",
             option.RouteShortName, option.BoardingStop.Name, option.DestinationStop.Name);
@@ -323,6 +337,7 @@ public sealed class CommuteService : ICommuteService
                 var eta = _eta.Compute(data, vehicle, trip, boarding, DateTimeOffset.Now, true);
                 if (eta is null)
                 {
+                    await _notifier.UpdateWaitingAsync(active, null, cancellationToken);
                     Status = new CommuteStatus(active, null, null, true);
                     Changed?.Invoke(this, EventArgs.Empty);
                     return;
@@ -330,6 +345,7 @@ public sealed class CommuteService : ICommuteService
 
                 if (eta.HasPassed)
                 {
+                    await _notifier.UpdateWaitingAsync(active, null, cancellationToken);
                     Status = new CommuteStatus(active, null, null, true);
                     Changed?.Invoke(this, EventArgs.Empty);
                     return;
@@ -350,6 +366,7 @@ public sealed class CommuteService : ICommuteService
                     await PersistAsync(cancellationToken);
                 }
 
+                await _notifier.UpdateWaitingAsync(active, eta.Minutes, cancellationToken);
                 Status = new CommuteStatus(active, null, eta.Minutes, false);
                 Changed?.Invoke(this, EventArgs.Empty);
                 return;
@@ -512,8 +529,11 @@ public sealed class CommuteService : ICommuteService
         return -1;
     }
 
+    private static string OptionKey(CommuteOption option) =>
+        $"{option.RouteId}|{option.DirectionId}|{option.BoardingStop.Id}|{option.BoardingDepartureSeconds}";
+
     private static int WalkMinutes(double meters) =>
-        (int)Math.Ceiling(meters / 66.7); // 4 km/h
+        meters < 0 ? 0 : (int)Math.Ceiling(meters / 66.7); // 4 km/h
 
     private Task PersistAsync(CancellationToken cancellationToken) =>
         Active is null ? Task.CompletedTask : JsonStore.WriteAsync(StorePath, Active, cancellationToken);
