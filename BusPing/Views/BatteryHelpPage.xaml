@@ -3,7 +3,8 @@
     x:Class="BusPing.Views.BatteryHelpPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Battery guidance">
+    xmlns:loc="clr-namespace:BusPing.Localization"
+    Title="{loc:Tr Battery_Title}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20,20" Spacing="14">
@@ -17,46 +18,46 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Button Text="Allow background activity"
+            <Button Text="{loc:Tr Battery_Allow}"
                     Command="{Binding RequestExemptionCommand}" />
-            <Label Text="Opens the system dialog that exempts BusPing from battery optimisation."
+            <Label Text="{loc:Tr Battery_AllowHint}"
                    FontSize="11"
                    Opacity="0.6" />
 
             <HorizontalStackLayout Spacing="10">
-                <Button Text="Check again"
+                <Button Text="{loc:Tr Battery_CheckAgain}"
                         FontSize="12"
                         Padding="10,6"
                         Command="{Binding CheckAgainCommand}" />
-                <Button Text="Open app settings"
+                <Button Text="{loc:Tr Battery_OpenSettings}"
                         FontSize="12"
                         Padding="10,6"
                         Command="{Binding OpenSettingsCommand}" />
             </HorizontalStackLayout>
 
             <BoxView HeightRequest="1" Opacity="0.15" />
-            <Label Text="Manufacturer notes" FontSize="16" FontAttributes="Bold" />
+            <Label Text="{loc:Tr Battery_ManufacturerNotes}" FontSize="16" FontAttributes="Bold" />
 
-            <Label Text="Xiaomi / POCO / Redmi (MIUI, HyperOS)"
+            <Label Text="{loc:Tr Battery_XiaomiTitle}"
                    FontSize="13" FontAttributes="Bold" />
             <Label FontSize="12" Opacity="0.8"
-                   Text="Settings → Apps → Manage apps → BusPing → Autostart: on. Then Battery saver → No restrictions. Also lock BusPing in the recent-apps list." />
+                   Text="{loc:Tr Battery_XiaomiText}" />
 
-            <Label Text="Samsung (One UI)" FontSize="13" FontAttributes="Bold" />
+            <Label Text="{loc:Tr Battery_SamsungTitle}" FontSize="13" FontAttributes="Bold" />
             <Label FontSize="12" Opacity="0.8"
-                   Text="Settings → Battery → Background usage limits → remove BusPing from Sleeping apps and Deep sleeping apps." />
+                   Text="{loc:Tr Battery_SamsungText}" />
 
-            <Label Text="Huawei / Honor" FontSize="13" FontAttributes="Bold" />
+            <Label Text="{loc:Tr Battery_HuaweiTitle}" FontSize="13" FontAttributes="Bold" />
             <Label FontSize="12" Opacity="0.8"
-                   Text="Settings → Battery → App launch → BusPing → Manage manually: enable Auto-launch, Secondary launch and Run in background." />
+                   Text="{loc:Tr Battery_HuaweiText}" />
 
-            <Label Text="OnePlus / OPPO / Realme" FontSize="13" FontAttributes="Bold" />
+            <Label Text="{loc:Tr Battery_OnePlusTitle}" FontSize="13" FontAttributes="Bold" />
             <Label FontSize="12" Opacity="0.8"
-                   Text="Settings → Battery → Battery optimisation → BusPing → Don't optimise. Allow auto-launch in the app's battery settings." />
+                   Text="{loc:Tr Battery_OnePlusText}" />
 
             <BoxView HeightRequest="1" Opacity="0.15" />
             <Label FontSize="12" Opacity="0.7"
-                   Text="The ongoing 'BusPing is watching' notification is required by Android for background location-style work. Do not hide it: without it the system may stop the watcher." />
+                   Text="{loc:Tr Battery_Notice}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

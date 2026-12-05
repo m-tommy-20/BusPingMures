@@ -5,7 +5,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:components="clr-namespace:BusPing.Components"
-    Title="Commute">
+    xmlns:loc="clr-namespace:BusPing.Localization"
+    Title="{loc:Tr Commute_Title}">
 
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}"
@@ -24,17 +25,17 @@
                         <Label Text="{Binding ActiveDetail}" Style="{StaticResource Caption}" />
                         <Label Text="{Binding ActiveWalk}" Style="{StaticResource Caption}" />
                         <HorizontalStackLayout Spacing="{StaticResource SpaceSm}" Margin="0,8,0,0">
-                            <Button Text="I'm on board"
+                            <Button Text="{loc:Tr Commute_OnBoard}"
                                     IsVisible="{Binding IsWaiting}"
                                     Style="{StaticResource PrimaryButton}"
                                     Command="{Binding ConfirmBoardingCommand}" />
-                            <Button Text="Cancel commute"
+                            <Button Text="{loc:Tr Commute_Cancel}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding CancelCommuteCommand}" />
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                 </Border>
-                <Label Text="The destination countdown continues in the notification while the screen is off."
+                <Label Text="{loc:Tr Commute_CountdownHint}"
                        Style="{StaticResource Caption}" />
             </VerticalStackLayout>
 
@@ -42,11 +43,11 @@
             <VerticalStackLayout Spacing="{StaticResource SpaceLg}"
                                  IsVisible="{Binding IsPlanning}">
 
-                <components:SectionHeader Title="From" />
+                <components:SectionHeader Title="{loc:Tr Commute_From}" />
 
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
                     <Entry Grid.Column="0"
-                           Placeholder="e.g. Piața Trandafirilor"
+                           Placeholder="{loc:Tr Commute_FromPlaceholder}"
                            Text="{Binding FromText}" />
                     <Button Grid.Column="1"
                             Text="📍"
@@ -56,7 +57,7 @@
                             Command="{Binding OpenFromMapCommand}" />
                 </Grid>
 
-                <Label Text="Location unavailable — search for your boarding stop."
+                <Label Text="{loc:Tr Commute_LocationUnavailable}"
                        IsVisible="{Binding ShowNoNearest}"
                        Style="{StaticResource Caption}" />
 
@@ -101,11 +102,11 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
 
-                <components:SectionHeader Title="To" />
+                <components:SectionHeader Title="{loc:Tr Commute_To}" />
 
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
                     <Entry Grid.Column="0"
-                           Placeholder="e.g. Shopping City"
+                           Placeholder="{loc:Tr Commute_ToPlaceholder}"
                            Text="{Binding ToText}" />
                     <Button Grid.Column="1"
                             Text="📍"
@@ -135,9 +136,9 @@
                 </VerticalStackLayout>
 
                 <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasOptions}">
-                    <Label Grid.Column="0" Text="Departures" Style="{StaticResource SectionTitle}" />
+                    <Label Grid.Column="0" Text="{loc:Tr Commute_Departures}" Style="{StaticResource SectionTitle}" />
                     <Button Grid.Column="1"
-                            Text="Refresh"
+                            Text="{loc:Tr Common_Refresh}"
                             FontSize="11"
                             Padding="10,4"
                             Style="{StaticResource GhostButton}"
@@ -148,7 +149,7 @@
                                    IsVisible="{Binding IsLoadingOptions}"
                                    HorizontalOptions="Start" />
 
-                <Label Text="No direct bus found for that pair right now."
+                <Label Text="{loc:Tr Commute_NoDirect}"
                        IsVisible="{Binding ShowNoOptions}"
                        Style="{StaticResource Caption}" />
 
@@ -188,7 +189,7 @@
                                         <Label Text="{Binding WalkDetailText}" Style="{StaticResource Caption}" />
                                         <Label Text="{Binding RideText}" Style="{StaticResource Caption}" />
                                         <Label Text="{Binding ArrivalText}" Style="{StaticResource Caption}" />
-                                        <Button Text="Start commute"
+                                        <Button Text="{loc:Tr Commute_Start}"
                                                 Style="{StaticResource PrimaryButton}"
                                                 Command="{Binding Source={x:Reference Root}, Path=BindingContext.StartCommuteCommand}"
                                                 CommandParameter="{Binding .}" />

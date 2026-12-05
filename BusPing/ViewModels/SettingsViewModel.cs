@@ -1,3 +1,4 @@
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -38,16 +39,29 @@ public sealed partial class SettingsViewModel : BaseViewModel
         _pollSeconds = current.PollSeconds;
         _defaultLeadMinutes = current.DefaultLeadMinutes;
         _soundEnabled = current.SoundEnabled;
+
+        _themeOptions = [Loc.T("Settings_FollowSystem"), Loc.T("Settings_Light"), Loc.T("Settings_Dark")];
+        _languageOptions = Loc.Codes.Select(Loc.DisplayName).ToArray();
+        var languageIndex = Array.IndexOf(Loc.Codes, current.Language);
+        _languageIndex = languageIndex < 0 ? 0 : languageIndex;
     }
 
-    public string Title => "Settings";
+    public string Title => Loc.T("Tab_Settings");
 
-    public string[] ThemeOptions { get; } = ["Follow system", "Light", "Dark"];
+    [ObservableProperty]
+    private string[] _themeOptions = [];
+
+    [ObservableProperty]
+    private string[] _languageOptions = [];
 
     [ObservableProperty]
     private int _themeIndex;
 
+    [ObservableProperty]
+    private int _languageIndex;
+
     private bool _themeReady;
+    private bool _languageReady;
 
     partial void OnThemeIndexChanged(int value)
     {
@@ -71,7 +85,46 @@ public sealed partial class SettingsViewModel : BaseViewModel
     /// Called when the Settings page appears; the initial picker assignment is
     /// not treated as a user change.
     /// </summary>
-    public void MarkThemeReady() => _themeReady = true;
+    public void MarkReady()
+    {
+        _themeReady = true;
+        _languageReady = true;
+    }
+
+    partial void OnLanguageIndexChanged(int value)
+    {
+        if (!_languageReady || value < 0 || value >= Loc.Codes.Length)
+        {
+            return;
+        }
+
+        _ = ChangeLanguageAsync(Loc.Codes[value]);
+    }
+
+    private async Task ChangeLanguageAsync(string code)
+    {
+        if (string.Equals(_settings.Current.Language, code, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        var updated = _settings.Current.Clone();
+        updated.Language = code;
+        await _settings.SaveAsync(updated);
+    }
+
+    protected override void RefreshLocalizedText()
+    {
+        var languageIndex = Math.Max(0, Array.IndexOf(Loc.Codes, _settings.Current.Language));
+        var themeIndex = ThemeIndex;
+
+        ThemeOptions = [Loc.T("Settings_FollowSystem"), Loc.T("Settings_Light"), Loc.T("Settings_Dark")];
+        LanguageOptions = Loc.Codes.Select(Loc.DisplayName).ToArray();
+        LanguageIndex = languageIndex;
+        ThemeIndex = themeIndex;
+
+        base.RefreshLocalizedText();
+    }
 
     [ObservableProperty]
     private int _pollSeconds;
@@ -81,6 +134,14 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     [ObservableProperty]
     private bool _soundEnabled;
+
+    public string PollSecondsText => Loc.F("Settings_PollEvery", PollSeconds);
+
+    public string DefaultLeadText => Loc.F("Settings_DefaultWarning", DefaultLeadMinutes);
+
+    partial void OnPollSecondsChanged(int value) => OnPropertyChanged(nameof(PollSecondsText));
+
+    partial void OnDefaultLeadMinutesChanged(int value) => OnPropertyChanged(nameof(DefaultLeadText));
 
     [ObservableProperty]
     private string _scheduleStatus = string.Empty;
@@ -105,12 +166,12 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     public bool IsNotWatching => !IsWatching;
 
-    public string WatchingChipText => IsWatching ? "Watching" : "Off";
+    public string WatchingChipText => IsWatching ? Loc.T("Settings_Watching") : Loc.T("Settings_Off");
     public string WatchingTone => IsWatching ? "Success" : "Neutral";
 
     public string WatchingSummary => IsWatching
-        ? "Watching in the background. Alerts arrive even when the app is closed."
-        : "Watching is off. Normally your saved alarms start it automatically; you can start it here for testing.";
+        ? Loc.T("Settings_WatchingSummaryOn")
+        : Loc.T("Settings_WatchingSummaryOff");
 
     partial void OnIsWatchingChanged(bool value)
     {
@@ -132,7 +193,9 @@ public sealed partial class SettingsViewModel : BaseViewModel
         }
 
         IsWatching = _host.IsRunning;
-        StatusMessage = IsWatching ? "Watching in the background." : "Android did not start the watcher.";
+        StatusMessage = IsWatching
+            ? Loc.T("Settings_WatchingStarted")
+            : Loc.T("Settings_WatchingStartFailed");
         HasError = !IsWatching;
     }
 
@@ -146,7 +209,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
         }
 
         IsWatching = _host.IsRunning;
-        StatusMessage = "Watching stopped.";
+        StatusMessage = Loc.T("Settings_WatchingStopped");
         HasError = false;
     }
 
@@ -188,13 +251,16 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
         if (Shell.Current is { } shell)
         {
-            await shell.DisplayAlertAsync("Developer mode", "You unlocked Developer mode.", "OK");
+            await shell.DisplayAlertAsync(
+                Loc.T("Settings_DevModeTitle"),
+                Loc.T("Settings_DevModeUnlocked"),
+                "OK");
         }
     }
 
     private void ShowCountdownHint(int remaining)
     {
-        DevTapHint = $"{remaining} more tap{(remaining == 1 ? string.Empty : "s")} until Developer mode";
+        DevTapHint = Loc.F("Settings_DevTapsRemaining", remaining);
         ShowDevHint = true;
 
         var version = ++_hintVersion;
@@ -227,10 +293,12 @@ public sealed partial class SettingsViewModel : BaseViewModel
     }
 
     public string BatterySummary => IsBatteryExempt
-        ? "BusPing is exempt from battery optimisation."
-        : "Battery optimisation is on — background alerts may be delayed or stopped.";
+        ? Loc.T("Settings_BatteryExempt")
+        : Loc.T("Settings_BatteryOptimised");
 
-    public string BatteryChipText => IsBatteryExempt ? "Exempt" : "Optimised";
+    public string BatteryChipText => IsBatteryExempt
+        ? Loc.T("Settings_Exempt")
+        : Loc.T("Settings_Optimised");
     public string BatteryTone => IsBatteryExempt ? "Success" : "Warning";
 
     partial void OnIsBatteryExemptChanged(bool value)
@@ -261,7 +329,7 @@ public sealed partial class SettingsViewModel : BaseViewModel
             updated.DeveloperModeUnlocked = DevModeUnlocked;
 
             await _settings.SaveAsync(updated);
-            StatusMessage = "Settings saved";
+            StatusMessage = Loc.T("Settings_Saved");
             HasError = false;
         }
         catch (Exception ex)
@@ -279,18 +347,18 @@ public sealed partial class SettingsViewModel : BaseViewModel
     private async Task RefreshScheduleAsync()
     {
         IsBusy = true;
-        ScheduleStatus = "Downloading schedule…";
+        ScheduleStatus = Loc.T("Settings_DownloadingSchedule");
         try
         {
             var data = await _gtfs.LoadAsync(forceRefresh: true);
             var snapped = await _scheduleSync.SnapToCurrentScheduleAsync();
-            ScheduleStatus = $"Updated: {data.Routes.Count} lines · {data.Stops.Count} stops" +
-                             (snapped > 0 ? $" · {snapped} watch schedule(s) re-aligned" : string.Empty);
+            ScheduleStatus = Loc.F("Settings_ScheduleUpdated", data.Routes.Count, data.Stops.Count) +
+                             (snapped > 0 ? " · " + Loc.F("Settings_ScheduleReAligned", snapped) : string.Empty);
             HasError = false;
         }
         catch (Exception ex)
         {
-            ScheduleStatus = "Update failed";
+            ScheduleStatus = Loc.T("Settings_UpdateFailed");
             HasError = true;
             StatusMessage = ex.Message;
         }

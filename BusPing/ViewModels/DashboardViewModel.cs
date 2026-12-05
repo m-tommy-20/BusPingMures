@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services;
 using BusPing.Services.Interfaces;
@@ -40,7 +41,7 @@ public sealed partial class DashboardViewModel : BaseViewModel
         _battery = battery;
         _engine = engine;
         _settings = settings;
-        Title = "Dashboard";
+        Title = Loc.T("Tab_Home");
         _isWatching = host.IsRunning;
         _engine.EvaluationsUpdated += OnEvaluationsUpdated;
         _settings.Changed += OnSettingsChanged;
@@ -52,13 +53,19 @@ public sealed partial class DashboardViewModel : BaseViewModel
     public string Title { get; }
 
     [ObservableProperty]
-    private string _scheduleStatus = "Schedule not loaded";
+    private string _scheduleStatus = Loc.T("Dashboard_ScheduleNotLoaded");
 
     [ObservableProperty]
-    private string _liveStatus = "Live data not loaded";
+    private string _liveStatus = Loc.T("Dashboard_LiveNotLoaded");
 
     [ObservableProperty]
     private int _vehicleCount;
+
+    [ObservableProperty]
+    private string _vehicleCountText = Loc.F("Dashboard_VehiclesOnRoad", 0);
+
+    partial void OnVehicleCountChanged(int value) =>
+        VehicleCountText = Loc.F("Dashboard_VehiclesOnRoad", value);
 
     [ObservableProperty]
     private int _activeWatchCount;
@@ -76,14 +83,13 @@ public sealed partial class DashboardViewModel : BaseViewModel
     private bool _showBatteryWarning;
 
     [ObservableProperty]
-    private string _batteryWarningText =
-        "Battery optimisation is on — alerts may be delayed. Open Settings → Battery guidance.";
+    private string _batteryWarningText = Loc.T("Dashboard_BatteryWarning");
 
     public bool IsNotWatching => !IsWatching;
 
     public string WatchingText => IsWatching
-        ? "Background watching is on. Alerts arrive even when the app is closed."
-        : "Background watching is off. Start it to receive alerts on your phone.";
+        ? Loc.T("Dashboard_WatchingOn")
+        : Loc.T("Dashboard_WatchingOff");
 
     partial void OnIsWatchingChanged(bool value)
     {
@@ -92,6 +98,32 @@ public sealed partial class DashboardViewModel : BaseViewModel
     }
 
     public ObservableCollection<DashboardWatchCard> Watches { get; } = [];
+
+    protected override void RefreshLocalizedText()
+    {
+        BatteryWarningText = Loc.T("Dashboard_BatteryWarning");
+        VehicleCountText = Loc.F("Dashboard_VehiclesOnRoad", VehicleCount);
+        ScheduleStatus = _gtfs.Current is { } data
+            ? Loc.F("Dashboard_ScheduleCount", data.Routes.Count, data.Stops.Count)
+            : Loc.T("Dashboard_ScheduleNotLoaded");
+        UpdateLiveStatusText();
+        RebuildCards();
+        base.RefreshLocalizedText();
+    }
+
+    private void UpdateLiveStatusText()
+    {
+        if (_live.LastUpdated is null && !_live.IsStale)
+        {
+            LiveStatus = Loc.T("Dashboard_LiveNotLoaded");
+            return;
+        }
+
+        LiveStatus = _live.IsStale
+            ? Loc.F("Dashboard_LiveStale", VehicleCount)
+            : Loc.F("Dashboard_LiveSeen", VehicleCount,
+                _live.LastUpdated?.ToString("HH:mm:ss") ?? "--:--:--");
+    }
 
     private void OnEvaluationsUpdated(object? sender, EventArgs e) =>
         MainThread.BeginInvokeOnMainThread(() =>
@@ -191,7 +223,7 @@ public sealed partial class DashboardViewModel : BaseViewModel
         var snapped = await _scheduleSync.SnapToCurrentScheduleAsync();
         if (snapped > 0)
         {
-            StatusMessage = $"Updated {snapped} watch schedule(s) to the current timetable.";
+            StatusMessage = Loc.F("Dashboard_Snapped", snapped);
         }
 
         await RefreshAsync();
@@ -223,9 +255,8 @@ public sealed partial class DashboardViewModel : BaseViewModel
 
             var vehicles = await _live.GetVehiclesAsync();
             VehicleCount = vehicles.Count;
-            LiveStatus = _live.IsStale
-                ? $"Live data unavailable — showing {vehicles.Count} cached vehicles"
-                : $"Live: {vehicles.Count} vehicles seen {_live.LastUpdated:HH:mm:ss}";
+            VehicleCountText = Loc.F("Dashboard_VehiclesOnRoad", VehicleCount);
+            UpdateLiveStatusText();
 
             HasError = _live.LastError is not null;
         }
@@ -258,8 +289,8 @@ public sealed partial class DashboardViewModel : BaseViewModel
             IsWatching = _host.IsRunning;
             RebuildCards();
             StatusMessage = IsWatching
-                ? "Watching in the background."
-                : "Android did not start the watcher. Check notification permissions.";
+                ? Loc.T("Dashboard_WatchingStarted")
+                : Loc.T("Dashboard_WatchingStartFailed");
             HasError = !IsWatching;
         }
         catch (Exception ex)
@@ -281,7 +312,7 @@ public sealed partial class DashboardViewModel : BaseViewModel
 
         IsWatching = _host.IsRunning;
         RebuildCards();
-        StatusMessage = "Background watching stopped.";
+        StatusMessage = Loc.T("Dashboard_WatchingStopped");
         HasError = false;
     }
 
@@ -289,13 +320,13 @@ public sealed partial class DashboardViewModel : BaseViewModel
     {
         try
         {
-            ScheduleStatus = "Loading schedule…";
+            ScheduleStatus = Loc.T("Dashboard_LoadingSchedule");
             var data = await _gtfs.LoadAsync();
-            ScheduleStatus = $"Schedule: {data.Routes.Count} lines · {data.Stops.Count} stops";
+            ScheduleStatus = Loc.F("Dashboard_ScheduleCount", data.Routes.Count, data.Stops.Count);
         }
         catch (Exception ex)
         {
-            ScheduleStatus = "Schedule unavailable";
+            ScheduleStatus = Loc.T("Dashboard_ScheduleUnavailable");
             HasError = true;
             StatusMessage = ex.Message;
         }

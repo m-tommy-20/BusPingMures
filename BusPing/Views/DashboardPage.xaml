@@ -3,6 +3,7 @@
     x:Class="BusPing.Views.DashboardPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:loc="clr-namespace:BusPing.Localization"
     Title="BusPing">
 
     <RefreshView Command="{Binding RefreshCommand}"
@@ -11,7 +12,7 @@
             <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceLg}">
                 <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
                     <Label Text="BusPing" Style="{StaticResource PageTitle}" />
-                    <Label Text="Live bus alerts for Târgu Mureș" Style="{StaticResource Caption}" />
+                    <Label Text="{loc:Tr Dashboard_Subtitle}" Style="{StaticResource Caption}" />
                 </VerticalStackLayout>
 
                 <Label Text="{Binding BatteryWarningText}"
@@ -28,7 +29,7 @@
                     <VerticalStackLayout Spacing="{StaticResource SpaceSm}">
                         <Label Text="{Binding ScheduleStatus}" Style="{StaticResource Body}" />
                         <Label Text="{Binding LiveStatus}" Style="{StaticResource Body}" />
-                        <Label Text="{Binding VehicleCount, StringFormat='{0} vehicles on the road'}"
+                        <Label Text="{Binding VehicleCountText}"
                                FontFamily="{StaticResource FontSemibold}"
                                FontSize="{StaticResource FontXl}" />
                         <ActivityIndicator IsRunning="{Binding IsBusy}"
@@ -37,10 +38,10 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Label Text="Your watches"
+                <Label Text="{loc:Tr Dashboard_YourWatches}"
                        Style="{StaticResource SectionTitle}"
                        Margin="0,4,0,0" />
-                <Label Text="No watches yet — add your first route on the Watches tab."
+                <Label Text="{loc:Tr Dashboard_NoWatches}"
                        IsVisible="{Binding IsEmpty}"
                        Style="{StaticResource Caption}" />
 

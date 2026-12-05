@@ -1,3 +1,4 @@
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services.Interfaces;
 
@@ -26,7 +27,7 @@ public sealed class SettingsService : ISettingsService
             DefaultLeadMinutes = Clamp(Preferences.Get(LeadMinutesKey, 5), 1, 30),
             SoundEnabled = Preferences.Get(SoundKey, true),
             ConfirmBeforeDelete = Preferences.Get(ConfirmDeleteKey, true),
-            Language = Preferences.Get(LanguageKey, "en"),
+            Language = Preferences.Get(LanguageKey, "system"),
             DeveloperModeUnlocked = Preferences.Get(DeveloperKey, false),
         };
     }
@@ -49,6 +50,7 @@ public sealed class SettingsService : ISettingsService
         Preferences.Set(DeveloperKey, settings.DeveloperModeUnlocked);
 
         Current = settings.Clone();
+        Loc.SetLanguage(Current.Language);
         ApplyTheme();
         FlushPreferences();
         Changed?.Invoke(this, EventArgs.Empty);

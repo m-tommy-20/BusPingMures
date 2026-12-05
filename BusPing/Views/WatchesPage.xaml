@@ -4,12 +4,13 @@
     x:Name="Root"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Watches">
+    xmlns:loc="clr-namespace:BusPing.Localization"
+    Title="{loc:Tr Tab_Watches}">
 
     <Grid Padding="16" RowDefinitions="Auto,*" RowSpacing="10">
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
             <Label Grid.Column="0"
-                   Text="Your watch rules"
+                   Text="{loc:Tr Watches_YourRules}"
                    FontSize="20"
                    FontAttributes="Bold"
                    VerticalOptions="Center" />
@@ -25,8 +26,8 @@
         <CollectionView Grid.Row="1" ItemsSource="{Binding Watches}">
             <CollectionView.EmptyView>
                 <VerticalStackLayout Padding="4,24" Spacing="6">
-                    <Label Text="No watches yet." FontSize="16" FontAttributes="Bold" />
-                    <Label Text="Create a watch to be notified before your bus reaches your stop."
+                    <Label Text="{loc:Tr Watches_EmptyTitle}" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="{loc:Tr Watches_EmptyBody}"
                            FontSize="14"
                            Opacity="0.7" />
                 </VerticalStackLayout>

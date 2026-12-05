@@ -21,7 +21,8 @@ public sealed class AppSettings
 
     public bool ConfirmBeforeDelete { get; set; } = true;
 
-    public string Language { get; set; } = "en";
+    /// <summary>"system", "en", "ro" or "hu".</summary>
+    public string Language { get; set; } = "system";
 
     /// <summary>Developer section in Settings; unlocked by tapping About 10×.</summary>
     public bool DeveloperModeUnlocked { get; set; }

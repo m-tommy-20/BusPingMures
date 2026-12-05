@@ -4,6 +4,7 @@ using Android.Content.PM;
 using Android.OS;
 using AndroidX.Core.App;
 using AndroidX.Core.Content;
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services.Interfaces;
 
@@ -47,20 +48,20 @@ public sealed class AndroidNotificationService : INotificationService
 
         var alerts = new NotificationChannel(
             AlertChannelId,
-            "Bus alerts",
+            Loc.T("Notify_ChannelAlerts"),
             NotificationImportance.High)
         {
-            Description = "When your bus is approaching your stop",
+            Description = Loc.T("Notify_ChannelAlertsDesc"),
         };
         alerts.EnableVibration(true);
         manager.CreateNotificationChannel(alerts);
 
         var service = new NotificationChannel(
             ServiceChannelId,
-            "Background watching",
+            Loc.T("Notify_ChannelService"),
             NotificationImportance.Low)
         {
-            Description = "Keeps BusPing watching while a watch is active",
+            Description = Loc.T("Notify_ChannelServiceDesc"),
         };
         service.SetShowBadge(false);
         manager.CreateNotificationChannel(service);
@@ -91,7 +92,7 @@ public sealed class AndroidNotificationService : INotificationService
             intent,
             PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable);
 
-        var title = $"Line {watch.RouteShortName} · {alertEvent.TriggerStopName}";
+        var title = Loc.F("Notify_LineStop", watch.RouteShortName, alertEvent.TriggerStopName);
         var builder = new NotificationCompat.Builder(context, AlertChannelId)
             .SetSmallIcon(Resource.Drawable.ic_bus_notification)
             .SetContentTitle(title)
@@ -140,13 +141,13 @@ public sealed class AndroidNotificationService : INotificationService
 
         return new NotificationCompat.Builder(context, ServiceChannelId)
             .SetSmallIcon(Resource.Drawable.ic_bus_notification)
-            .SetContentTitle("BusPing is watching")
+            .SetContentTitle(Loc.T("Notify_ServiceTitle"))
             .SetContentText(text)
             .SetOngoing(true)
             .SetSilent(true)
             .SetPriority(NotificationCompat.PriorityLow)
             .SetContentIntent(pending)
-            .AddAction(0, "Stop", stopPending)
+            .AddAction(0, Loc.T("Common_Stop"), stopPending)
             .Build();
     }
 }

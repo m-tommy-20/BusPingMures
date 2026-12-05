@@ -1,3 +1,4 @@
+using BusPing.Localization;
 using BusPing.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -11,7 +12,7 @@ public sealed partial class BatteryHelpViewModel : BaseViewModel
     public BatteryHelpViewModel(IBatteryOptimizationService battery)
     {
         _battery = battery;
-        Title = "Battery guidance";
+        Title = Loc.T("Battery_Title");
         _isExempt = battery.IsExempt;
     }
 
@@ -21,14 +22,20 @@ public sealed partial class BatteryHelpViewModel : BaseViewModel
     private bool _isExempt;
 
     public string StatusTitle => IsExempt
-        ? "BusPing can run in the background"
-        : "Battery optimisation may delay alerts";
+        ? Loc.T("Battery_StatusOk")
+        : Loc.T("Battery_StatusWarn");
 
     public string StatusDetail => IsExempt
-        ? "Android will not stop BusPing while it is watching. Keep the ongoing notification enabled."
-        : "Android may pause or kill background apps to save power. Allow BusPing to run without restrictions, otherwise alerts can arrive late or not at all.";
+        ? Loc.T("Battery_DetailOk")
+        : Loc.T("Battery_DetailWarn");
 
     partial void OnIsExemptChanged(bool value)
+    {
+        OnPropertyChanged(nameof(StatusTitle));
+        OnPropertyChanged(nameof(StatusDetail));
+    }
+
+    protected override void RefreshLocalizedText()
     {
         OnPropertyChanged(nameof(StatusTitle));
         OnPropertyChanged(nameof(StatusDetail));

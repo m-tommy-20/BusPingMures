@@ -3,10 +3,11 @@
     x:Class="BusPing.Views.AlertsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Alerts">
+    xmlns:loc="clr-namespace:BusPing.Localization"
+    Title="{loc:Tr Alerts_Title}">
 
     <Grid Padding="16" RowDefinitions="Auto,*" RowSpacing="8">
-        <Button Text="Close"
+        <Button Text="{loc:Tr Common_Close}"
                 Command="{Binding CloseCommand}"
                 HorizontalOptions="End"
                 FontSize="12"
@@ -22,7 +23,7 @@
                                 Stroke="{AppThemeBinding Light=#E3E3EA, Dark=#33333C}">
                             <VerticalStackLayout Spacing="2">
                                 <Label Text="{Binding TotalCount}" FontSize="24" FontAttributes="Bold" />
-                                <Label Text="alerts fired" FontSize="12" Opacity="0.7" />
+                                <Label Text="{loc:Tr Alerts_Total}" FontSize="12" Opacity="0.7" />
                             </VerticalStackLayout>
                         </Border>
                         <Border Grid.Column="1"
@@ -32,12 +33,12 @@
                                 Stroke="{AppThemeBinding Light=#E3E3EA, Dark=#33333C}">
                             <VerticalStackLayout Spacing="2">
                                 <Label Text="{Binding AverageEtaText}" FontSize="24" FontAttributes="Bold" />
-                                <Label Text="average ETA at alert" FontSize="12" Opacity="0.7" />
+                                <Label Text="{loc:Tr Alerts_AverageEta}" FontSize="12" Opacity="0.7" />
                             </VerticalStackLayout>
                         </Border>
                     </Grid>
 
-                    <Label Text="Last 14 days" FontSize="14" FontAttributes="Bold" Margin="0,6,0,0" />
+                    <Label Text="{loc:Tr Alerts_Last14}" FontSize="14" FontAttributes="Bold" Margin="0,6,0,0" />
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding DailySummary}" Spacing="2">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate>
@@ -46,7 +47,7 @@
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
 
-                    <Button Text="Clear history"
+                    <Button Text="{loc:Tr Alerts_ClearHistory}"
                             Command="{Binding ClearCommand}"
                             HorizontalOptions="Start"
                             FontSize="12"
@@ -61,8 +62,8 @@
 
             <CollectionView.EmptyView>
                 <VerticalStackLayout Padding="4,16" Spacing="4">
-                    <Label Text="No alerts yet." FontSize="16" FontAttributes="Bold" />
-                    <Label Text="When a watch fires, the event appears here with the ETA it was based on."
+                    <Label Text="{loc:Tr Alerts_EmptyTitle}" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="{loc:Tr Alerts_EmptyBody}"
                            FontSize="14"
                            Opacity="0.7" />
                 </VerticalStackLayout>

@@ -1,3 +1,4 @@
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -5,7 +6,24 @@ using Microsoft.Maui.Graphics;
 
 namespace BusPing.ViewModels;
 
-public abstract partial class BaseViewModel : ObservableObject
+/// <summary>
+/// Base for view models and item wrappers whose displayed text is localized.
+/// The weak subscription lives in Loc, so short-lived items do not leak.
+/// </summary>
+public abstract class LocalizedObservableObject : ObservableObject
+{
+    protected LocalizedObservableObject()
+    {
+        Loc.LanguageChanged += OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e) => RefreshLocalizedText();
+
+    /// <summary>Re-evaluates the properties whose text depends on the language.</summary>
+    protected virtual void RefreshLocalizedText() => OnPropertyChanged(string.Empty);
+}
+
+public abstract partial class BaseViewModel : LocalizedObservableObject
 {
     [ObservableProperty]
     private bool _isBusy;
@@ -21,7 +39,7 @@ public abstract partial class BaseViewModel : ObservableObject
 public sealed record DirectionOption(string DirectionId, string Label, Trip FirstTrip);
 
 /// <summary>Display wrapper for a route in the routes list.</summary>
-public sealed class RouteItemViewModel
+public sealed class RouteItemViewModel : LocalizedObservableObject
 {
     public RouteItemViewModel(
         Route route, int tripCount, int stopCount, IReadOnlyList<string> stopNames)
@@ -53,10 +71,16 @@ public sealed class RouteItemViewModel
 
     public string Title => Route.ShortName;
     public string Subtitle => string.IsNullOrWhiteSpace(Route.LongName)
-        ? $"{TripCount} trips"
+        ? Loc.F("Routes_Trips", TripCount)
         : Route.LongName;
 
-    public string Detail => $"{TripCount} scheduled trips · {StopCount} stops";
+    public string Detail => Loc.F("Routes_Detail", TripCount, StopCount);
+
+    protected override void RefreshLocalizedText()
+    {
+        OnPropertyChanged(nameof(Subtitle));
+        OnPropertyChanged(nameof(Detail));
+    }
 }
 
 /// <summary>Display wrapper for one scheduled call inside a direction's timeline.</summary>
@@ -89,10 +113,10 @@ public sealed class WatchCardViewModel
     public string Origin { get; }
 
     public string Name => string.IsNullOrWhiteSpace(Watch.Name)
-        ? $"Line {Watch.RouteShortName}"
+        ? Loc.F("Commute_LineTitle", Watch.RouteShortName)
         : Watch.Name;
 
-    public string LineTitle => $"Line {Watch.RouteShortName}";
+    public string LineTitle => Loc.F("Commute_LineTitle", Watch.RouteShortName);
 
     /// <summary>"Sapientia → Aleea Carpați".</summary>
     public string RouteTitle
@@ -116,7 +140,9 @@ public sealed class WatchCardViewModel
         ? LineTitle
         : $"{LineTitle} : {RouteTitle}";
 
-    public string ToggleButtonText => Watch.Enabled ? "Disable" : "Enable";
+    public string ToggleButtonText => Watch.Enabled
+        ? Loc.T("Watches_Disable")
+        : Loc.T("Watches_Enable");
 
     public string DisplayName => Watch.Name;
 
@@ -143,18 +169,20 @@ public sealed class WatchCardViewModel
 
     public string RouteLine => Title;
 
-    public string BoardingLine => $"Board at {Watch.BoardingStopName}";
+    public string BoardingLine => Loc.F("Watch_BoardAt", Watch.BoardingStopName);
 
     public string AlertLine => Watch.AlertStops.Count == 0
-        ? "No warning stops selected"
-        : "Warn at " + string.Join(", ", Watch.AlertStops.OrderBy(a => a.StopSequence).Select(a => a.StopName));
+        ? Loc.T("Watch_NoWarnings")
+        : Loc.F("Watch_WarnAt", string.Join(", ",
+            Watch.AlertStops.OrderBy(a => a.StopSequence).Select(a => a.StopName)));
 
     public string WindowText
     {
         get
         {
             var times = Watch.DepartureMinutes.Count > 0
-                ? "Departures " + string.Join(", ", Watch.DepartureMinutes.Order().Select(FormatMinutes))
+                ? Loc.F("Watch_Departures",
+                    string.Join(", ", Watch.DepartureMinutes.Order().Select(FormatMinutes)))
                 : $"{Watch.WindowStartMinutes / 60:00}:{Watch.WindowStartMinutes % 60:00}–" +
                   $"{Watch.WindowEndMinutes / 60:00}:{Watch.WindowEndMinutes % 60:00}";
 
@@ -170,22 +198,22 @@ public sealed class WatchCardViewModel
     {
         if (days == WeekdayFlags.EveryDay)
         {
-            return "every day";
+            return Loc.T("Common_EveryDay");
         }
 
         if (days == WeekdayFlags.None)
         {
-            return "no days selected";
+            return Loc.T("Common_NoDays");
         }
 
         var names = new List<string>(7);
-        if (days.HasFlag(WeekdayFlags.Monday)) names.Add("Mon");
-        if (days.HasFlag(WeekdayFlags.Tuesday)) names.Add("Tue");
-        if (days.HasFlag(WeekdayFlags.Wednesday)) names.Add("Wed");
-        if (days.HasFlag(WeekdayFlags.Thursday)) names.Add("Thu");
-        if (days.HasFlag(WeekdayFlags.Friday)) names.Add("Fri");
-        if (days.HasFlag(WeekdayFlags.Saturday)) names.Add("Sat");
-        if (days.HasFlag(WeekdayFlags.Sunday)) names.Add("Sun");
+        if (days.HasFlag(WeekdayFlags.Monday)) names.Add(Loc.T("Common_Mon"));
+        if (days.HasFlag(WeekdayFlags.Tuesday)) names.Add(Loc.T("Common_Tue"));
+        if (days.HasFlag(WeekdayFlags.Wednesday)) names.Add(Loc.T("Common_Wed"));
+        if (days.HasFlag(WeekdayFlags.Thursday)) names.Add(Loc.T("Common_Thu"));
+        if (days.HasFlag(WeekdayFlags.Friday)) names.Add(Loc.T("Common_Fri"));
+        if (days.HasFlag(WeekdayFlags.Saturday)) names.Add(Loc.T("Common_Sat"));
+        if (days.HasFlag(WeekdayFlags.Sunday)) names.Add(Loc.T("Common_Sun"));
         return string.Join(", ", names);
     }
 }
@@ -227,35 +255,38 @@ public sealed class DashboardWatchCard
         switch (state)
         {
             case WatchEvaluationState.OnTrip:
-                StatusTitle = $"{evaluation!.VehicleId} · {evaluation.StopsAway} stop(s) away";
+                StatusTitle = Loc.F(
+                    "Watch_StopsAway", evaluation!.VehicleId!, evaluation.StopsAway ?? 0);
                 var match = showTechnical
-                    ? (evaluation.IsExactTrip ? " · GTFS-confirmed" : " · direction detected")
+                    ? " · " + Loc.T(evaluation.IsExactTrip ? "Watch_GtfsConfirmed" : "Watch_DirectionDetected")
                     : string.Empty;
-                StatusDetail = $"{evaluation.EtaMinutes:0} min to {watch.BoardingStopName}{match}";
+                StatusDetail = Loc.F(
+                    "Watch_MinTo", $"{evaluation.EtaMinutes:0}", watch.BoardingStopName) + match;
                 StatusColor = Color.FromArgb("#16A34A");
                 break;
 
             case WatchEvaluationState.Incoming:
-                StatusTitle = $"{evaluation!.VehicleId} inbound" +
+                StatusTitle = Loc.F("Watch_Inbound", evaluation!.VehicleId!) +
                               (string.IsNullOrWhiteSpace(evaluation.Headsign)
                                   ? string.Empty
                                   : $" · {evaluation.Headsign}");
-                StatusDetail = $"{evaluation.EtaMinutes:0} min to {evaluation.NextStopName}" +
-                               (string.Equals(evaluation.NextStopName, watch.BoardingStopName,
-                                   StringComparison.OrdinalIgnoreCase)
-                                   ? string.Empty
-                                   : $", then {watch.BoardingStopName}");
+                var toNext = Loc.F(
+                    "Watch_MinTo", $"{evaluation.EtaMinutes:0}", evaluation.NextStopName!);
+                StatusDetail = string.Equals(
+                    evaluation.NextStopName, watch.BoardingStopName, StringComparison.OrdinalIgnoreCase)
+                    ? toNext
+                    : Loc.F("Watch_Then", toNext, watch.BoardingStopName);
                 StatusColor = Color.FromArgb("#2563EB");
                 break;
 
             case WatchEvaluationState.WaitingForVehicle:
-                StatusTitle = "Waiting for a bus";
-                StatusDetail = "No matching vehicle in the live feed yet. " + NextDepartureText + ".";
+                StatusTitle = Loc.T("Watch_Waiting");
+                StatusDetail = Loc.F("Watch_NoVehicle", NextDepartureText);
                 StatusColor = Color.FromArgb("#D97706");
                 break;
 
             default:
-                StatusTitle = "Outside the watch window";
+                StatusTitle = Loc.T("Watch_OutsideWindow");
                 StatusDetail = NextDepartureText + ".";
                 StatusColor = Color.FromArgb("#6B7280");
                 break;
@@ -270,12 +301,12 @@ public sealed class DashboardWatchCard
     public string DisplayName { get; }
     public bool HasCustomName { get; }
 
-    public string BoardingLine => $"Board at {Watch.BoardingStopName}";
+    public string BoardingLine => Loc.F("Watch_BoardAt", Watch.BoardingStopName);
 
     public string AlertLine => Watch.AlertStops.Count == 0
-        ? "No warning stops selected"
-        : "Warn at " + string.Join(", ",
-            Watch.AlertStops.OrderBy(a => a.StopSequence).Select(a => a.StopName));
+        ? Loc.T("Watch_NoWarnings")
+        : Loc.F("Watch_WarnAt", string.Join(", ",
+            Watch.AlertStops.OrderBy(a => a.StopSequence).Select(a => a.StopName)));
 
     public string WindowText { get; }
     public string NextDepartureText { get; }
@@ -287,7 +318,7 @@ public sealed class DashboardWatchCard
 
     public string LastSeenText => Evaluation is null
         ? string.Empty
-        : $"updated {Evaluation.UpdatedAt.ToLocalTime():HH:mm:ss}";
+        : Loc.F("Watch_Updated", Evaluation.UpdatedAt.ToLocalTime().ToString("HH:mm:ss"));
 
     public bool ShowLastSeen => !string.IsNullOrWhiteSpace(LastSeenText);
 
@@ -295,7 +326,7 @@ public sealed class DashboardWatchCard
     {
         if (watch.DepartureMinutes.Count == 0)
         {
-            return "No departure selected";
+            return Loc.T("Watch_NoDepartureSelected");
         }
 
         var local = now.ToLocalTime();
@@ -318,12 +349,14 @@ public sealed class DashboardWatchCard
                     continue;
                 }
 
-                var prefix = offset == 0 ? "Next departure" : $"Next departure {date:ddd}";
-                return $"{prefix} {departure / 60:00}:{departure % 60:00}";
+                var time = $"{departure / 60:00}:{departure % 60:00}";
+                return offset == 0
+                    ? Loc.F("Watch_NextDeparture", time)
+                    : Loc.F("Watch_NextDepartureDay", date.ToString("ddd", Loc.Culture), time);
             }
         }
 
-        return "No upcoming departure";
+        return Loc.T("Watch_NoUpcoming");
     }
 
     private static bool RunsOn(WeekdayFlags days, DayOfWeek day) => day switch
@@ -376,7 +409,7 @@ public sealed partial class RouteDepartureItem : ObservableObject
 }
 
 /// <summary>A commute suggestion with its own inline expansion state.</summary>
-public sealed partial class CommuteOptionItem : ObservableObject
+public sealed partial class CommuteOptionItem : LocalizedObservableObject
 {
     public CommuteOptionItem(CommuteOption option)
     {
@@ -395,13 +428,25 @@ public sealed partial class CommuteOptionItem : ObservableObject
     public string WalkText => Option.WalkText;
     public string WalkDetailText => Option.WalkDetailText;
     public string ArrivalText => Option.ArrivalText;
-    public string BoardingText => $"Board at {Option.BoardingStop.Name}";
-    public string RideText => $"{Option.RideMinutes} min ride";
+    public string BoardingText => Loc.F("Commute_BoardAtDetail", Option.BoardingStop.Name);
+    public string RideText => Option.RideText;
     public string Chevron => IsExpanded ? "▴" : "▾";
+
+    protected override void RefreshLocalizedText()
+    {
+        OnPropertyChanged(nameof(DirectionTitle));
+        OnPropertyChanged(nameof(TimingText));
+        OnPropertyChanged(nameof(DestinationText));
+        OnPropertyChanged(nameof(WalkText));
+        OnPropertyChanged(nameof(WalkDetailText));
+        OnPropertyChanged(nameof(ArrivalText));
+        OnPropertyChanged(nameof(BoardingText));
+        OnPropertyChanged(nameof(RideText));
+    }
 }
 
 /// <summary>Live position summary for a route's vehicles.</summary>
-public sealed class CurrentLocationItem
+public sealed class CurrentLocationItem : LocalizedObservableObject
 {
     public CurrentLocationItem(string vehicleId, bool atStop, string stopName)
     {
@@ -414,9 +459,17 @@ public sealed class CurrentLocationItem
     public bool AtStop { get; }
     public string StopName { get; }
 
-    public string BusText => $"Bus {VehicleId}";
+    public string BusText => Loc.F("Common_Bus", VehicleId);
 
-    public string LocationText => AtStop ? $"At {StopName}" : $"Heading to {StopName}";
+    public string LocationText => AtStop
+        ? Loc.F("Current_At", StopName)
+        : Loc.F("Current_HeadingTo", StopName);
+
+    protected override void RefreshLocalizedText()
+    {
+        OnPropertyChanged(nameof(BusText));
+        OnPropertyChanged(nameof(LocationText));
+    }
 }
 
 /// <summary>Display wrapper for a fired alert in history.</summary>
@@ -431,6 +484,6 @@ public sealed class AlertItemViewModel
 
     public string Title => $"{Event.RouteShortName} · {Event.TriggerStopName}";
     public string Subtitle => Event.Message;
-    public string TimeText => Event.FiredAt.ToLocalTime().ToString("MMM d, HH:mm");
-    public string EtaText => $"{Event.EtaMinutes:0} min to {Event.BoardingStopName}";
+    public string TimeText => Event.FiredAt.ToLocalTime().ToString("MMM d, HH:mm", Loc.Culture);
+    public string EtaText => Loc.F("Alerts_MinTo", $"{Event.EtaMinutes:0}", Event.BoardingStopName);
 }

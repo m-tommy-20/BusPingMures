@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using BusPing.Localization;
+using BusPing.Models;
 using BusPing.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -10,11 +12,13 @@ public sealed partial class AlertsViewModel : BaseViewModel
     private readonly IAlertHistoryRepository _repository;
     private readonly ISettingsService _settings;
 
+    private IReadOnlyList<AlertEvent> _events = [];
+
     public AlertsViewModel(IAlertHistoryRepository repository, ISettingsService settings)
     {
         _repository = repository;
         _settings = settings;
-        Title = "Alerts";
+        Title = Loc.T("Alerts_Title");
     }
 
     public string Title { get; }
@@ -33,6 +37,12 @@ public sealed partial class AlertsViewModel : BaseViewModel
     /// <summary>Alerts per day, newest first (LINQ GroupBy + Count).</summary>
     public ObservableCollection<string> DailySummary { get; } = [];
 
+    protected override void RefreshLocalizedText()
+    {
+        base.RefreshLocalizedText();
+        RebuildDisplay();
+    }
+
     public async Task InitializeAsync() => await LoadAsync();
 
     [RelayCommand]
@@ -41,29 +51,8 @@ public sealed partial class AlertsViewModel : BaseViewModel
         IsBusy = true;
         try
         {
-            var events = await _repository.GetAllAsync();
-
-            Alerts.Clear();
-            foreach (var alertEvent in events)
-            {
-                Alerts.Add(new AlertItemViewModel(alertEvent));
-            }
-
-            TotalCount = events.Count;
-            AverageEtaText = events.Count == 0
-                ? "—"
-                : $"{events.Average(e => e.EtaMinutes):0.0} min";
-
-            DailySummary.Clear();
-            foreach (var group in events
-                         .GroupBy(e => e.FiredAt.ToLocalTime().Date)
-                         .OrderByDescending(g => g.Key)
-                         .Take(14))
-            {
-                DailySummary.Add($"{group.Key:MMM d} · {group.Count()} alert(s)");
-            }
-
-            IsEmpty = events.Count == 0;
+            _events = await _repository.GetAllAsync();
+            RebuildDisplay();
         }
         catch (Exception ex)
         {
@@ -76,6 +65,32 @@ public sealed partial class AlertsViewModel : BaseViewModel
         }
     }
 
+    private void RebuildDisplay()
+    {
+        Alerts.Clear();
+        foreach (var alertEvent in _events)
+        {
+            Alerts.Add(new AlertItemViewModel(alertEvent));
+        }
+
+        TotalCount = _events.Count;
+        AverageEtaText = _events.Count == 0
+            ? "—"
+            : _events.Average(e => e.EtaMinutes).ToString("0.0", Loc.Culture) + " min";
+
+        DailySummary.Clear();
+        foreach (var group in _events
+                     .GroupBy(e => e.FiredAt.ToLocalTime().Date)
+                     .OrderByDescending(g => g.Key)
+                     .Take(14))
+        {
+            DailySummary.Add(Loc.F(
+                "Alerts_Daily", group.Key.ToString("MMM d", Loc.Culture), group.Count()));
+        }
+
+        IsEmpty = _events.Count == 0;
+    }
+
     [RelayCommand]
     private static Task CloseAsync() => Shell.Current.Navigation.PopModalAsync();
 
@@ -85,10 +100,10 @@ public sealed partial class AlertsViewModel : BaseViewModel
         if (_settings.Current.ConfirmBeforeDelete && Shell.Current is { } shell)
         {
             var confirmed = await shell.DisplayAlertAsync(
-                "Clear history?",
-                "Delete every stored alert event?",
-                "Clear",
-                "Cancel");
+                Loc.T("Alerts_ClearConfirmTitle"),
+                Loc.T("Alerts_ClearConfirmMessage"),
+                Loc.T("Alerts_Clear"),
+                Loc.T("Common_Cancel"));
 
             if (!confirmed)
             {

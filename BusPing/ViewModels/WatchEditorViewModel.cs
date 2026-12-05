@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services;
 using BusPing.Services.Interfaces;
@@ -19,7 +20,7 @@ public sealed class SelectedDeparture
 }
 
 /// <summary>One stop in the editor's timeline, with selection state.</summary>
-public sealed partial class EditorStopViewModel : ObservableObject
+public sealed partial class EditorStopViewModel : LocalizedObservableObject
 {
     private bool _isBoarding;
     private bool _isAlert;
@@ -40,7 +41,9 @@ public sealed partial class EditorStopViewModel : ObservableObject
     public bool IsIncoming { get; }
 
     public string Name => Stop.Name;
-    public string DisplayName => IsIncoming ? $"{Stop.Name}  (incoming)" : Stop.Name;
+    public string DisplayName => IsIncoming
+        ? $"{Stop.Name}  {Loc.T("Editor_Incoming")}"
+        : Stop.Name;
 
     public bool CanBoard => !IsIncoming;
     public string Time => _time;
@@ -85,8 +88,20 @@ public sealed partial class EditorStopViewModel : ObservableObject
         }
     }
 
-    public string BoardingButtonText => IsBoarding ? "Boarding ✓" : "Board";
-    public string AlertButtonText => IsAlert ? "Warn ✓" : "Warn";
+    public string BoardingButtonText => IsBoarding
+        ? Loc.T("Editor_BoardingSelected")
+        : Loc.T("Editor_Boarding");
+
+    public string AlertButtonText => IsAlert
+        ? Loc.T("Editor_WarnSelected")
+        : Loc.T("Editor_Warn");
+
+    protected override void RefreshLocalizedText()
+    {
+        OnPropertyChanged(nameof(DisplayName));
+        OnPropertyChanged(nameof(BoardingButtonText));
+        OnPropertyChanged(nameof(AlertButtonText));
+    }
 }
 
 public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttributable
@@ -112,7 +127,7 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
         _settings = settings;
         _scheduler = scheduler;
 
-        Title = "Add watch";
+        Title = Loc.T("Editor_AddTitle");
         _leadMinutes = settings.Current.DefaultLeadMinutes;
 
         // A brand-new watch defaults to a window around the current time, so the
@@ -170,13 +185,13 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
     partial void OnIsEditingChanged(bool value) => OnPropertyChanged(nameof(ShowDelete));
 
     [ObservableProperty]
-    private string _selectionSummary = "Pick a line, then choose your boarding stop.";
+    private string _selectionSummary = Loc.T("Editor_SelectionInitial");
 
     [ObservableProperty]
     private int _currentStep;
 
     [ObservableProperty]
-    private string _stepText = "Step 1 of 5";
+    private string _stepText = Loc.F("Editor_Step", 1, 5);
 
     [ObservableProperty]
     private string _summaryRoute = string.Empty;
@@ -202,7 +217,7 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
 
     partial void OnCurrentStepChanged(int value)
     {
-        StepText = $"Step {value + 1} of 5";
+        StepText = Loc.F("Editor_Step", value + 1, 5);
         OnPropertyChanged(nameof(IsStep0));
         OnPropertyChanged(nameof(IsStep1));
         OnPropertyChanged(nameof(IsStep2));
@@ -246,27 +261,27 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
         {
             case 0 when SelectedRoute is null || SelectedDirection is null:
                 HasError = true;
-                StatusMessage = "Pick a line and a direction to continue.";
+                StatusMessage = Loc.T("Editor_PickLineDirectionValidation");
                 return false;
 
             case 1 when _forwardStops.All(s => !s.IsBoarding):
                 HasError = true;
-                StatusMessage = "Select the stop where you board.";
+                StatusMessage = Loc.T("Editor_SelectBoardingValidation");
                 return false;
 
             case 2 when Stops.All(s => !s.IsAlert):
                 HasError = true;
-                StatusMessage = "Select at least one stop to be warned at.";
+                StatusMessage = Loc.T("Editor_SelectWarningValidation");
                 return false;
 
             case 3 when SelectedDays() == WeekdayFlags.None:
                 HasError = true;
-                StatusMessage = "Select at least one day you travel.";
+                StatusMessage = Loc.T("Editor_SelectDayValidation");
                 return false;
 
             case 3 when SelectedDepartures.Count == 0:
                 HasError = true;
-                StatusMessage = "Add at least one departure time.";
+                StatusMessage = Loc.T("Editor_AddDepartureValidation");
                 return false;
 
             default:
@@ -278,20 +293,22 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
     {
         SummaryRoute = SelectedRoute is null || SelectedDirection is null
             ? string.Empty
-            : $"Line {SelectedRoute.ShortName} · {SelectedDirection.Label}";
+            : $"{Loc.F("Commute_LineTitle", SelectedRoute.ShortName)} · {SelectedDirection.Label}";
 
         foreach (var item in _forwardStops.Where(s => s.IsBoarding))
         {
-            SummaryBoarding = $"Board at {item.Name}";
+            SummaryBoarding = Loc.F("Watch_BoardAt", item.Name);
         }
 
         var alerts = Stops.Where(s => s.IsAlert).OrderBy(s => s.StopTime.Sequence).ToList();
         SummaryWarnings = alerts.Count == 0
             ? string.Empty
-            : "Warn at " + string.Join(", ", alerts.Select(a => a.Name));
+            : Loc.F("Watch_WarnAt", string.Join(", ", alerts.Select(a => a.Name)));
 
         var days = SelectedDays();
-        var dayText = days == WeekdayFlags.EveryDay ? "Every day" : DescribeDays(days);
+        var dayText = days == WeekdayFlags.EveryDay
+            ? Loc.T("Common_EveryDay")
+            : DescribeDays(days);
         var departures = string.Join(", ", SelectedDepartures.Select(d => d.Label));
         SummaryWhen = $"{dayText} · {departures}";
     }
@@ -299,13 +316,13 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
     private static string DescribeDays(WeekdayFlags days)
     {
         var names = new List<string>(7);
-        if (days.HasFlag(WeekdayFlags.Monday)) names.Add("Mon");
-        if (days.HasFlag(WeekdayFlags.Tuesday)) names.Add("Tue");
-        if (days.HasFlag(WeekdayFlags.Wednesday)) names.Add("Wed");
-        if (days.HasFlag(WeekdayFlags.Thursday)) names.Add("Thu");
-        if (days.HasFlag(WeekdayFlags.Friday)) names.Add("Fri");
-        if (days.HasFlag(WeekdayFlags.Saturday)) names.Add("Sat");
-        if (days.HasFlag(WeekdayFlags.Sunday)) names.Add("Sun");
+        if (days.HasFlag(WeekdayFlags.Monday)) names.Add(Loc.T("Common_Mon"));
+        if (days.HasFlag(WeekdayFlags.Tuesday)) names.Add(Loc.T("Common_Tue"));
+        if (days.HasFlag(WeekdayFlags.Wednesday)) names.Add(Loc.T("Common_Wed"));
+        if (days.HasFlag(WeekdayFlags.Thursday)) names.Add(Loc.T("Common_Thu"));
+        if (days.HasFlag(WeekdayFlags.Friday)) names.Add(Loc.T("Common_Fri"));
+        if (days.HasFlag(WeekdayFlags.Saturday)) names.Add(Loc.T("Common_Sat"));
+        if (days.HasFlag(WeekdayFlags.Sunday)) names.Add(Loc.T("Common_Sun"));
         return string.Join(", ", names);
     }
 
@@ -319,10 +336,10 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
 
         if (_settings.Current.ConfirmBeforeDelete &&
             !await shell.DisplayAlertAsync(
-                "Delete watch?",
-                $"Remove \"{_existing.Name}\"? This cannot be undone.",
-                "Delete",
-                "Cancel"))
+                Loc.T("Editor_DeleteConfirmTitle"),
+                Loc.F("Editor_DeleteConfirmMessage", _existing.Name),
+                Loc.T("Common_Delete"),
+                Loc.T("Common_Cancel")))
         {
             return;
         }
@@ -387,7 +404,7 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
                 if (_existing is not null)
                 {
                     IsEditing = true;
-                    Title = "Edit watch";
+                    Title = Loc.T("Editor_EditTitle");
                     OnPropertyChanged(nameof(Title));
 
                     Name = _existing.Name;
@@ -431,7 +448,7 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
             var firstCall = _data.StopTimes(firstTrip.Id).FirstOrDefault();
             var origin = firstCall is null ? string.Empty : _data.FindStop(firstCall.StopId)?.Name ?? string.Empty;
             var label = string.IsNullOrWhiteSpace(firstTrip.Headsign)
-                ? $"Direction {group.Key}"
+                ? Loc.F("Common_DirectionNumber", group.Key)
                 : string.IsNullOrEmpty(origin) ||
                   string.Equals(origin, firstTrip.Headsign, StringComparison.OrdinalIgnoreCase)
                     ? firstTrip.Headsign
@@ -606,8 +623,7 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
 
         if (notify)
         {
-            SelectionSummary = $"Boarding at {stop.Name} ({stop.Time}). " +
-                               "Now pick stops before it to be warned at.";
+            SelectionSummary = Loc.F("Editor_BoardingAt", stop.Name, stop.Time);
         }
     }
 
@@ -731,7 +747,7 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
         if (boarding is null)
         {
             HasError = true;
-            StatusMessage = "Choose a boarding stop first.";
+            StatusMessage = Loc.T("Editor_ChooseBoardingFirst");
             return;
         }
 
@@ -740,14 +756,14 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
             if (_forwardStops.IndexOf(boarding) >= 3)
             {
                 HasError = true;
-                StatusMessage = "Incoming-run warnings are only available when boarding at one of the first three stops.";
+                StatusMessage = Loc.T("Editor_IncomingFirstThree");
                 return;
             }
         }
         else if (stop.StopTime.Sequence >= boarding.StopTime.Sequence)
         {
             HasError = true;
-            StatusMessage = "Warning stops must come before your boarding stop.";
+            StatusMessage = Loc.T("Editor_WarningsBeforeBoarding");
             return;
         }
 
@@ -766,28 +782,28 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
         if (SelectedRoute is null || SelectedDirection is null)
         {
             HasError = true;
-            StatusMessage = "Select a line and a direction.";
+            StatusMessage = Loc.T("Editor_SelectLineDirection");
             return;
         }
 
         if (boarding is null)
         {
             HasError = true;
-            StatusMessage = "Select your boarding stop.";
+            StatusMessage = Loc.T("Editor_SelectBoarding");
             return;
         }
 
         if (alerts.Count == 0)
         {
             HasError = true;
-            StatusMessage = "Select at least one stop to be warned at.";
+            StatusMessage = Loc.T("Editor_SelectWarningValidation");
             return;
         }
 
         if (SelectedDepartures.Count == 0)
         {
             HasError = true;
-            StatusMessage = "Select at least one exact departure from your boarding stop.";
+            StatusMessage = Loc.T("Editor_SelectDeparture");
             return;
         }
 
@@ -796,7 +812,8 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
         watch.NameIsCustom = customName;
         watch.Name = customName
             ? Name.Trim()
-            : $"Line {SelectedRoute.ShortName} → {SelectedDirection.Label.TrimStart('→', ' ')}";
+            : Loc.F("Commute_LineTo", SelectedRoute.ShortName,
+                SelectedDirection.Label.TrimStart('→', ' '));
         watch.RouteId = SelectedRoute.Id;
         watch.RouteShortName = SelectedRoute.ShortName;
         watch.DirectionId = SelectedDirection.DirectionId;
@@ -833,7 +850,7 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
 
         await _repository.UpsertAsync(watch);
         await _scheduler.RescheduleAllAsync();
-        StatusMessage = "Watch saved";
+        StatusMessage = Loc.T("Editor_WatchSaved");
         HasError = false;
         await Shell.Current.GoToAsync("..");
     }
@@ -858,7 +875,7 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
         if (boarding is not null)
         {
             var count = Stops.Count(s => s.IsAlert);
-            SelectionSummary = $"Boarding at {boarding.Name} · {count} warning stop(s)";
+            SelectionSummary = Loc.F("Editor_BoardingSummary", boarding.Name, count);
         }
     }
 

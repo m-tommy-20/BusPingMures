@@ -629,7 +629,12 @@ Working and building (`net10.0-android`):
 - Commute (v1, direct trips only): nearest/picked boarding stop, live options
   ranked by arrival, review-and-start, heads-up boarding prompt with an
   "I'm on board" action, ongoing stops-to-destination notification, destination
-  alerts, and an OSM/Leaflet stop picker for both ends. Localisation is deferred.
+  alerts, and an OSM/Leaflet stop picker for both ends.
+- Localization: English, Romanian and Hungarian, selected in Settings (system
+  default supported). XAML strings bind to a localization source and update in
+  place; view models and item wrappers refresh their derived text through a
+  weak language-change subscription. Notifications and new alert messages use
+  the selected language; stored user data is not retranslated.
 - Background watching lives in Settings; the foreground notification is
   static (Android requires it for a foreground service) and no longer updates
   on every poll. The developer section can hide itself again, gates the

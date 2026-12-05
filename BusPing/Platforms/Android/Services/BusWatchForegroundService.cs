@@ -1,6 +1,7 @@
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
+using BusPing.Localization;
 using BusPing.Services.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -37,7 +38,7 @@ public sealed class BusWatchForegroundService : Service
 
         AndroidNotificationService.EnsureChannels();
         var notification = AndroidNotificationService.BuildServiceNotification(
-            this, "Watching your saved buses");
+            this, Loc.T("Notify_ServiceText"));
 
         if (OperatingSystem.IsAndroidVersionAtLeast(29))
         {

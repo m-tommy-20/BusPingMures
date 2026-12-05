@@ -4,6 +4,7 @@ using Android.Content.PM;
 using Android.OS;
 using AndroidX.Core.App;
 using AndroidX.Core.Content;
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services.Interfaces;
 
@@ -35,8 +36,8 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
     {
         Show(
             BusSoonId,
-            $"Line {trip.RouteShortName} in {Math.Max(0, minutes):0} min",
-            $"Bus is approaching {trip.BoardingStopName}.",
+            Loc.F("Notify_LineIn", trip.RouteShortName, $"{Math.Max(0, minutes):0}"),
+            Loc.F("Notify_Approaching", trip.BoardingStopName),
             trip);
         return Task.CompletedTask;
     }
@@ -57,12 +58,12 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
 
         var builder = new NotificationCompat.Builder(context, AndroidNotificationService.AlertChannelId)
             .SetSmallIcon(Resource.Drawable.ic_bus_notification)
-            .SetContentTitle($"Line {trip.RouteShortName} is at {trip.BoardingStopName}")
-            .SetContentText("Tap \"I'm on board\" to start the destination countdown.")
+            .SetContentTitle(Loc.F("Notify_AtStop", trip.RouteShortName, trip.BoardingStopName))
+            .SetContentText(Loc.T("Notify_BoardingPrompt"))
             .SetPriority(NotificationCompat.PriorityHigh)
             .SetAutoCancel(true)
             .SetContentIntent(OpenApp(context, trip))
-            .AddAction(0, "I'm on board", action);
+            .AddAction(0, Loc.T("Commute_OnBoard"), action);
 
         NotificationManagerCompat.From(context).Notify(BoardingPromptId, builder.Build());
         return Task.CompletedTask;
@@ -72,15 +73,21 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
         ActiveCommute trip, double? minutes, CancellationToken cancellationToken = default)
     {
         var bus = minutes is { } value
-            ? $"Bus in {Math.Max(0, value):0} min"
-            : "Locating bus…";
+            ? Loc.F("Notify_BusOnly", $"{Math.Max(0, value):0}")
+            : Loc.T("Notify_Locating");
+
+        var walkMinutes = WalkMinutes(trip.BoardingWalkMeters);
+        var meters = $"{trip.BoardingWalkMeters:0}";
 
         var text = trip.BoardingWalkMeters switch
         {
             < 0 => bus,
-            <= 5 => $"At the stop · {bus}",
-            _ => $"~{WalkMinutes(trip.BoardingWalkMeters)} min walk " +
-                 $"({trip.BoardingWalkMeters:0} m) · {bus}",
+            <= 5 => minutes is { } atStop
+                ? Loc.F("Notify_AtStopText", $"{Math.Max(0, atStop):0}")
+                : $"{Loc.T("Commute_AtBoarding")} · {bus}",
+            _ => minutes is { } eta
+                ? Loc.F("Notify_WaitingText", walkMinutes, meters, $"{Math.Max(0, eta):0}")
+                : $"{Loc.F("Commute_WalkToStop", walkMinutes, meters)} · {bus}",
         };
 
         UpdateOngoing(trip, text);
@@ -94,8 +101,10 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
         CancellationToken cancellationToken = default)
     {
         var stops = Math.Max(0, stopsRemaining);
-        var eta = minutes is { } value ? $" · {Math.Max(0, value):0} min" : string.Empty;
-        UpdateOngoing(trip, $"{stops} stop{(stops == 1 ? string.Empty : "s")} remaining{eta}");
+        var text = minutes is { } value
+            ? Loc.F("Notify_OnboardText", stops, $"{Math.Max(0, value):0}")
+            : Loc.F("Notify_OnboardTextNoEta", stops);
+        UpdateOngoing(trip, text);
         return Task.CompletedTask;
     }
 
@@ -104,8 +113,8 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
     {
         Show(
             DestinationSoonId,
-            $"{Math.Max(1, stopsRemaining)} stops to {trip.DestinationStopName}",
-            "Get ready to get off.",
+            Loc.F("Notify_DestinationSoonTitle", Math.Max(1, stopsRemaining), trip.DestinationStopName),
+            Loc.T("Notify_GetReady"),
             trip);
         return Task.CompletedTask;
     }
@@ -114,8 +123,8 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
     {
         Show(
             ArrivedId,
-            $"You've arrived at {trip.DestinationStopName}",
-            $"Line {trip.RouteShortName} reached your stop.",
+            Loc.F("Notify_ArrivedTitle", trip.DestinationStopName),
+            Loc.F("Notify_ArrivedText", trip.RouteShortName),
             trip);
         return Task.CompletedTask;
     }
@@ -134,7 +143,7 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
         if (BusWatchForegroundService.IsRunning)
         {
             var generic = AndroidNotificationService.BuildServiceNotification(
-                context, "Watching your saved buses");
+                context, Loc.T("Notify_ServiceText"));
             manager.Notify(AndroidNotificationService.ServiceNotificationId, generic);
         }
         else
@@ -151,7 +160,7 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
 
         var builder = new NotificationCompat.Builder(context, AndroidNotificationService.ServiceChannelId)
             .SetSmallIcon(Resource.Drawable.ic_bus_notification)
-            .SetContentTitle($"Line {trip.RouteShortName} → {trip.DestinationStopName}")
+            .SetContentTitle(Loc.F("Notify_OnboardTitle", trip.RouteShortName, trip.DestinationStopName))
             .SetContentText(text)
             .SetStyle(new NotificationCompat.BigTextStyle().BigText(text))
             .SetOngoing(true)

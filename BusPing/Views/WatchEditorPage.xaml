@@ -4,6 +4,7 @@
     x:Name="EditorRoot"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:loc="clr-namespace:BusPing.Localization"
     Title="{Binding Title}">
 
     <Grid Padding="{StaticResource PagePadding}"
@@ -20,14 +21,14 @@
                 <!-- Step 1: line and direction -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceMd}"
                                      IsVisible="{Binding IsStep0}">
-                    <Label Text="Pick your line" Style="{StaticResource SectionTitle}" />
-                    <Label Text="Choose the line and the direction you travel."
+                    <Label Text="{loc:Tr Editor_PickLine}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{loc:Tr Editor_PickLineHint}"
                            Style="{StaticResource Caption}" />
-                    <Picker Title="Line"
+                    <Picker Title="{loc:Tr Common_Line}"
                             ItemsSource="{Binding Routes}"
                             ItemDisplayBinding="{Binding Label}"
                             SelectedItem="{Binding SelectedRoute}" />
-                    <Picker Title="Direction"
+                    <Picker Title="{loc:Tr Common_Direction}"
                             ItemsSource="{Binding Directions}"
                             ItemDisplayBinding="{Binding Label}"
                             SelectedItem="{Binding SelectedDirection}" />
@@ -36,8 +37,8 @@
                 <!-- Step 2: boarding stop -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceSm}"
                                      IsVisible="{Binding IsStep1}">
-                    <Label Text="Where do you board?" Style="{StaticResource SectionTitle}" />
-                    <Label Text="Select the stop where you get on. Stops before it can be used for warnings."
+                    <Label Text="{loc:Tr Editor_WhereBoard}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{loc:Tr Editor_WhereBoardHint}"
                            Style="{StaticResource Caption}" />
 
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding BoardingStops}" Spacing="0">
@@ -68,8 +69,8 @@
                 <!-- Step 3: warning stops -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceSm}"
                                      IsVisible="{Binding IsStep2}">
-                    <Label Text="Where should we warn you?" Style="{StaticResource SectionTitle}" />
-                    <Label Text="Pick the stops before your boarding stop. BusPing notifies you when your bus reaches them. When you board near the start, the stops on the incoming run are included as well."
+                    <Label Text="{loc:Tr Editor_WhereWarn}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{loc:Tr Editor_WhereWarnHint}"
                            Style="{StaticResource Caption}" />
 
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding Stops}" Spacing="0">
@@ -101,51 +102,51 @@
                 <!-- Step 4: days and departures -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceMd}"
                                      IsVisible="{Binding IsStep3}">
-                    <Label Text="When do you travel?" Style="{StaticResource SectionTitle}" />
-                    <Label Text="Choose the days you travel, then add the departures you want to catch."
+                    <Label Text="{loc:Tr Editor_WhenTravel}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{loc:Tr Editor_WhenTravelHint}"
                            Style="{StaticResource Caption}" />
 
-                    <Label Text="Days" Style="{StaticResource FieldLabel}" />
+                    <Label Text="{loc:Tr Editor_Days}" Style="{StaticResource FieldLabel}" />
                     <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
                         <HorizontalStackLayout Margin="0,0,8,0">
                             <CheckBox IsChecked="{Binding Monday}" />
-                            <Label Text="Mon" FontSize="12" VerticalOptions="Center" />
+                            <Label Text="{loc:Tr Common_Mon}" FontSize="12" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                         <HorizontalStackLayout Margin="0,0,8,0">
                             <CheckBox IsChecked="{Binding Tuesday}" />
-                            <Label Text="Tue" FontSize="12" VerticalOptions="Center" />
+                            <Label Text="{loc:Tr Common_Tue}" FontSize="12" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                         <HorizontalStackLayout Margin="0,0,8,0">
                             <CheckBox IsChecked="{Binding Wednesday}" />
-                            <Label Text="Wed" FontSize="12" VerticalOptions="Center" />
+                            <Label Text="{loc:Tr Common_Wed}" FontSize="12" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                         <HorizontalStackLayout Margin="0,0,8,0">
                             <CheckBox IsChecked="{Binding Thursday}" />
-                            <Label Text="Thu" FontSize="12" VerticalOptions="Center" />
+                            <Label Text="{loc:Tr Common_Thu}" FontSize="12" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                         <HorizontalStackLayout Margin="0,0,8,0">
                             <CheckBox IsChecked="{Binding Friday}" />
-                            <Label Text="Fri" FontSize="12" VerticalOptions="Center" />
+                            <Label Text="{loc:Tr Common_Fri}" FontSize="12" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                         <HorizontalStackLayout Margin="0,0,8,0">
                             <CheckBox IsChecked="{Binding Saturday}" />
-                            <Label Text="Sat" FontSize="12" VerticalOptions="Center" />
+                            <Label Text="{loc:Tr Common_Sat}" FontSize="12" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                         <HorizontalStackLayout>
                             <CheckBox IsChecked="{Binding Sunday}" />
-                            <Label Text="Sun" FontSize="12" VerticalOptions="Center" />
+                            <Label Text="{loc:Tr Common_Sun}" FontSize="12" VerticalOptions="Center" />
                         </HorizontalStackLayout>
                     </FlexLayout>
 
-                    <Label Text="Departures" Style="{StaticResource FieldLabel}" />
+                    <Label Text="{loc:Tr Editor_Departures}" Style="{StaticResource FieldLabel}" />
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
                         <Picker Grid.Column="0"
-                                Title="Departure time"
+                                Title="{loc:Tr Editor_DepartureTime}"
                                 ItemsSource="{Binding AvailableDepartures}"
                                 ItemDisplayBinding="{Binding Label}"
                                 SelectedItem="{Binding SelectedDepartureOption}" />
                         <Button Grid.Column="1"
-                                Text="Add"
+                                Text="{loc:Tr Common_Add}"
                                 FontSize="12"
                                 Padding="12,6"
                                 Style="{StaticResource SecondaryButton}"
@@ -162,7 +163,7 @@
                                            Style="{StaticResource Body}"
                                            VerticalOptions="Center" />
                                     <Button Grid.Column="1"
-                                            Text="Remove"
+                                            Text="{loc:Tr Common_Remove}"
                                             FontSize="10"
                                             Padding="8,2"
                                             Style="{StaticResource GhostButton}"
@@ -178,10 +179,10 @@
                 <!-- Step 5: name and review -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceMd}"
                                      IsVisible="{Binding IsStep4}">
-                    <Label Text="Name your watch" Style="{StaticResource SectionTitle}" />
-                    <Label Text="Optional — a default name is created from the line and direction."
+                    <Label Text="{loc:Tr Editor_NameWatch}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{loc:Tr Editor_NameHint}"
                            Style="{StaticResource Caption}" />
-                    <Entry Placeholder="Watch name (optional)" Text="{Binding Name}" />
+                    <Entry Placeholder="{loc:Tr Editor_WatchNameOptional}" Text="{Binding Name}" />
 
                     <Border Style="{StaticResource Card}">
                         <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
@@ -194,7 +195,7 @@
                         </VerticalStackLayout>
                     </Border>
 
-                    <Button Text="Delete this watch"
+                    <Button Text="{loc:Tr Editor_DeleteWatch}"
                             Style="{StaticResource DangerButton}"
                             HorizontalOptions="Start"
                             IsVisible="{Binding ShowDelete}"
@@ -211,17 +212,17 @@
 
         <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
             <Button Grid.Column="0"
-                    Text="Back"
+                    Text="{loc:Tr Common_Back}"
                     IsVisible="{Binding ShowBack}"
                     Style="{StaticResource SecondaryButton}"
                     Command="{Binding BackCommand}" />
             <Button Grid.Column="2"
-                    Text="Next"
+                    Text="{loc:Tr Common_Next}"
                     IsVisible="{Binding ShowNext}"
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding NextCommand}" />
             <Button Grid.Column="2"
-                    Text="Save watch"
+                    Text="{loc:Tr Editor_SaveWatch}"
                     IsVisible="{Binding ShowSave}"
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding SaveCommand}" />

@@ -1,0 +1,861 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_Direction" xml:space="preserve">
+    <value>Direction</value>
+  </data>
+  <data name="Common_Line" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="Common_Departures" xml:space="preserve">
+    <value>Departures</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Common_Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Common_Tomorrow" xml:space="preserve">
+    <value>Tomorrow</value>
+  </data>
+  <data name="Common_EveryDay" xml:space="preserve">
+    <value>Every day</value>
+  </data>
+  <data name="Common_NoDays" xml:space="preserve">
+    <value>no days selected</value>
+  </data>
+  <data name="Common_Mon" xml:space="preserve">
+    <value>Mon</value>
+  </data>
+  <data name="Common_Tue" xml:space="preserve">
+    <value>Tue</value>
+  </data>
+  <data name="Common_Wed" xml:space="preserve">
+    <value>Wed</value>
+  </data>
+  <data name="Common_Thu" xml:space="preserve">
+    <value>Thu</value>
+  </data>
+  <data name="Common_Fri" xml:space="preserve">
+    <value>Fri</value>
+  </data>
+  <data name="Common_Sat" xml:space="preserve">
+    <value>Sat</value>
+  </data>
+  <data name="Common_Sun" xml:space="preserve">
+    <value>Sun</value>
+  </data>
+  <data name="Common_DirectionNumber" xml:space="preserve">
+    <value>Direction {0}</value>
+  </data>
+  <data name="Common_Bus" xml:space="preserve">
+    <value>Bus {0}</value>
+  </data>
+  <data name="Common_StopsRemaining" xml:space="preserve">
+    <value>{0} stop(s) remaining</value>
+  </data>
+  <data name="Tab_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Tab_Commute" xml:space="preserve">
+    <value>Commute</value>
+  </data>
+  <data name="Tab_Routes" xml:space="preserve">
+    <value>Routes</value>
+  </data>
+  <data name="Tab_Watches" xml:space="preserve">
+    <value>Watches</value>
+  </data>
+  <data name="Tab_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Dashboard_Subtitle" xml:space="preserve">
+    <value>Live bus alerts for TÃ¢rgu MureÈ™</value>
+  </data>
+  <data name="Dashboard_YourWatches" xml:space="preserve">
+    <value>Your watches</value>
+  </data>
+  <data name="Dashboard_NoWatches" xml:space="preserve">
+    <value>No watches yet â€” add your first route on the Watches tab.</value>
+  </data>
+  <data name="Dashboard_VehiclesOnRoad" xml:space="preserve">
+    <value>{0} vehicles on the road</value>
+  </data>
+  <data name="Dashboard_ScheduleNotLoaded" xml:space="preserve">
+    <value>Schedule not loaded</value>
+  </data>
+  <data name="Dashboard_LiveNotLoaded" xml:space="preserve">
+    <value>Live data not loaded</value>
+  </data>
+  <data name="Dashboard_BatteryWarning" xml:space="preserve">
+    <value>Battery optimisation is on â€” alerts may be delayed. Open Settings â†’ Battery guidance.</value>
+  </data>
+  <data name="Dashboard_WatchingOn" xml:space="preserve">
+    <value>Background watching is on. Alerts arrive even when the app is closed.</value>
+  </data>
+  <data name="Dashboard_WatchingOff" xml:space="preserve">
+    <value>Background watching is off. Start it to receive alerts on your phone.</value>
+  </data>
+  <data name="Dashboard_Snapped" xml:space="preserve">
+    <value>Updated {0} watch schedule(s) to the current timetable.</value>
+  </data>
+  <data name="Dashboard_LiveStale" xml:space="preserve">
+    <value>Live data unavailable â€” showing {0} cached vehicles</value>
+  </data>
+  <data name="Dashboard_LiveSeen" xml:space="preserve">
+    <value>Live: {0} vehicles seen {1}</value>
+  </data>
+  <data name="Dashboard_WatchingStarted" xml:space="preserve">
+    <value>Watching in the background.</value>
+  </data>
+  <data name="Dashboard_WatchingStartFailed" xml:space="preserve">
+    <value>Android did not start the watcher. Check notification permissions.</value>
+  </data>
+  <data name="Dashboard_WatchingStopped" xml:space="preserve">
+    <value>Background watching stopped.</value>
+  </data>
+  <data name="Dashboard_LoadingSchedule" xml:space="preserve">
+    <value>Loading scheduleâ€¦</value>
+  </data>
+  <data name="Dashboard_ScheduleCount" xml:space="preserve">
+    <value>Schedule: {0} lines Â· {1} stops</value>
+  </data>
+  <data name="Dashboard_ScheduleUnavailable" xml:space="preserve">
+    <value>Schedule unavailable</value>
+  </data>
+  <data name="Watch_BoardAt" xml:space="preserve">
+    <value>Board at {0}</value>
+  </data>
+  <data name="Watch_WarnAt" xml:space="preserve">
+    <value>Warn at {0}</value>
+  </data>
+  <data name="Watch_NoWarnings" xml:space="preserve">
+    <value>No warning stops selected</value>
+  </data>
+  <data name="Watch_Departures" xml:space="preserve">
+    <value>Departures {0}</value>
+  </data>
+  <data name="Watch_NoDepartureSelected" xml:space="preserve">
+    <value>No departure selected</value>
+  </data>
+  <data name="Watch_NoUpcoming" xml:space="preserve">
+    <value>No upcoming departure</value>
+  </data>
+  <data name="Watch_NextDeparture" xml:space="preserve">
+    <value>Next departure {0}</value>
+  </data>
+  <data name="Watch_NextDepartureDay" xml:space="preserve">
+    <value>Next departure {0} {1}</value>
+  </data>
+  <data name="Watch_Updated" xml:space="preserve">
+    <value>updated {0}</value>
+  </data>
+  <data name="Watch_StopsAway" xml:space="preserve">
+    <value>{0} Â· {1} stop(s) away</value>
+  </data>
+  <data name="Watch_MinTo" xml:space="preserve">
+    <value>{0} min to {1}</value>
+  </data>
+  <data name="Watch_Inbound" xml:space="preserve">
+    <value>{0} inbound</value>
+  </data>
+  <data name="Watch_Then" xml:space="preserve">
+    <value>{0}, then {1}</value>
+  </data>
+  <data name="Watch_Waiting" xml:space="preserve">
+    <value>Waiting for a bus</value>
+  </data>
+  <data name="Watch_NoVehicle" xml:space="preserve">
+    <value>No matching vehicle in the live feed yet. {0}.</value>
+  </data>
+  <data name="Watch_OutsideWindow" xml:space="preserve">
+    <value>Outside the watch window</value>
+  </data>
+  <data name="Watch_GtfsConfirmed" xml:space="preserve">
+    <value>GTFS-confirmed</value>
+  </data>
+  <data name="Watch_DirectionDetected" xml:space="preserve">
+    <value>direction detected</value>
+  </data>
+  <data name="Routes_SearchPlaceholder" xml:space="preserve">
+    <value>Search line number or name</value>
+  </data>
+  <data name="Routes_CurrentLocation" xml:space="preserve">
+    <value>Current location</value>
+  </data>
+  <data name="Routes_NoLive" xml:space="preserve">
+    <value>No live buses for this direction right now.</value>
+  </data>
+  <data name="Routes_ChooseLine" xml:space="preserve">
+    <value>Choose a line to see its stops</value>
+  </data>
+  <data name="Routes_ChooseLineDirection" xml:space="preserve">
+    <value>Choose a line and a direction</value>
+  </data>
+  <data name="Routes_NoService7" xml:space="preserve">
+    <value>No service in the next 7 days</value>
+  </data>
+  <data name="Routes_NoScheduledDepartures" xml:space="preserve">
+    <value>No scheduled departures</value>
+  </data>
+  <data name="Routes_ChooseDeparture" xml:space="preserve">
+    <value>Choose a departure</value>
+  </data>
+  <data name="Routes_NoStops" xml:space="preserve">
+    <value>No scheduled stops for this departure</value>
+  </data>
+  <data name="Routes_TimelineSummary" xml:space="preserve">
+    <value>Departure {0} from {1} Â· {2} stops Â· arrives {3}</value>
+  </data>
+  <data name="Routes_Detail" xml:space="preserve">
+    <value>{0} scheduled trips Â· {1} stops</value>
+  </data>
+  <data name="Routes_Trips" xml:space="preserve">
+    <value>{0} trips</value>
+  </data>
+  <data name="Current_At" xml:space="preserve">
+    <value>At {0}</value>
+  </data>
+  <data name="Current_HeadingTo" xml:space="preserve">
+    <value>Heading to {0}</value>
+  </data>
+  <data name="Watches_YourRules" xml:space="preserve">
+    <value>Your watch rules</value>
+  </data>
+  <data name="Watches_EmptyTitle" xml:space="preserve">
+    <value>No watches yet.</value>
+  </data>
+  <data name="Watches_EmptyBody" xml:space="preserve">
+    <value>Create a watch to be notified before your bus reaches your stop.</value>
+  </data>
+  <data name="Watches_Disable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="Watches_Enable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>Changes apply immediately.</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Settings_FollowSystem" xml:space="preserve">
+    <value>Follow system</value>
+  </data>
+  <data name="Settings_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_ThemeHint" xml:space="preserve">
+    <value>Changes apply immediately.</value>
+  </data>
+  <data name="Settings_BackgroundReliability" xml:space="preserve">
+    <value>Background reliability</value>
+  </data>
+  <data name="Settings_BatteryGuidance" xml:space="preserve">
+    <value>Battery optimisation guidance</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings_AboutText" xml:space="preserve">
+    <value>BusPing 1.0 â€” student project. Live data: live.transportlocal.ro. Schedules: GTFS feed from the same host.</value>
+  </data>
+  <data name="Settings_Developer" xml:space="preserve">
+    <value>Developer</value>
+  </data>
+  <data name="Settings_DeveloperSubtitle" xml:space="preserve">
+    <value>Hidden tools used for testing the watcher.</value>
+  </data>
+  <data name="Settings_StartWatching" xml:space="preserve">
+    <value>Start watching</value>
+  </data>
+  <data name="Settings_StopWatching" xml:space="preserve">
+    <value>Stop watching</value>
+  </data>
+  <data name="Settings_Watching" xml:space="preserve">
+    <value>Watching</value>
+  </data>
+  <data name="Settings_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_WatchingSummaryOn" xml:space="preserve">
+    <value>Watching in the background. Alerts arrive even when the app is closed.</value>
+  </data>
+  <data name="Settings_WatchingSummaryOff" xml:space="preserve">
+    <value>Watching is off. Normally your saved alarms start it automatically; you can start it here for testing.</value>
+  </data>
+  <data name="Settings_WatcherTuning" xml:space="preserve">
+    <value>Watcher tuning</value>
+  </data>
+  <data name="Settings_PollEvery" xml:space="preserve">
+    <value>Poll every {0} seconds</value>
+  </data>
+  <data name="Settings_DefaultWarning" xml:space="preserve">
+    <value>Default warning: {0} minutes before</value>
+  </data>
+  <data name="Settings_NotificationSound" xml:space="preserve">
+    <value>Notification sound</value>
+  </data>
+  <data name="Settings_SaveWatcherSettings" xml:space="preserve">
+    <value>Save watcher settings</value>
+  </data>
+  <data name="Settings_Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Settings_DataText" xml:space="preserve">
+    <value>BusPing reads the public GTFS feed and live vehicle positions published by the TÃ¢rgu MureÈ™ local transport operator. The timetable is also checked automatically once a day at startup.</value>
+  </data>
+  <data name="Settings_RefreshSchedule" xml:space="preserve">
+    <value>Refresh schedule now</value>
+  </data>
+  <data name="Settings_AlertHistory" xml:space="preserve">
+    <value>Alert history</value>
+  </data>
+  <data name="Settings_DisableDeveloper" xml:space="preserve">
+    <value>Disable developer mode</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>Settings saved</value>
+  </data>
+  <data name="Settings_DownloadingSchedule" xml:space="preserve">
+    <value>Downloading scheduleâ€¦</value>
+  </data>
+  <data name="Settings_ScheduleUpdated" xml:space="preserve">
+    <value>Updated: {0} lines Â· {1} stops</value>
+  </data>
+  <data name="Settings_ScheduleReAligned" xml:space="preserve">
+    <value>{0} watch schedule(s) re-aligned</value>
+  </data>
+  <data name="Settings_UpdateFailed" xml:space="preserve">
+    <value>Update failed</value>
+  </data>
+  <data name="Settings_WatchingStarted" xml:space="preserve">
+    <value>Watching in the background.</value>
+  </data>
+  <data name="Settings_WatchingStartFailed" xml:space="preserve">
+    <value>Android did not start the watcher.</value>
+  </data>
+  <data name="Settings_WatchingStopped" xml:space="preserve">
+    <value>Watching stopped.</value>
+  </data>
+  <data name="Settings_DevModeTitle" xml:space="preserve">
+    <value>Developer mode</value>
+  </data>
+  <data name="Settings_DevModeUnlocked" xml:space="preserve">
+    <value>You unlocked Developer mode.</value>
+  </data>
+  <data name="Settings_DevTapsRemaining" xml:space="preserve">
+    <value>{0} more tap(s) until Developer mode</value>
+  </data>
+  <data name="Settings_BatteryExempt" xml:space="preserve">
+    <value>BusPing is exempt from battery optimisation.</value>
+  </data>
+  <data name="Settings_BatteryOptimised" xml:space="preserve">
+    <value>Battery optimisation is on â€” background alerts may be delayed or stopped.</value>
+  </data>
+  <data name="Settings_Exempt" xml:space="preserve">
+    <value>Exempt</value>
+  </data>
+  <data name="Settings_Optimised" xml:space="preserve">
+    <value>Optimised</value>
+  </data>
+  <data name="Editor_AddTitle" xml:space="preserve">
+    <value>Add watch</value>
+  </data>
+  <data name="Editor_EditTitle" xml:space="preserve">
+    <value>Edit watch</value>
+  </data>
+  <data name="Editor_Step" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="Editor_PickLine" xml:space="preserve">
+    <value>Pick your line</value>
+  </data>
+  <data name="Editor_PickLineHint" xml:space="preserve">
+    <value>Choose the line and the direction you travel.</value>
+  </data>
+  <data name="Editor_WhereBoard" xml:space="preserve">
+    <value>Where do you board?</value>
+  </data>
+  <data name="Editor_WhereBoardHint" xml:space="preserve">
+    <value>Select the stop where you get on. Stops before it can be used for warnings.</value>
+  </data>
+  <data name="Editor_WhereWarn" xml:space="preserve">
+    <value>Where should we warn you?</value>
+  </data>
+  <data name="Editor_WhereWarnHint" xml:space="preserve">
+    <value>Pick the stops before your boarding stop. BusPing notifies you when your bus reaches them. When you board near the start, the stops on the incoming run are included as well.</value>
+  </data>
+  <data name="Editor_WhenTravel" xml:space="preserve">
+    <value>When do you travel?</value>
+  </data>
+  <data name="Editor_WhenTravelHint" xml:space="preserve">
+    <value>Choose the days you travel, then add the departures you want to catch.</value>
+  </data>
+  <data name="Editor_Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="Editor_Departures" xml:space="preserve">
+    <value>Departures</value>
+  </data>
+  <data name="Editor_DepartureTime" xml:space="preserve">
+    <value>Departure time</value>
+  </data>
+  <data name="Editor_NameWatch" xml:space="preserve">
+    <value>Name your watch</value>
+  </data>
+  <data name="Editor_NameHint" xml:space="preserve">
+    <value>Optional â€” a default name is created from the line and direction.</value>
+  </data>
+  <data name="Editor_WatchNameOptional" xml:space="preserve">
+    <value>Watch name (optional)</value>
+  </data>
+  <data name="Editor_DeleteWatch" xml:space="preserve">
+    <value>Delete this watch</value>
+  </data>
+  <data name="Editor_SaveWatch" xml:space="preserve">
+    <value>Save watch</value>
+  </data>
+  <data name="Editor_LineAndDirection" xml:space="preserve">
+    <value>Line and direction</value>
+  </data>
+  <data name="Editor_BoardingAndWarnings" xml:space="preserve">
+    <value>Boarding and warnings</value>
+  </data>
+  <data name="Editor_BoardWarnHint" xml:space="preserve">
+    <value>Tap Board on the stop where you get on, then Warn on the stops before it where you want an alert.</value>
+  </data>
+  <data name="Editor_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Editor_WatchName" xml:space="preserve">
+    <value>Watch name</value>
+  </data>
+  <data name="Editor_SaveChanges" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Editor_Boarding" xml:space="preserve">
+    <value>Board</value>
+  </data>
+  <data name="Editor_BoardingSelected" xml:space="preserve">
+    <value>Boarding âœ“</value>
+  </data>
+  <data name="Editor_Warn" xml:space="preserve">
+    <value>Warn</value>
+  </data>
+  <data name="Editor_WarnSelected" xml:space="preserve">
+    <value>Warn âœ“</value>
+  </data>
+  <data name="Editor_Incoming" xml:space="preserve">
+    <value>(incoming)</value>
+  </data>
+  <data name="Editor_PickLineDirectionValidation" xml:space="preserve">
+    <value>Pick a line and a direction to continue.</value>
+  </data>
+  <data name="Editor_SelectBoardingValidation" xml:space="preserve">
+    <value>Select the stop where you board.</value>
+  </data>
+  <data name="Editor_SelectWarningValidation" xml:space="preserve">
+    <value>Select at least one stop to be warned at.</value>
+  </data>
+  <data name="Editor_SelectDayValidation" xml:space="preserve">
+    <value>Select at least one day you travel.</value>
+  </data>
+  <data name="Editor_AddDepartureValidation" xml:space="preserve">
+    <value>Add at least one departure time.</value>
+  </data>
+  <data name="Editor_SelectionInitial" xml:space="preserve">
+    <value>Pick a line, then choose your boarding stop.</value>
+  </data>
+  <data name="Editor_BoardingAt" xml:space="preserve">
+    <value>Boarding at {0} ({1}). Now pick stops before it to be warned at.</value>
+  </data>
+  <data name="Editor_BoardingSummary" xml:space="preserve">
+    <value>Boarding at {0} Â· {1} warning stop(s)</value>
+  </data>
+  <data name="Editor_ChooseBoardingFirst" xml:space="preserve">
+    <value>Choose a boarding stop first.</value>
+  </data>
+  <data name="Editor_IncomingFirstThree" xml:space="preserve">
+    <value>Incoming-run warnings are only available when boarding at one of the first three stops.</value>
+  </data>
+  <data name="Editor_WarningsBeforeBoarding" xml:space="preserve">
+    <value>Warning stops must come before your boarding stop.</value>
+  </data>
+  <data name="Editor_SelectLineDirection" xml:space="preserve">
+    <value>Select a line and a direction.</value>
+  </data>
+  <data name="Editor_SelectBoarding" xml:space="preserve">
+    <value>Select your boarding stop.</value>
+  </data>
+  <data name="Editor_SelectDeparture" xml:space="preserve">
+    <value>Select at least one exact departure from your boarding stop.</value>
+  </data>
+  <data name="Editor_WatchSaved" xml:space="preserve">
+    <value>Watch saved</value>
+  </data>
+  <data name="Editor_DeleteConfirmTitle" xml:space="preserve">
+    <value>Delete watch?</value>
+  </data>
+  <data name="Editor_DeleteConfirmMessage" xml:space="preserve">
+    <value>Remove "{0}"? This cannot be undone.</value>
+  </data>
+  <data name="Alerts_Title" xml:space="preserve">
+    <value>Alerts</value>
+  </data>
+  <data name="Alerts_Total" xml:space="preserve">
+    <value>alerts fired</value>
+  </data>
+  <data name="Alerts_AverageEta" xml:space="preserve">
+    <value>average ETA at alert</value>
+  </data>
+  <data name="Alerts_Last14" xml:space="preserve">
+    <value>Last 14 days</value>
+  </data>
+  <data name="Alerts_ClearHistory" xml:space="preserve">
+    <value>Clear history</value>
+  </data>
+  <data name="Alerts_EmptyTitle" xml:space="preserve">
+    <value>No alerts yet.</value>
+  </data>
+  <data name="Alerts_EmptyBody" xml:space="preserve">
+    <value>When a watch fires, the event appears here with the ETA it was based on.</value>
+  </data>
+  <data name="Alerts_ClearConfirmTitle" xml:space="preserve">
+    <value>Clear history?</value>
+  </data>
+  <data name="Alerts_ClearConfirmMessage" xml:space="preserve">
+    <value>Delete every stored alert event?</value>
+  </data>
+  <data name="Alerts_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Alerts_Daily" xml:space="preserve">
+    <value>{0} Â· {1} alert(s)</value>
+  </data>
+  <data name="Alerts_MinTo" xml:space="preserve">
+    <value>{0} min to {1}</value>
+  </data>
+  <data name="Battery_Title" xml:space="preserve">
+    <value>Battery guidance</value>
+  </data>
+  <data name="Battery_StatusOk" xml:space="preserve">
+    <value>BusPing can run in the background</value>
+  </data>
+  <data name="Battery_StatusWarn" xml:space="preserve">
+    <value>Battery optimisation may delay alerts</value>
+  </data>
+  <data name="Battery_DetailOk" xml:space="preserve">
+    <value>Android will not stop BusPing while it is watching. Keep the ongoing notification enabled.</value>
+  </data>
+  <data name="Battery_DetailWarn" xml:space="preserve">
+    <value>Android may pause or kill background apps to save power. Allow BusPing to run without restrictions, otherwise alerts can arrive late or not at all.</value>
+  </data>
+  <data name="Battery_Allow" xml:space="preserve">
+    <value>Allow background activity</value>
+  </data>
+  <data name="Battery_AllowHint" xml:space="preserve">
+    <value>Opens the system dialog that exempts BusPing from battery optimisation.</value>
+  </data>
+  <data name="Battery_CheckAgain" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="Battery_OpenSettings" xml:space="preserve">
+    <value>Open app settings</value>
+  </data>
+  <data name="Battery_ManufacturerNotes" xml:space="preserve">
+    <value>Manufacturer notes</value>
+  </data>
+  <data name="Battery_XiaomiTitle" xml:space="preserve">
+    <value>Xiaomi / POCO / Redmi (MIUI, HyperOS)</value>
+  </data>
+  <data name="Battery_XiaomiText" xml:space="preserve">
+    <value>Settings â†’ Apps â†’ Manage apps â†’ BusPing â†’ Autostart: on. Then Battery saver â†’ No restrictions. Also lock BusPing in the recent-apps list.</value>
+  </data>
+  <data name="Battery_SamsungTitle" xml:space="preserve">
+    <value>Samsung (One UI)</value>
+  </data>
+  <data name="Battery_SamsungText" xml:space="preserve">
+    <value>Settings â†’ Battery â†’ Background usage limits â†’ remove BusPing from Sleeping apps and Deep sleeping apps.</value>
+  </data>
+  <data name="Battery_HuaweiTitle" xml:space="preserve">
+    <value>Huawei / Honor</value>
+  </data>
+  <data name="Battery_HuaweiText" xml:space="preserve">
+    <value>Settings â†’ Battery â†’ App launch â†’ BusPing â†’ Manage manually: enable Auto-launch, Secondary launch and Run in background.</value>
+  </data>
+  <data name="Battery_OnePlusTitle" xml:space="preserve">
+    <value>OnePlus / OPPO / Realme</value>
+  </data>
+  <data name="Battery_OnePlusText" xml:space="preserve">
+    <value>Settings â†’ Battery â†’ Battery optimisation â†’ BusPing â†’ Don't optimise. Allow auto-launch in the app's battery settings.</value>
+  </data>
+  <data name="Battery_Notice" xml:space="preserve">
+    <value>The ongoing 'BusPing is watching' notification is required by Android for background location-style work. Do not hide it: without it the system may stop the watcher.</value>
+  </data>
+  <data name="Commute_Title" xml:space="preserve">
+    <value>Commute</value>
+  </data>
+  <data name="Commute_From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Commute_To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Commute_FromPlaceholder" xml:space="preserve">
+    <value>e.g. PiaÈ›a Trandafirilor</value>
+  </data>
+  <data name="Commute_ToPlaceholder" xml:space="preserve">
+    <value>e.g. Shopping City</value>
+  </data>
+  <data name="Commute_LocationUnavailable" xml:space="preserve">
+    <value>Location unavailable â€” search for your boarding stop.</value>
+  </data>
+  <data name="Commute_Departures" xml:space="preserve">
+    <value>Departures</value>
+  </data>
+  <data name="Commute_NoDirect" xml:space="preserve">
+    <value>No direct bus found for that pair right now.</value>
+  </data>
+  <data name="Commute_Start" xml:space="preserve">
+    <value>Start commute</value>
+  </data>
+  <data name="Commute_Cancel" xml:space="preserve">
+    <value>Cancel commute</value>
+  </data>
+  <data name="Commute_OnBoard" xml:space="preserve">
+    <value>I'm on board</value>
+  </data>
+  <data name="Commute_CountdownHint" xml:space="preserve">
+    <value>The destination countdown continues in the notification while the screen is off.</value>
+  </data>
+  <data name="Commute_BoardAt" xml:space="preserve">
+    <value>Board at {0}</value>
+  </data>
+  <data name="Commute_GetOffAt" xml:space="preserve">
+    <value>get off at {0}</value>
+  </data>
+  <data name="Commute_ActiveDetail" xml:space="preserve">
+    <value>Board at {0} Â· get off at {1}</value>
+  </data>
+  <data name="Commute_WalkToStop" xml:space="preserve">
+    <value>~{0} min walk to the stop ({1} m)</value>
+  </data>
+  <data name="Commute_AtBoarding" xml:space="preserve">
+    <value>You are at the boarding stop</value>
+  </data>
+  <data name="Commute_WalkUnavailable" xml:space="preserve">
+    <value>Walk time unavailable</value>
+  </data>
+  <data name="Commute_BusIn" xml:space="preserve">
+    <value>Bus in {0} min</value>
+  </data>
+  <data name="Commute_LocatingBus" xml:space="preserve">
+    <value>Locating the busâ€¦</value>
+  </data>
+  <data name="Commute_LiveUnavailable" xml:space="preserve">
+    <value>Live position unavailable; showing the last known state</value>
+  </data>
+  <data name="Commute_LiveUnavailableShort" xml:space="preserve">
+    <value>Live position unavailable</value>
+  </data>
+  <data name="Commute_StopsUntil" xml:space="preserve">
+    <value>{0} stop(s) until {1}</value>
+  </data>
+  <data name="Commute_Updating" xml:space="preserve">
+    <value>Updatingâ€¦</value>
+  </data>
+  <data name="Commute_WalkMinutes" xml:space="preserve">
+    <value>~{0} min walk</value>
+  </data>
+  <data name="Commute_AtStop" xml:space="preserve">
+    <value>at the stop</value>
+  </data>
+  <data name="Commute_WalkUnavailableShort" xml:space="preserve">
+    <value>walk time unavailable</value>
+  </data>
+  <data name="Commute_BusInRide" xml:space="preserve">
+    <value>Bus in {0} min Â· {1} min ride</value>
+  </data>
+  <data name="Commute_ScheduledRide" xml:space="preserve">
+    <value>Scheduled {0} Â· {1} min ride</value>
+  </data>
+  <data name="Commute_Arrive" xml:space="preserve">
+    <value>Arrive {0}</value>
+  </data>
+  <data name="Commute_ToDestination" xml:space="preserve">
+    <value>to {0}</value>
+  </data>
+  <data name="Commute_RideMinutes" xml:space="preserve">
+    <value>{0} min ride</value>
+  </data>
+  <data name="Commute_BoardAtDetail" xml:space="preserve">
+    <value>Board at {0}</value>
+  </data>
+  <data name="Commute_LineTitle" xml:space="preserve">
+    <value>Line {0}</value>
+  </data>
+  <data name="Commute_LineTo" xml:space="preserve">
+    <value>Line {0} â†’ {1}</value>
+  </data>
+  <data name="Commute_StopsRemaining" xml:space="preserve">
+    <value>{0} stop(s) remaining</value>
+  </data>
+  <data name="Commute_StopsTo" xml:space="preserve">
+    <value>{0} stops to {1}</value>
+  </data>
+  <data name="Commute_NoDirectShort" xml:space="preserve">
+    <value>No direct bus</value>
+  </data>
+  <data name="Map_Title" xml:space="preserve">
+    <value>Pick a stop</value>
+  </data>
+  <data name="Map_Hint" xml:space="preserve">
+    <value>Tap a stop on the map to select it.</value>
+  </data>
+  <data name="Map_YouAreHere" xml:space="preserve">
+    <value>You are here</value>
+  </data>
+  <data name="Map_LoadFailed" xml:space="preserve">
+    <value>Could not load the map: {0}</value>
+  </data>
+  <data name="Notify_ServiceTitle" xml:space="preserve">
+    <value>BusPing is watching</value>
+  </data>
+  <data name="Notify_ServiceText" xml:space="preserve">
+    <value>Watching your saved buses</value>
+  </data>
+  <data name="Notify_LineStop" xml:space="preserve">
+    <value>Line {0} Â· {1}</value>
+  </data>
+  <data name="Notify_Approaching" xml:space="preserve">
+    <value>Bus is approaching {0}.</value>
+  </data>
+  <data name="Notify_LineIn" xml:space="preserve">
+    <value>Line {0} in {1} min</value>
+  </data>
+  <data name="Notify_AtStop" xml:space="preserve">
+    <value>Line {0} is at {1}</value>
+  </data>
+  <data name="Notify_BoardingPrompt" xml:space="preserve">
+    <value>Tap "I'm on board" to start the destination countdown.</value>
+  </data>
+  <data name="Notify_OnboardTitle" xml:space="preserve">
+    <value>Line {0} â†’ {1}</value>
+  </data>
+  <data name="Notify_OnboardText" xml:space="preserve">
+    <value>{0} stop(s) remaining Â· {1} min</value>
+  </data>
+  <data name="Notify_OnboardTextNoEta" xml:space="preserve">
+    <value>{0} stop(s) remaining</value>
+  </data>
+  <data name="Notify_WaitingText" xml:space="preserve">
+    <value>~{0} min walk ({1} m) Â· Bus in {2} min</value>
+  </data>
+  <data name="Notify_AtStopText" xml:space="preserve">
+    <value>At the stop Â· Bus in {0} min</value>
+  </data>
+  <data name="Notify_BusOnly" xml:space="preserve">
+    <value>Bus in {0} min</value>
+  </data>
+  <data name="Notify_Locating" xml:space="preserve">
+    <value>Locating busâ€¦</value>
+  </data>
+  <data name="Notify_DestinationSoonTitle" xml:space="preserve">
+    <value>{0} stops to {1}</value>
+  </data>
+  <data name="Notify_GetReady" xml:space="preserve">
+    <value>Get ready to get off.</value>
+  </data>
+  <data name="Notify_ArrivedTitle" xml:space="preserve">
+    <value>You've arrived at {0}</value>
+  </data>
+  <data name="Notify_ArrivedText" xml:space="preserve">
+    <value>Line {0} reached your stop.</value>
+  </data>
+  <data name="Notify_ChannelAlerts" xml:space="preserve">
+    <value>Bus alerts</value>
+  </data>
+  <data name="Notify_ChannelAlertsDesc" xml:space="preserve">
+    <value>When your bus is approaching your stop</value>
+  </data>
+  <data name="Notify_ChannelService" xml:space="preserve">
+    <value>Background watching</value>
+  </data>
+  <data name="Notify_ChannelServiceDesc" xml:space="preserve">
+    <value>Keeps BusPing watching while a watch is active</value>
+  </data>
+  <data name="Alert_Bus" xml:space="preserve">
+    <value>Bus {0}</value>
+  </data>
+  <data name="Alert_TheBus" xml:space="preserve">
+    <value>The bus</value>
+  </data>
+  <data name="Alert_Towards" xml:space="preserve">
+    <value>towards {0}</value>
+  </data>
+  <data name="Alert_IsAt" xml:space="preserve">
+    <value>is at {0}</value>
+  </data>
+  <data name="Alert_JustPassed" xml:space="preserve">
+    <value>just passed {0}</value>
+  </data>
+  <data name="Alert_Message" xml:space="preserve">
+    <value>{0} on line {1}{2} {3}. {4} min to {5}.</value>
+  </data>
+  <data name="Alert_Continues" xml:space="preserve">
+    <value>Your bus leaves from {0} after it arrives.</value>
+  </data>
+</root>

@@ -1,4 +1,5 @@
-﻿using BusPing.Models;
+﻿using BusPing.Localization;
+using BusPing.Models;
 using BusPing.Services.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -10,6 +11,7 @@ public partial class App : Application
 
     public App(IServiceProvider services, ISettingsService settings)
     {
+        Loc.Initialize(settings.Current.Language);
         InitializeComponent();
         _services = services;
 

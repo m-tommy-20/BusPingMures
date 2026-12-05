@@ -1,0 +1,861 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_Direction" xml:space="preserve">
+    <value>DirecÈ›ie</value>
+  </data>
+  <data name="Common_Line" xml:space="preserve">
+    <value>Linie</value>
+  </data>
+  <data name="Common_Departures" xml:space="preserve">
+    <value>PlecÄƒri</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>AdaugÄƒ</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>EliminÄƒ</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>ÃŽnapoi</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>UrmÄƒtorul</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>SalveazÄƒ</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>AnuleazÄƒ</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>È˜terge</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>ÃŽnchide</value>
+  </data>
+  <data name="Common_Stop" xml:space="preserve">
+    <value>OpreÈ™te</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>ReÃ®mprospÄƒteazÄƒ</value>
+  </data>
+  <data name="Common_Today" xml:space="preserve">
+    <value>Azi</value>
+  </data>
+  <data name="Common_Tomorrow" xml:space="preserve">
+    <value>MÃ¢ine</value>
+  </data>
+  <data name="Common_EveryDay" xml:space="preserve">
+    <value>ÃŽn fiecare zi</value>
+  </data>
+  <data name="Common_NoDays" xml:space="preserve">
+    <value>nicio zi selectatÄƒ</value>
+  </data>
+  <data name="Common_Mon" xml:space="preserve">
+    <value>Lun</value>
+  </data>
+  <data name="Common_Tue" xml:space="preserve">
+    <value>Mar</value>
+  </data>
+  <data name="Common_Wed" xml:space="preserve">
+    <value>Mie</value>
+  </data>
+  <data name="Common_Thu" xml:space="preserve">
+    <value>Joi</value>
+  </data>
+  <data name="Common_Fri" xml:space="preserve">
+    <value>Vin</value>
+  </data>
+  <data name="Common_Sat" xml:space="preserve">
+    <value>SÃ¢m</value>
+  </data>
+  <data name="Common_Sun" xml:space="preserve">
+    <value>Dum</value>
+  </data>
+  <data name="Common_DirectionNumber" xml:space="preserve">
+    <value>DirecÈ›ia {0}</value>
+  </data>
+  <data name="Common_Bus" xml:space="preserve">
+    <value>Autobuzul {0}</value>
+  </data>
+  <data name="Common_StopsRemaining" xml:space="preserve">
+    <value>{0} staÈ›ie/staÈ›ii rÄƒmase</value>
+  </data>
+  <data name="Tab_Home" xml:space="preserve">
+    <value>AcasÄƒ</value>
+  </data>
+  <data name="Tab_Commute" xml:space="preserve">
+    <value>CÄƒlÄƒtorie</value>
+  </data>
+  <data name="Tab_Routes" xml:space="preserve">
+    <value>Linii</value>
+  </data>
+  <data name="Tab_Watches" xml:space="preserve">
+    <value>UrmÄƒriri</value>
+  </data>
+  <data name="Tab_Settings" xml:space="preserve">
+    <value>SetÄƒri</value>
+  </data>
+  <data name="Dashboard_Subtitle" xml:space="preserve">
+    <value>Alerte live pentru autobuzele din TÃ¢rgu MureÈ™</value>
+  </data>
+  <data name="Dashboard_YourWatches" xml:space="preserve">
+    <value>UrmÄƒririle tale</value>
+  </data>
+  <data name="Dashboard_NoWatches" xml:space="preserve">
+    <value>Nicio urmÄƒrire Ã®ncÄƒ â€” adaugÄƒ primul traseu Ã®n fila UrmÄƒriri.</value>
+  </data>
+  <data name="Dashboard_VehiclesOnRoad" xml:space="preserve">
+    <value>{0} vehicule pe traseu</value>
+  </data>
+  <data name="Dashboard_ScheduleNotLoaded" xml:space="preserve">
+    <value>Orarul nu este Ã®ncÄƒrcat</value>
+  </data>
+  <data name="Dashboard_LiveNotLoaded" xml:space="preserve">
+    <value>Datele live nu sunt Ã®ncÄƒrcate</value>
+  </data>
+  <data name="Dashboard_BatteryWarning" xml:space="preserve">
+    <value>Optimizarea bateriei este activÄƒ â€” alertele pot Ã®ntÃ¢rzia. Deschide SetÄƒri â†’ Ghid baterie.</value>
+  </data>
+  <data name="Dashboard_WatchingOn" xml:space="preserve">
+    <value>UrmÄƒrirea Ã®n fundal este activÄƒ. Alertele sosesc chiar È™i cu aplicaÈ›ia Ã®nchisÄƒ.</value>
+  </data>
+  <data name="Dashboard_WatchingOff" xml:space="preserve">
+    <value>UrmÄƒrirea Ã®n fundal este opritÄƒ. PorneÈ™te-o pentru a primi alerte pe telefon.</value>
+  </data>
+  <data name="Dashboard_Snapped" xml:space="preserve">
+    <value>{0} urmÄƒrire(i) au fost aliniate la orarul actual.</value>
+  </data>
+  <data name="Dashboard_LiveStale" xml:space="preserve">
+    <value>Datele live nu sunt disponibile â€” se afiÈ™eazÄƒ {0} vehicule din memoria cache</value>
+  </data>
+  <data name="Dashboard_LiveSeen" xml:space="preserve">
+    <value>Live: {0} vehicule vÄƒzute la {1}</value>
+  </data>
+  <data name="Dashboard_WatchingStarted" xml:space="preserve">
+    <value>UrmÄƒrirea ruleazÄƒ Ã®n fundal.</value>
+  </data>
+  <data name="Dashboard_WatchingStartFailed" xml:space="preserve">
+    <value>Android nu a pornit urmÄƒrirea. VerificÄƒ permisiunile de notificare.</value>
+  </data>
+  <data name="Dashboard_WatchingStopped" xml:space="preserve">
+    <value>UrmÄƒrirea Ã®n fundal a fost opritÄƒ.</value>
+  </data>
+  <data name="Dashboard_LoadingSchedule" xml:space="preserve">
+    <value>Se Ã®ncarcÄƒ orarulâ€¦</value>
+  </data>
+  <data name="Dashboard_ScheduleCount" xml:space="preserve">
+    <value>Orar: {0} linii Â· {1} staÈ›ii</value>
+  </data>
+  <data name="Dashboard_ScheduleUnavailable" xml:space="preserve">
+    <value>Orarul nu este disponibil</value>
+  </data>
+  <data name="Watch_BoardAt" xml:space="preserve">
+    <value>ÃŽmbarcare la {0}</value>
+  </data>
+  <data name="Watch_WarnAt" xml:space="preserve">
+    <value>AlertÄƒ la {0}</value>
+  </data>
+  <data name="Watch_NoWarnings" xml:space="preserve">
+    <value>Nu au fost selectate staÈ›ii de alertÄƒ</value>
+  </data>
+  <data name="Watch_Departures" xml:space="preserve">
+    <value>PlecÄƒri {0}</value>
+  </data>
+  <data name="Watch_NoDepartureSelected" xml:space="preserve">
+    <value>Nu a fost selectatÄƒ nicio plecare</value>
+  </data>
+  <data name="Watch_NoUpcoming" xml:space="preserve">
+    <value>Nu existÄƒ plecÄƒri viitoare</value>
+  </data>
+  <data name="Watch_NextDeparture" xml:space="preserve">
+    <value>UrmÄƒtoarea plecare {0}</value>
+  </data>
+  <data name="Watch_NextDepartureDay" xml:space="preserve">
+    <value>UrmÄƒtoarea plecare {0} {1}</value>
+  </data>
+  <data name="Watch_Updated" xml:space="preserve">
+    <value>actualizat {0}</value>
+  </data>
+  <data name="Watch_StopsAway" xml:space="preserve">
+    <value>{0} Â· {1} staÈ›ie/staÈ›ii distanÈ›Äƒ</value>
+  </data>
+  <data name="Watch_MinTo" xml:space="preserve">
+    <value>{0} min pÃ¢nÄƒ la {1}</value>
+  </data>
+  <data name="Watch_Inbound" xml:space="preserve">
+    <value>{0} soseÈ™te</value>
+  </data>
+  <data name="Watch_Then" xml:space="preserve">
+    <value>{0}, apoi {1}</value>
+  </data>
+  <data name="Watch_Waiting" xml:space="preserve">
+    <value>Se aÈ™teaptÄƒ un autobuz</value>
+  </data>
+  <data name="Watch_NoVehicle" xml:space="preserve">
+    <value>Niciun vehicul potrivit Ã®n fluxul live Ã®ncÄƒ. {0}.</value>
+  </data>
+  <data name="Watch_OutsideWindow" xml:space="preserve">
+    <value>ÃŽn afara intervalului de urmÄƒrire</value>
+  </data>
+  <data name="Watch_GtfsConfirmed" xml:space="preserve">
+    <value>confirmat GTFS</value>
+  </data>
+  <data name="Watch_DirectionDetected" xml:space="preserve">
+    <value>direcÈ›ie detectatÄƒ</value>
+  </data>
+  <data name="Routes_SearchPlaceholder" xml:space="preserve">
+    <value>CautÄƒ dupÄƒ numÄƒr sau nume</value>
+  </data>
+  <data name="Routes_CurrentLocation" xml:space="preserve">
+    <value>LocaÈ›ie curentÄƒ</value>
+  </data>
+  <data name="Routes_NoLive" xml:space="preserve">
+    <value>Nu existÄƒ autobuze live pentru aceastÄƒ direcÈ›ie acum.</value>
+  </data>
+  <data name="Routes_ChooseLine" xml:space="preserve">
+    <value>Alege o linie pentru a vedea staÈ›iile</value>
+  </data>
+  <data name="Routes_ChooseLineDirection" xml:space="preserve">
+    <value>Alege o linie È™i o direcÈ›ie</value>
+  </data>
+  <data name="Routes_NoService7" xml:space="preserve">
+    <value>Nu existÄƒ curse Ã®n urmÄƒtoarele 7 zile</value>
+  </data>
+  <data name="Routes_NoScheduledDepartures" xml:space="preserve">
+    <value>Nu existÄƒ plecÄƒri programate</value>
+  </data>
+  <data name="Routes_ChooseDeparture" xml:space="preserve">
+    <value>Alege o plecare</value>
+  </data>
+  <data name="Routes_NoStops" xml:space="preserve">
+    <value>Nu existÄƒ staÈ›ii programate pentru aceastÄƒ plecare</value>
+  </data>
+  <data name="Routes_TimelineSummary" xml:space="preserve">
+    <value>Plecare {0} din {1} Â· {2} staÈ›ii Â· sosire {3}</value>
+  </data>
+  <data name="Routes_Detail" xml:space="preserve">
+    <value>{0} curse programate Â· {1} staÈ›ii</value>
+  </data>
+  <data name="Routes_Trips" xml:space="preserve">
+    <value>{0} curse</value>
+  </data>
+  <data name="Current_At" xml:space="preserve">
+    <value>La {0}</value>
+  </data>
+  <data name="Current_HeadingTo" xml:space="preserve">
+    <value>ÃŽn drum spre {0}</value>
+  </data>
+  <data name="Watches_YourRules" xml:space="preserve">
+    <value>Regulile tale de urmÄƒrire</value>
+  </data>
+  <data name="Watches_EmptyTitle" xml:space="preserve">
+    <value>Nicio urmÄƒrire Ã®ncÄƒ.</value>
+  </data>
+  <data name="Watches_EmptyBody" xml:space="preserve">
+    <value>CreeazÄƒ o urmÄƒrire pentru a fi notificat Ã®nainte ca autobuzul sÄƒ ajungÄƒ la staÈ›ia ta.</value>
+  </data>
+  <data name="Watches_Disable" xml:space="preserve">
+    <value>DezactiveazÄƒ</value>
+  </data>
+  <data name="Watches_Enable" xml:space="preserve">
+    <value>ActiveazÄƒ</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Aspect</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>LimbÄƒ</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>ImplicitÄƒ a sistemului</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>ModificÄƒrile se aplicÄƒ imediat.</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>TemÄƒ</value>
+  </data>
+  <data name="Settings_FollowSystem" xml:space="preserve">
+    <value>UrmeazÄƒ sistemul</value>
+  </data>
+  <data name="Settings_Light" xml:space="preserve">
+    <value>Luminos</value>
+  </data>
+  <data name="Settings_Dark" xml:space="preserve">
+    <value>ÃŽntunecat</value>
+  </data>
+  <data name="Settings_ThemeHint" xml:space="preserve">
+    <value>ModificÄƒrile se aplicÄƒ imediat.</value>
+  </data>
+  <data name="Settings_BackgroundReliability" xml:space="preserve">
+    <value>Fiabilitate Ã®n fundal</value>
+  </data>
+  <data name="Settings_BatteryGuidance" xml:space="preserve">
+    <value>Ghid pentru optimizarea bateriei</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>Despre</value>
+  </data>
+  <data name="Settings_AboutText" xml:space="preserve">
+    <value>BusPing 1.0 â€” proiect studenÈ›esc. Date live: live.transportlocal.ro. Orar: flux GTFS de la acelaÈ™i server.</value>
+  </data>
+  <data name="Settings_Developer" xml:space="preserve">
+    <value>Dezvoltator</value>
+  </data>
+  <data name="Settings_DeveloperSubtitle" xml:space="preserve">
+    <value>Instrumente ascunse pentru testarea urmÄƒririi.</value>
+  </data>
+  <data name="Settings_StartWatching" xml:space="preserve">
+    <value>PorneÈ™te urmÄƒrirea</value>
+  </data>
+  <data name="Settings_StopWatching" xml:space="preserve">
+    <value>OpreÈ™te urmÄƒrirea</value>
+  </data>
+  <data name="Settings_Watching" xml:space="preserve">
+    <value>UrmÄƒreÈ™te</value>
+  </data>
+  <data name="Settings_Off" xml:space="preserve">
+    <value>Oprit</value>
+  </data>
+  <data name="Settings_WatchingSummaryOn" xml:space="preserve">
+    <value>UrmÄƒrirea ruleazÄƒ Ã®n fundal. Alertele sosesc chiar È™i cu aplicaÈ›ia Ã®nchisÄƒ.</value>
+  </data>
+  <data name="Settings_WatchingSummaryOff" xml:space="preserve">
+    <value>UrmÄƒrirea este opritÄƒ. De obicei alarmele salvate o pornesc automat; o poÈ›i porni aici pentru testare.</value>
+  </data>
+  <data name="Settings_WatcherTuning" xml:space="preserve">
+    <value>Reglaje urmÄƒrire</value>
+  </data>
+  <data name="Settings_PollEvery" xml:space="preserve">
+    <value>Interogare la fiecare {0} secunde</value>
+  </data>
+  <data name="Settings_DefaultWarning" xml:space="preserve">
+    <value>AlertÄƒ implicitÄƒ: cu {0} minute Ã®nainte</value>
+  </data>
+  <data name="Settings_NotificationSound" xml:space="preserve">
+    <value>Sunet notificare</value>
+  </data>
+  <data name="Settings_SaveWatcherSettings" xml:space="preserve">
+    <value>SalveazÄƒ setÄƒrile urmÄƒririi</value>
+  </data>
+  <data name="Settings_Data" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Settings_DataText" xml:space="preserve">
+    <value>BusPing citeÈ™te fluxul public GTFS È™i poziÈ›iile live ale vehiculelor publicate de operatorul de transport local din TÃ¢rgu MureÈ™. Orarul este verificat automat o datÄƒ pe zi la pornire.</value>
+  </data>
+  <data name="Settings_RefreshSchedule" xml:space="preserve">
+    <value>ReÃ®mprospÄƒteazÄƒ orarul acum</value>
+  </data>
+  <data name="Settings_AlertHistory" xml:space="preserve">
+    <value>Istoric alerte</value>
+  </data>
+  <data name="Settings_DisableDeveloper" xml:space="preserve">
+    <value>DezactiveazÄƒ modul dezvoltator</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>SetÄƒri salvate</value>
+  </data>
+  <data name="Settings_DownloadingSchedule" xml:space="preserve">
+    <value>Se descarcÄƒ orarulâ€¦</value>
+  </data>
+  <data name="Settings_ScheduleUpdated" xml:space="preserve">
+    <value>Actualizat: {0} linii Â· {1} staÈ›ii</value>
+  </data>
+  <data name="Settings_ScheduleReAligned" xml:space="preserve">
+    <value>{0} programe de urmÄƒrire realiniate</value>
+  </data>
+  <data name="Settings_UpdateFailed" xml:space="preserve">
+    <value>Actualizarea a eÈ™uat</value>
+  </data>
+  <data name="Settings_WatchingStarted" xml:space="preserve">
+    <value>UrmÄƒrirea ruleazÄƒ Ã®n fundal.</value>
+  </data>
+  <data name="Settings_WatchingStartFailed" xml:space="preserve">
+    <value>Android nu a pornit urmÄƒrirea.</value>
+  </data>
+  <data name="Settings_WatchingStopped" xml:space="preserve">
+    <value>UrmÄƒrirea a fost opritÄƒ.</value>
+  </data>
+  <data name="Settings_DevModeTitle" xml:space="preserve">
+    <value>Mod dezvoltator</value>
+  </data>
+  <data name="Settings_DevModeUnlocked" xml:space="preserve">
+    <value>Ai deblocat modul dezvoltator.</value>
+  </data>
+  <data name="Settings_DevTapsRemaining" xml:space="preserve">
+    <value>ÃŽncÄƒ {0} atingere/atingeri pÃ¢nÄƒ la modul dezvoltator</value>
+  </data>
+  <data name="Settings_BatteryExempt" xml:space="preserve">
+    <value>BusPing este exceptat de la optimizarea bateriei.</value>
+  </data>
+  <data name="Settings_BatteryOptimised" xml:space="preserve">
+    <value>Optimizarea bateriei este activÄƒ â€” alertele din fundal pot Ã®ntÃ¢rzia sau pot fi oprite.</value>
+  </data>
+  <data name="Settings_Exempt" xml:space="preserve">
+    <value>Exceptat</value>
+  </data>
+  <data name="Settings_Optimised" xml:space="preserve">
+    <value>Optimizat</value>
+  </data>
+  <data name="Editor_AddTitle" xml:space="preserve">
+    <value>AdaugÄƒ urmÄƒrire</value>
+  </data>
+  <data name="Editor_EditTitle" xml:space="preserve">
+    <value>EditeazÄƒ urmÄƒrirea</value>
+  </data>
+  <data name="Editor_Step" xml:space="preserve">
+    <value>Pasul {0} din {1}</value>
+  </data>
+  <data name="Editor_PickLine" xml:space="preserve">
+    <value>Alege linia</value>
+  </data>
+  <data name="Editor_PickLineHint" xml:space="preserve">
+    <value>Alege linia È™i direcÈ›ia Ã®n care cÄƒlÄƒtoreÈ™ti.</value>
+  </data>
+  <data name="Editor_WhereBoard" xml:space="preserve">
+    <value>Unde urci?</value>
+  </data>
+  <data name="Editor_WhereBoardHint" xml:space="preserve">
+    <value>SelecteazÄƒ staÈ›ia unde urci. StaÈ›iile anterioare pot fi folosite pentru alerte.</value>
+  </data>
+  <data name="Editor_WhereWarn" xml:space="preserve">
+    <value>Unde sÄƒ te anunÈ›Äƒm?</value>
+  </data>
+  <data name="Editor_WhereWarnHint" xml:space="preserve">
+    <value>Alege staÈ›iile dinaintea Ã®mbarcÄƒrii. BusPing te anunÈ›Äƒ cÃ¢nd autobuzul ajunge la ele. DacÄƒ urci aproape de Ã®nceput, sunt incluse È™i staÈ›iile cursei de Ã®ntoarcere.</value>
+  </data>
+  <data name="Editor_WhenTravel" xml:space="preserve">
+    <value>CÃ¢nd cÄƒlÄƒtoreÈ™ti?</value>
+  </data>
+  <data name="Editor_WhenTravelHint" xml:space="preserve">
+    <value>Alege zilele Ã®n care cÄƒlÄƒtoreÈ™ti, apoi adaugÄƒ plecÄƒrile pe care vrei sÄƒ le prinzi.</value>
+  </data>
+  <data name="Editor_Days" xml:space="preserve">
+    <value>Zile</value>
+  </data>
+  <data name="Editor_Departures" xml:space="preserve">
+    <value>PlecÄƒri</value>
+  </data>
+  <data name="Editor_DepartureTime" xml:space="preserve">
+    <value>Ora plecÄƒrii</value>
+  </data>
+  <data name="Editor_NameWatch" xml:space="preserve">
+    <value>DenumeÈ™te urmÄƒrirea</value>
+  </data>
+  <data name="Editor_NameHint" xml:space="preserve">
+    <value>OpÈ›ional â€” se creeazÄƒ un nume implicit din linie È™i direcÈ›ie.</value>
+  </data>
+  <data name="Editor_WatchNameOptional" xml:space="preserve">
+    <value>Nume urmÄƒrire (opÈ›ional)</value>
+  </data>
+  <data name="Editor_DeleteWatch" xml:space="preserve">
+    <value>È˜terge aceastÄƒ urmÄƒrire</value>
+  </data>
+  <data name="Editor_SaveWatch" xml:space="preserve">
+    <value>SalveazÄƒ urmÄƒrirea</value>
+  </data>
+  <data name="Editor_LineAndDirection" xml:space="preserve">
+    <value>Linie È™i direcÈ›ie</value>
+  </data>
+  <data name="Editor_BoardingAndWarnings" xml:space="preserve">
+    <value>ÃŽmbarcare È™i alerte</value>
+  </data>
+  <data name="Editor_BoardWarnHint" xml:space="preserve">
+    <value>Atinge ÃŽmbarcare la staÈ›ia unde urci, apoi AlertÄƒ la staÈ›iile anterioare unde vrei notificare.</value>
+  </data>
+  <data name="Editor_Name" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="Editor_WatchName" xml:space="preserve">
+    <value>Nume urmÄƒrire</value>
+  </data>
+  <data name="Editor_SaveChanges" xml:space="preserve">
+    <value>SalveazÄƒ modificÄƒrile</value>
+  </data>
+  <data name="Editor_Boarding" xml:space="preserve">
+    <value>ÃŽmbarcare</value>
+  </data>
+  <data name="Editor_BoardingSelected" xml:space="preserve">
+    <value>ÃŽmbarcare âœ“</value>
+  </data>
+  <data name="Editor_Warn" xml:space="preserve">
+    <value>AlertÄƒ</value>
+  </data>
+  <data name="Editor_WarnSelected" xml:space="preserve">
+    <value>AlertÄƒ âœ“</value>
+  </data>
+  <data name="Editor_Incoming" xml:space="preserve">
+    <value>(sosire)</value>
+  </data>
+  <data name="Editor_PickLineDirectionValidation" xml:space="preserve">
+    <value>Alege o linie È™i o direcÈ›ie pentru a continua.</value>
+  </data>
+  <data name="Editor_SelectBoardingValidation" xml:space="preserve">
+    <value>SelecteazÄƒ staÈ›ia unde urci.</value>
+  </data>
+  <data name="Editor_SelectWarningValidation" xml:space="preserve">
+    <value>SelecteazÄƒ cel puÈ›in o staÈ›ie pentru alertÄƒ.</value>
+  </data>
+  <data name="Editor_SelectDayValidation" xml:space="preserve">
+    <value>SelecteazÄƒ cel puÈ›in o zi de cÄƒlÄƒtorie.</value>
+  </data>
+  <data name="Editor_AddDepartureValidation" xml:space="preserve">
+    <value>AdaugÄƒ cel puÈ›in o orÄƒ de plecare.</value>
+  </data>
+  <data name="Editor_SelectionInitial" xml:space="preserve">
+    <value>Alege o linie, apoi staÈ›ia de Ã®mbarcare.</value>
+  </data>
+  <data name="Editor_BoardingAt" xml:space="preserve">
+    <value>ÃŽmbarcare la {0} ({1}). Acum alege staÈ›iile anterioare pentru alertÄƒ.</value>
+  </data>
+  <data name="Editor_BoardingSummary" xml:space="preserve">
+    <value>ÃŽmbarcare la {0} Â· {1} staÈ›ie/staÈ›ii de alertÄƒ</value>
+  </data>
+  <data name="Editor_ChooseBoardingFirst" xml:space="preserve">
+    <value>Alege mai Ã®ntÃ¢i staÈ›ia de Ã®mbarcare.</value>
+  </data>
+  <data name="Editor_IncomingFirstThree" xml:space="preserve">
+    <value>Alertele pentru cursa de Ã®ntoarcere sunt disponibile doar dacÄƒ urci la una dintre primele trei staÈ›ii.</value>
+  </data>
+  <data name="Editor_WarningsBeforeBoarding" xml:space="preserve">
+    <value>StaÈ›iile de alertÄƒ trebuie sÄƒ fie Ã®naintea staÈ›iei de Ã®mbarcare.</value>
+  </data>
+  <data name="Editor_SelectLineDirection" xml:space="preserve">
+    <value>SelecteazÄƒ o linie È™i o direcÈ›ie.</value>
+  </data>
+  <data name="Editor_SelectBoarding" xml:space="preserve">
+    <value>SelecteazÄƒ staÈ›ia de Ã®mbarcare.</value>
+  </data>
+  <data name="Editor_SelectDeparture" xml:space="preserve">
+    <value>SelecteazÄƒ cel puÈ›in o plecare exactÄƒ din staÈ›ia de Ã®mbarcare.</value>
+  </data>
+  <data name="Editor_WatchSaved" xml:space="preserve">
+    <value>UrmÄƒrire salvatÄƒ</value>
+  </data>
+  <data name="Editor_DeleteConfirmTitle" xml:space="preserve">
+    <value>È˜tergi urmÄƒrirea?</value>
+  </data>
+  <data name="Editor_DeleteConfirmMessage" xml:space="preserve">
+    <value>Elimini â€ž{0}â€? AceastÄƒ acÈ›iune nu poate fi anulatÄƒ.</value>
+  </data>
+  <data name="Alerts_Title" xml:space="preserve">
+    <value>Alerte</value>
+  </data>
+  <data name="Alerts_Total" xml:space="preserve">
+    <value>alerte declanÈ™ate</value>
+  </data>
+  <data name="Alerts_AverageEta" xml:space="preserve">
+    <value>ETA mediu la alertÄƒ</value>
+  </data>
+  <data name="Alerts_Last14" xml:space="preserve">
+    <value>Ultimele 14 zile</value>
+  </data>
+  <data name="Alerts_ClearHistory" xml:space="preserve">
+    <value>È˜terge istoricul</value>
+  </data>
+  <data name="Alerts_EmptyTitle" xml:space="preserve">
+    <value>Nicio alertÄƒ Ã®ncÄƒ.</value>
+  </data>
+  <data name="Alerts_EmptyBody" xml:space="preserve">
+    <value>CÃ¢nd o urmÄƒrire se declanÈ™eazÄƒ, evenimentul apare aici cu ETA pe care s-a bazat.</value>
+  </data>
+  <data name="Alerts_ClearConfirmTitle" xml:space="preserve">
+    <value>È˜tergi istoricul?</value>
+  </data>
+  <data name="Alerts_ClearConfirmMessage" xml:space="preserve">
+    <value>È˜tergi toate evenimentele de alertÄƒ salvate?</value>
+  </data>
+  <data name="Alerts_Clear" xml:space="preserve">
+    <value>È˜terge</value>
+  </data>
+  <data name="Alerts_Daily" xml:space="preserve">
+    <value>{0} Â· {1} alertÄƒ/alerte</value>
+  </data>
+  <data name="Alerts_MinTo" xml:space="preserve">
+    <value>{0} min pÃ¢nÄƒ la {1}</value>
+  </data>
+  <data name="Battery_Title" xml:space="preserve">
+    <value>Ghid baterie</value>
+  </data>
+  <data name="Battery_StatusOk" xml:space="preserve">
+    <value>BusPing poate rula Ã®n fundal</value>
+  </data>
+  <data name="Battery_StatusWarn" xml:space="preserve">
+    <value>Optimizarea bateriei poate Ã®ntÃ¢rzia alertele</value>
+  </data>
+  <data name="Battery_DetailOk" xml:space="preserve">
+    <value>Android nu va opri BusPing Ã®n timpul urmÄƒririi. PÄƒstreazÄƒ activÄƒ notificarea permanentÄƒ.</value>
+  </data>
+  <data name="Battery_DetailWarn" xml:space="preserve">
+    <value>Android poate suspenda sau opri aplicaÈ›iile din fundal pentru a economisi energie. Permite BusPing sÄƒ ruleze fÄƒrÄƒ restricÈ›ii, altfel alertele pot sosi tÃ¢rziu sau deloc.</value>
+  </data>
+  <data name="Battery_Allow" xml:space="preserve">
+    <value>Permite activitatea Ã®n fundal</value>
+  </data>
+  <data name="Battery_AllowHint" xml:space="preserve">
+    <value>Deschide dialogul sistemului care excepteazÄƒ BusPing de la optimizarea bateriei.</value>
+  </data>
+  <data name="Battery_CheckAgain" xml:space="preserve">
+    <value>VerificÄƒ din nou</value>
+  </data>
+  <data name="Battery_OpenSettings" xml:space="preserve">
+    <value>Deschide setÄƒrile aplicaÈ›iei</value>
+  </data>
+  <data name="Battery_ManufacturerNotes" xml:space="preserve">
+    <value>Note producÄƒtori</value>
+  </data>
+  <data name="Battery_XiaomiTitle" xml:space="preserve">
+    <value>Xiaomi / POCO / Redmi (MIUI, HyperOS)</value>
+  </data>
+  <data name="Battery_XiaomiText" xml:space="preserve">
+    <value>SetÄƒri â†’ AplicaÈ›ii â†’ GestioneazÄƒ aplicaÈ›iile â†’ BusPing â†’ Pornire automatÄƒ: activ. Apoi Economisire baterie â†’ FÄƒrÄƒ restricÈ›ii. BlocheazÄƒ BusPing È™i Ã®n lista aplicaÈ›iilor recente.</value>
+  </data>
+  <data name="Battery_SamsungTitle" xml:space="preserve">
+    <value>Samsung (One UI)</value>
+  </data>
+  <data name="Battery_SamsungText" xml:space="preserve">
+    <value>SetÄƒri â†’ Baterie â†’ LimitÄƒri de utilizare Ã®n fundal â†’ eliminÄƒ BusPing din AplicaÈ›ii adormite È™i AplicaÈ›ii adormite profund.</value>
+  </data>
+  <data name="Battery_HuaweiTitle" xml:space="preserve">
+    <value>Huawei / Honor</value>
+  </data>
+  <data name="Battery_HuaweiText" xml:space="preserve">
+    <value>SetÄƒri â†’ Baterie â†’ Lansare aplicaÈ›ii â†’ BusPing â†’ GestioneazÄƒ manual: activeazÄƒ Lansare automatÄƒ, Lansare secundarÄƒ È™i Rulare Ã®n fundal.</value>
+  </data>
+  <data name="Battery_OnePlusTitle" xml:space="preserve">
+    <value>OnePlus / OPPO / Realme</value>
+  </data>
+  <data name="Battery_OnePlusText" xml:space="preserve">
+    <value>SetÄƒri â†’ Baterie â†’ Optimizare baterie â†’ BusPing â†’ Nu optimiza. Permite lansarea automatÄƒ Ã®n setÄƒrile de baterie ale aplicaÈ›iei.</value>
+  </data>
+  <data name="Battery_Notice" xml:space="preserve">
+    <value>Notificarea permanentÄƒ â€žBusPing urmÄƒreÈ™teâ€ este necesarÄƒ pentru Android pentru activitatea Ã®n fundal. Nu o ascunde: fÄƒrÄƒ ea sistemul poate opri urmÄƒrirea.</value>
+  </data>
+  <data name="Commute_Title" xml:space="preserve">
+    <value>CÄƒlÄƒtorie</value>
+  </data>
+  <data name="Commute_From" xml:space="preserve">
+    <value>De la</value>
+  </data>
+  <data name="Commute_To" xml:space="preserve">
+    <value>PÃ¢nÄƒ la</value>
+  </data>
+  <data name="Commute_FromPlaceholder" xml:space="preserve">
+    <value>ex. PiaÈ›a Trandafirilor</value>
+  </data>
+  <data name="Commute_ToPlaceholder" xml:space="preserve">
+    <value>ex. Shopping City</value>
+  </data>
+  <data name="Commute_LocationUnavailable" xml:space="preserve">
+    <value>LocaÈ›ia nu este disponibilÄƒ â€” cautÄƒ staÈ›ia de Ã®mbarcare.</value>
+  </data>
+  <data name="Commute_Departures" xml:space="preserve">
+    <value>PlecÄƒri</value>
+  </data>
+  <data name="Commute_NoDirect" xml:space="preserve">
+    <value>Nu s-a gÄƒsit niciun autobuz direct pentru aceastÄƒ pereche acum.</value>
+  </data>
+  <data name="Commute_Start" xml:space="preserve">
+    <value>ÃŽncepe cÄƒlÄƒtoria</value>
+  </data>
+  <data name="Commute_Cancel" xml:space="preserve">
+    <value>AnuleazÄƒ cÄƒlÄƒtoria</value>
+  </data>
+  <data name="Commute_OnBoard" xml:space="preserve">
+    <value>Sunt Ã®n autobuz</value>
+  </data>
+  <data name="Commute_CountdownHint" xml:space="preserve">
+    <value>NumÄƒrÄƒtoarea pÃ¢nÄƒ la destinaÈ›ie continuÄƒ Ã®n notificare cÃ¢nd ecranul este stins.</value>
+  </data>
+  <data name="Commute_BoardAt" xml:space="preserve">
+    <value>ÃŽmbarcare la {0}</value>
+  </data>
+  <data name="Commute_GetOffAt" xml:space="preserve">
+    <value>cobori la {0}</value>
+  </data>
+  <data name="Commute_ActiveDetail" xml:space="preserve">
+    <value>ÃŽmbarcare la {0} Â· cobori la {1}</value>
+  </data>
+  <data name="Commute_WalkToStop" xml:space="preserve">
+    <value>~{0} min de mers pe jos pÃ¢nÄƒ la staÈ›ie ({1} m)</value>
+  </data>
+  <data name="Commute_AtBoarding" xml:space="preserve">
+    <value>EÈ™ti la staÈ›ia de Ã®mbarcare</value>
+  </data>
+  <data name="Commute_WalkUnavailable" xml:space="preserve">
+    <value>Timpul de mers pe jos nu este disponibil</value>
+  </data>
+  <data name="Commute_BusIn" xml:space="preserve">
+    <value>Autobuzul Ã®n {0} min</value>
+  </data>
+  <data name="Commute_LocatingBus" xml:space="preserve">
+    <value>Se localizeazÄƒ autobuzulâ€¦</value>
+  </data>
+  <data name="Commute_LiveUnavailable" xml:space="preserve">
+    <value>PoziÈ›ia live nu este disponibilÄƒ; se afiÈ™eazÄƒ ultima stare cunoscutÄƒ</value>
+  </data>
+  <data name="Commute_LiveUnavailableShort" xml:space="preserve">
+    <value>PoziÈ›ia live nu este disponibilÄƒ</value>
+  </data>
+  <data name="Commute_StopsUntil" xml:space="preserve">
+    <value>{0} staÈ›ie/staÈ›ii pÃ¢nÄƒ la {1}</value>
+  </data>
+  <data name="Commute_Updating" xml:space="preserve">
+    <value>Se actualizeazÄƒâ€¦</value>
+  </data>
+  <data name="Commute_WalkMinutes" xml:space="preserve">
+    <value>~{0} min de mers</value>
+  </data>
+  <data name="Commute_AtStop" xml:space="preserve">
+    <value>la staÈ›ie</value>
+  </data>
+  <data name="Commute_WalkUnavailableShort" xml:space="preserve">
+    <value>timp de mers indisponibil</value>
+  </data>
+  <data name="Commute_BusInRide" xml:space="preserve">
+    <value>Autobuzul Ã®n {0} min Â· {1} min de mers</value>
+  </data>
+  <data name="Commute_ScheduledRide" xml:space="preserve">
+    <value>Programat {0} Â· {1} min de mers</value>
+  </data>
+  <data name="Commute_Arrive" xml:space="preserve">
+    <value>Sosire {0}</value>
+  </data>
+  <data name="Commute_ToDestination" xml:space="preserve">
+    <value>spre {0}</value>
+  </data>
+  <data name="Commute_RideMinutes" xml:space="preserve">
+    <value>{0} min de mers</value>
+  </data>
+  <data name="Commute_BoardAtDetail" xml:space="preserve">
+    <value>ÃŽmbarcare la {0}</value>
+  </data>
+  <data name="Commute_LineTitle" xml:space="preserve">
+    <value>Linia {0}</value>
+  </data>
+  <data name="Commute_LineTo" xml:space="preserve">
+    <value>Linia {0} â†’ {1}</value>
+  </data>
+  <data name="Commute_StopsRemaining" xml:space="preserve">
+    <value>{0} staÈ›ie/staÈ›ii rÄƒmase</value>
+  </data>
+  <data name="Commute_StopsTo" xml:space="preserve">
+    <value>{0} staÈ›ii pÃ¢nÄƒ la {1}</value>
+  </data>
+  <data name="Commute_NoDirectShort" xml:space="preserve">
+    <value>Niciun autobuz direct</value>
+  </data>
+  <data name="Map_Title" xml:space="preserve">
+    <value>Alege o staÈ›ie</value>
+  </data>
+  <data name="Map_Hint" xml:space="preserve">
+    <value>Atinge o staÈ›ie pe hartÄƒ pentru a o selecta.</value>
+  </data>
+  <data name="Map_YouAreHere" xml:space="preserve">
+    <value>EÈ™ti aici</value>
+  </data>
+  <data name="Map_LoadFailed" xml:space="preserve">
+    <value>Harta nu a putut fi Ã®ncÄƒrcatÄƒ: {0}</value>
+  </data>
+  <data name="Notify_ServiceTitle" xml:space="preserve">
+    <value>BusPing urmÄƒreÈ™te</value>
+  </data>
+  <data name="Notify_ServiceText" xml:space="preserve">
+    <value>Se urmÄƒresc autobuzele salvate</value>
+  </data>
+  <data name="Notify_LineStop" xml:space="preserve">
+    <value>Linia {0} Â· {1}</value>
+  </data>
+  <data name="Notify_Approaching" xml:space="preserve">
+    <value>Autobuzul se apropie de {0}.</value>
+  </data>
+  <data name="Notify_LineIn" xml:space="preserve">
+    <value>Linia {0} Ã®n {1} min</value>
+  </data>
+  <data name="Notify_AtStop" xml:space="preserve">
+    <value>Linia {0} este la {1}</value>
+  </data>
+  <data name="Notify_BoardingPrompt" xml:space="preserve">
+    <value>Atinge â€žSunt Ã®n autobuzâ€ pentru a porni numÄƒrÄƒtoarea pÃ¢nÄƒ la destinaÈ›ie.</value>
+  </data>
+  <data name="Notify_OnboardTitle" xml:space="preserve">
+    <value>Linia {0} â†’ {1}</value>
+  </data>
+  <data name="Notify_OnboardText" xml:space="preserve">
+    <value>{0} staÈ›ie/staÈ›ii rÄƒmase Â· {1} min</value>
+  </data>
+  <data name="Notify_OnboardTextNoEta" xml:space="preserve">
+    <value>{0} staÈ›ie/staÈ›ii rÄƒmase</value>
+  </data>
+  <data name="Notify_WaitingText" xml:space="preserve">
+    <value>~{0} min de mers ({1} m) Â· Autobuz Ã®n {2} min</value>
+  </data>
+  <data name="Notify_AtStopText" xml:space="preserve">
+    <value>La staÈ›ie Â· Autobuz Ã®n {0} min</value>
+  </data>
+  <data name="Notify_BusOnly" xml:space="preserve">
+    <value>Autobuz Ã®n {0} min</value>
+  </data>
+  <data name="Notify_Locating" xml:space="preserve">
+    <value>Se localizeazÄƒ autobuzulâ€¦</value>
+  </data>
+  <data name="Notify_DestinationSoonTitle" xml:space="preserve">
+    <value>{0} staÈ›ii pÃ¢nÄƒ la {1}</value>
+  </data>
+  <data name="Notify_GetReady" xml:space="preserve">
+    <value>PregÄƒteÈ™te-te sÄƒ cobori.</value>
+  </data>
+  <data name="Notify_ArrivedTitle" xml:space="preserve">
+    <value>Ai ajuns la {0}</value>
+  </data>
+  <data name="Notify_ArrivedText" xml:space="preserve">
+    <value>Linia {0} a ajuns la staÈ›ia ta.</value>
+  </data>
+  <data name="Notify_ChannelAlerts" xml:space="preserve">
+    <value>Alerte autobuz</value>
+  </data>
+  <data name="Notify_ChannelAlertsDesc" xml:space="preserve">
+    <value>CÃ¢nd autobuzul tÄƒu se apropie de staÈ›ie</value>
+  </data>
+  <data name="Notify_ChannelService" xml:space="preserve">
+    <value>UrmÄƒrire Ã®n fundal</value>
+  </data>
+  <data name="Notify_ChannelServiceDesc" xml:space="preserve">
+    <value>MenÈ›ine BusPing Ã®n urmÄƒrire cÃ¢t timp o urmÄƒrire este activÄƒ</value>
+  </data>
+  <data name="Alert_Bus" xml:space="preserve">
+    <value>Autobuzul {0}</value>
+  </data>
+  <data name="Alert_TheBus" xml:space="preserve">
+    <value>Autobuzul</value>
+  </data>
+  <data name="Alert_Towards" xml:space="preserve">
+    <value>spre {0}</value>
+  </data>
+  <data name="Alert_IsAt" xml:space="preserve">
+    <value>este la {0}</value>
+  </data>
+  <data name="Alert_JustPassed" xml:space="preserve">
+    <value>tocmai a trecut de {0}</value>
+  </data>
+  <data name="Alert_Message" xml:space="preserve">
+    <value>{0} pe linia {1}{2} {3}. {4} min pÃ¢nÄƒ la {5}.</value>
+  </data>
+  <data name="Alert_Continues" xml:space="preserve">
+    <value>Autobuzul tÄƒu pleacÄƒ de la {0} dupÄƒ ce soseÈ™te.</value>
+  </data>
+</root>

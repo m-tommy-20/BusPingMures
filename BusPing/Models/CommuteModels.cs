@@ -1,3 +1,5 @@
+using BusPing.Localization;
+
 namespace BusPing.Models;
 
 public enum CommuteState
@@ -76,31 +78,36 @@ public sealed record CommuteOption(
     public int RideMinutes =>
         Math.Max(1, (int)Math.Round((DestinationArrivalSeconds - BoardingDepartureSeconds) / 60.0));
 
-    public string LineTitle => $"Line {RouteShortName}";
+    public string LineTitle => Loc.F("Commute_LineTitle", RouteShortName);
 
     public string DirectionTitle => string.IsNullOrWhiteSpace(Headsign)
-        ? $"Line {RouteShortName}"
-        : $"Line {RouteShortName} → {Headsign}";
+        ? LineTitle
+        : Loc.F("Commute_LineTo", RouteShortName, Headsign);
 
     public string WalkText => WalkMeters < 0
-        ? "walk time unavailable"
+        ? Loc.T("Commute_WalkUnavailableShort")
         : WalkMeters <= 5
-            ? "at the stop"
-            : $"~{WalkMinutes} min walk";
+            ? Loc.T("Commute_AtStop")
+            : Loc.F("Commute_WalkMinutes", WalkMinutes);
 
     public string WalkDetailText => WalkMeters < 0
-        ? "Walk time unavailable"
+        ? Loc.T("Commute_WalkUnavailable")
         : WalkMeters <= 5
-            ? "You are at the stop"
-            : $"~{WalkMinutes} min walk ({WalkMeters:0} m)";
+            ? Loc.T("Commute_AtBoarding")
+            : Loc.F("Commute_WalkToStop", WalkMinutes, $"{WalkMeters:0}");
 
     public string TimingText => IsLive
-        ? $"Bus in {Math.Max(0, LiveEtaMinutes ?? 0):0} min · {RideMinutes} min ride"
-        : $"Scheduled {BoardingDepartureSeconds / 3600:00}:{BoardingDepartureSeconds / 60 % 60:00} · {RideMinutes} min ride";
+        ? Loc.F("Commute_BusInRide", $"{Math.Max(0, LiveEtaMinutes ?? 0):0}", RideMinutes)
+        : Loc.F("Commute_ScheduledRide",
+            $"{BoardingDepartureSeconds / 3600:00}:{BoardingDepartureSeconds / 60 % 60:00}",
+            RideMinutes);
 
-    public string ArrivalText => $"Arrive {ArrivalAt.ToLocalTime():HH:mm}";
+    public string ArrivalText => Loc.F(
+        "Commute_Arrive", ArrivalAt.ToLocalTime().ToString("HH:mm"));
 
-    public string DestinationText => $"to {DestinationStop.Name}";
+    public string DestinationText => Loc.F("Commute_ToDestination", DestinationStop.Name);
+
+    public string RideText => Loc.F("Commute_RideMinutes", RideMinutes);
 }
 
 /// <summary>Live status of the active commute, rebuilt on every evaluation tick.</summary>

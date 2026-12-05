@@ -58,7 +58,7 @@ public static class MauiProgram
         builder.Services.AddTransient<BatteryHelpPage>();
         builder.Services.AddTransient<CommutePage>();
         builder.Services.AddTransient<StopMapPage>();
-        builder.Services.AddSingleton<AppShell>();
+        builder.Services.AddTransient<AppShell>();
 
 #if DEBUG
         builder.Logging.AddDebug();

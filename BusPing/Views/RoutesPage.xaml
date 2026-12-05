@@ -4,14 +4,15 @@
     x:Name="RoutesRoot"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Routes">
+    xmlns:loc="clr-namespace:BusPing.Localization"
+    Title="{loc:Tr Tab_Routes}">
 
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}"
                              Spacing="{StaticResource SpaceLg}">
 
             <SearchBar x:Name="RouteSearch"
-                       Placeholder="Search line number or name"
+                       Placeholder="{loc:Tr Routes_SearchPlaceholder}"
                        Text="{Binding SearchText}" />
 
             <CollectionView ItemsSource="{Binding Routes}"
@@ -46,14 +47,14 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Picker Title="Direction"
+            <Picker Title="{loc:Tr Common_Direction}"
                     ItemsSource="{Binding Directions}"
                     ItemDisplayBinding="{Binding Label}"
                     SelectedItem="{Binding SelectedDirection}" />
 
-            <Label Text="Current location" Style="{StaticResource SectionTitle}" />
+            <Label Text="{loc:Tr Routes_CurrentLocation}" Style="{StaticResource SectionTitle}" />
 
-            <Label Text="No live buses for this direction right now."
+            <Label Text="{loc:Tr Routes_NoLive}"
                    IsVisible="{Binding HasNoLocations}"
                    Style="{StaticResource Caption}" />
 
@@ -80,7 +81,7 @@
             </Border>
 
             <Grid ColumnDefinitions="*,Auto">
-                <Label Grid.Column="0" Text="Departures" Style="{StaticResource SectionTitle}" />
+                <Label Grid.Column="0" Text="{loc:Tr Common_Departures}" Style="{StaticResource SectionTitle}" />
                 <Label Grid.Column="1"
                        Text="{Binding DeparturesDayText}"
                        Style="{StaticResource Caption}"

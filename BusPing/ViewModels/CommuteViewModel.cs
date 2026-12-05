@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services;
 using BusPing.Services.Interfaces;
@@ -25,6 +26,7 @@ public sealed partial class CommuteViewModel : BaseViewModel
     private Stop? _lastManualFrom;
     private Stop? _lastTo;
     private bool _suppressTextSearch;
+    private IReadOnlyList<CommuteOption> _options = [];
 
     public CommuteViewModel(
         IGtfsService gtfs,
@@ -38,7 +40,7 @@ public sealed partial class CommuteViewModel : BaseViewModel
         _location = location;
         _host = host;
         _services = services;
-        Title = "Commute";
+        Title = Loc.T("Commute_Title");
         _commute.Changed += OnCommuteChanged;
     }
 
@@ -96,6 +98,18 @@ public sealed partial class CommuteViewModel : BaseViewModel
     public bool ShowNoOptions => SelectedFrom is not null && SelectedTo is not null && !IsLoadingOptions && Options.Count == 0;
 
     public bool IsPlanning => !IsActive;
+
+    protected override void RefreshLocalizedText()
+    {
+        base.RefreshLocalizedText();
+
+        if (_originPoint is not null)
+        {
+            RebuildNearest(_originPoint);
+        }
+
+        UpdateActiveState();
+    }
 
     partial void OnIsActiveChanged(bool value) => OnPropertyChanged(nameof(IsPlanning));
 
@@ -176,7 +190,9 @@ public sealed partial class CommuteViewModel : BaseViewModel
                      .Take(3))
         {
             var minutes = Math.Max(1, (int)Math.Ceiling(stop.distance / 66.7));
-            NearestStops.Add(new StopChoiceItem(stop.stop, $"~{minutes} min walk · {stop.distance:0} m"));
+            NearestStops.Add(new StopChoiceItem(
+                stop.stop,
+                Loc.F("Commute_WalkMinutes", minutes) + $" · {stop.distance:0} m"));
         }
     }
 
@@ -189,7 +205,8 @@ public sealed partial class CommuteViewModel : BaseViewModel
 
         SelectedFrom = null;
         FromResults.Clear();
-        Options.Clear();
+        _options = [];
+        RebuildOptions();
 
         var query = SearchText.Fold(value);
         if (query.Length < 2)
@@ -218,7 +235,8 @@ public sealed partial class CommuteViewModel : BaseViewModel
 
         SelectedTo = null;
         ToResults.Clear();
-        Options.Clear();
+        _options = [];
+        RebuildOptions();
 
         var query = SearchText.Fold(value);
         if (query.Length < 2)
@@ -288,13 +306,24 @@ public sealed partial class CommuteViewModel : BaseViewModel
         _ = LoadOptionsAsync();
     }
 
+    private void RebuildOptions()
+    {
+        Options.Clear();
+        foreach (var option in _options)
+        {
+            Options.Add(new CommuteOptionItem(option));
+        }
+
+        NotifyPlanState();
+    }
+
     private async Task LoadOptionsAsync()
     {
         if (_data is null || SelectedFrom is not { } from || SelectedTo is not { } to ||
             from.Id == to.Id)
         {
-            Options.Clear();
-            NotifyPlanState();
+            _options = [];
+            RebuildOptions();
             return;
         }
 
@@ -314,13 +343,8 @@ public sealed partial class CommuteViewModel : BaseViewModel
                     Longitude = _originPoint.Longitude,
                 });
 
-            var options = await _commute.FindOptionsAsync([new StopDistance(from, meters)], to);
-            Options.Clear();
-            foreach (var option in options)
-            {
-                Options.Add(new CommuteOptionItem(option));
-            }
-
+            _options = await _commute.FindOptionsAsync([new StopDistance(from, meters)], to);
+            RebuildOptions();
             HasError = false;
         }
         catch (Exception ex)
@@ -364,7 +388,8 @@ public sealed partial class CommuteViewModel : BaseViewModel
         // over the foreground-service notification immediately.
         await _host.StartAsync();
         await _commute.StartAsync(item.Option);
-        Options.Clear();
+        _options = [];
+        RebuildOptions();
         UpdateActiveState();
     }
 
@@ -438,31 +463,32 @@ public sealed partial class CommuteViewModel : BaseViewModel
             return;
         }
 
-        ActiveTitle = $"Line {active.RouteShortName} → {active.DestinationStopName}";
-        ActiveDetail = $"Board at {active.BoardingStopName} · get off at {active.DestinationStopName}";
+        ActiveTitle = Loc.F("Commute_LineTo", active.RouteShortName, active.DestinationStopName);
+        ActiveDetail = Loc.F(
+            "Commute_ActiveDetail", active.BoardingStopName, active.DestinationStopName);
 
         var walkMinutes = (int)Math.Ceiling(active.BoardingWalkMeters / 66.7);
         ActiveWalk = active.BoardingWalkMeters < 0
-            ? "Walk time unavailable"
+            ? Loc.T("Commute_WalkUnavailable")
             : active.BoardingWalkMeters > 5
-                ? $"~{Math.Max(1, walkMinutes)} min walk to the stop ({active.BoardingWalkMeters:0} m)"
-                : "You are at the boarding stop";
+                ? Loc.F("Commute_WalkToStop", Math.Max(1, walkMinutes), $"{active.BoardingWalkMeters:0}")
+                : Loc.T("Commute_AtBoarding");
 
         if (active.State == CommuteState.Waiting)
         {
             ActiveStatus = _commute.Status is { IsStale: true }
-                ? "Live position unavailable; showing the last known state"
+                ? Loc.T("Commute_LiveUnavailable")
                 : _commute.Status?.EtaMinutes is { } eta
-                    ? $"Bus in {Math.Max(0, eta):0} min"
-                    : "Locating the bus…";
+                    ? Loc.F("Commute_BusIn", $"{Math.Max(0, eta):0}")
+                    : Loc.T("Commute_LocatingBus");
         }
         else
         {
             ActiveStatus = _commute.Status is { IsStale: true }
-                ? "Live position unavailable"
+                ? Loc.T("Commute_LiveUnavailableShort")
                 : _commute.Status?.StopsRemaining is { } stops
-                    ? $"{stops} stop{(stops == 1 ? string.Empty : "s")} until {active.DestinationStopName}"
-                    : "Updating…";
+                    ? Loc.F("Commute_StopsUntil", stops, active.DestinationStopName)
+                    : Loc.T("Commute_Updating");
         }
 
         NotifyPlanState();

@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Text.Json;
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services;
 using BusPing.Services.Interfaces;
@@ -26,7 +27,7 @@ public sealed partial class RoutesViewModel : BaseViewModel
     {
         _gtfs = gtfs;
         _live = live;
-        Title = "Routes";
+        Title = Loc.T("Tab_Routes");
         LoadDirectionHints();
     }
 
@@ -70,7 +71,7 @@ public sealed partial class RoutesViewModel : BaseViewModel
     private RouteDepartureItem? _selectedDeparture;
 
     [ObservableProperty]
-    private string _timelineSummary = "Choose a line to see its stops";
+    private string _timelineSummary = Loc.T("Routes_ChooseLine");
 
     [ObservableProperty]
     private string _departuresDayText = string.Empty;
@@ -88,6 +89,21 @@ public sealed partial class RoutesViewModel : BaseViewModel
 
     public bool HasLocations => CurrentLocations.Count > 0;
     public bool HasNoLocations => !HasLocations;
+
+    protected override void RefreshLocalizedText()
+    {
+        base.RefreshLocalizedText();
+
+        if (SelectedDirection is { } direction)
+        {
+            BuildDepartures(direction);
+        }
+        else
+        {
+            TimelineSummary = Loc.T("Routes_ChooseLine");
+            DeparturesDayText = string.Empty;
+        }
+    }
 
     partial void OnCurrentLocationsChanged(IReadOnlyList<CurrentLocationItem> value)
     {
@@ -165,7 +181,7 @@ public sealed partial class RoutesViewModel : BaseViewModel
         Departures.Clear();
         Timeline.Clear();
         CurrentLocations = [];
-        TimelineSummary = "Choose a line to see its stops";
+        TimelineSummary = Loc.T("Routes_ChooseLine");
         DeparturesDayText = string.Empty;
         await InitializeAsync();
     }
@@ -519,7 +535,7 @@ public sealed partial class RoutesViewModel : BaseViewModel
                     : $"{origin} → {headsign}"
                 : !string.IsNullOrEmpty(headsign)
                     ? headsign
-                    : $"Direction {group.Key}";
+                    : Loc.F("Common_DirectionNumber", group.Key);
 
             Directions.Add(new DirectionOption(group.Key, label, firstTrip));
         }
@@ -560,7 +576,7 @@ public sealed partial class RoutesViewModel : BaseViewModel
 
         if (direction is null || _data is null || SelectedRoute is null)
         {
-            TimelineSummary = "Choose a line and a direction";
+            TimelineSummary = Loc.T("Routes_ChooseLineDirection");
             return;
         }
 
@@ -622,9 +638,9 @@ public sealed partial class RoutesViewModel : BaseViewModel
 
             DeparturesDayText = offset switch
             {
-                0 => "Today",
-                1 => "Tomorrow",
-                _ => date.ToString("dddd"),
+                0 => Loc.T("Common_Today"),
+                1 => Loc.T("Common_Tomorrow"),
+                _ => date.ToString("dddd", Loc.Culture),
             };
 
             SelectedDeparture = Departures.FirstOrDefault(d => d.Minutes >= nowMinutes)
@@ -632,8 +648,8 @@ public sealed partial class RoutesViewModel : BaseViewModel
             return;
         }
 
-        DeparturesDayText = "No service in the next 7 days";
-        TimelineSummary = "No scheduled departures";
+        DeparturesDayText = Loc.T("Routes_NoService7");
+        TimelineSummary = Loc.T("Routes_NoScheduledDepartures");
     }
 
     private void BuildTimeline(RouteDepartureItem? departure)
@@ -642,7 +658,7 @@ public sealed partial class RoutesViewModel : BaseViewModel
 
         if (departure is null || _data is null)
         {
-            TimelineSummary = "Choose a departure";
+            TimelineSummary = Loc.T("Routes_ChooseDeparture");
             return;
         }
 
@@ -658,10 +674,13 @@ public sealed partial class RoutesViewModel : BaseViewModel
         var first = calls.FirstOrDefault();
         var last = calls.LastOrDefault();
         TimelineSummary = first is null || last is null
-            ? "No scheduled stops for this departure"
-            : $"Departure {first.Departure.Hours:00}:{first.Departure.Minutes:00} " +
-              $"from {_originName} · {calls.Count} stops · " +
-              $"arrives {last.Arrival.Hours:00}:{last.Arrival.Minutes:00}";
+            ? Loc.T("Routes_NoStops")
+            : Loc.F(
+                "Routes_TimelineSummary",
+                $"{first.Departure.Hours:00}:{first.Departure.Minutes:00}",
+                _originName,
+                calls.Count,
+                $"{last.Arrival.Hours:00}:{last.Arrival.Minutes:00}");
     }
 
     private void ApplyFilter()

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services.Interfaces;
 
@@ -40,7 +41,10 @@ public partial class StopMapPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Map", $"Could not load the map: {ex.Message}", "OK");
+            await DisplayAlertAsync(
+                Loc.T("Map_Title"),
+                Loc.F("Map_LoadFailed", ex.Message),
+                "OK");
             await CloseAsync(null);
         }
     }
@@ -60,7 +64,7 @@ public partial class StopMapPage : ContentPage
         var centerLon = location?.Longitude ?? 24.5572;
         var locationMarker = location is null
             ? string.Empty
-            : $"L.circleMarker([{location.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)},{location.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)}],{{radius:8,color:'#C0392B',fillColor:'#C0392B',fillOpacity:0.8,weight:2}}).addTo(map).bindTooltip('You are here');";
+            : $"L.circleMarker([{location.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)},{location.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)}],{{radius:8,color:'#C0392B',fillColor:'#C0392B',fillOpacity:0.8,weight:2}}).addTo(map).bindTooltip({JsonSerializer.Serialize(Loc.T("Map_YouAreHere"))});";
 
         return $$"""
 <!DOCTYPE html>

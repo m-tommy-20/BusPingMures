@@ -4,6 +4,7 @@
     x:Name="EditRoot"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:loc="clr-namespace:BusPing.Localization"
     Title="{Binding Title}">
 
     <Grid Padding="{StaticResource PagePadding}"
@@ -13,18 +14,18 @@
         <ScrollView Grid.Row="0">
             <VerticalStackLayout Spacing="{StaticResource SpaceLg}">
 
-                <Label Text="Line and direction" Style="{StaticResource SectionTitle}" />
-                <Picker Title="Line"
+                <Label Text="{loc:Tr Editor_LineAndDirection}" Style="{StaticResource SectionTitle}" />
+                <Picker Title="{loc:Tr Common_Line}"
                         ItemsSource="{Binding Routes}"
                         ItemDisplayBinding="{Binding Label}"
                         SelectedItem="{Binding SelectedRoute}" />
-                <Picker Title="Direction"
+                <Picker Title="{loc:Tr Common_Direction}"
                         ItemsSource="{Binding Directions}"
                         ItemDisplayBinding="{Binding Label}"
                         SelectedItem="{Binding SelectedDirection}" />
 
-                <Label Text="Boarding and warnings" Style="{StaticResource SectionTitle}" />
-                <Label Text="Tap Board on the stop where you get on, then Warn on the stops before it where you want an alert."
+                <Label Text="{loc:Tr Editor_BoardingAndWarnings}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{loc:Tr Editor_BoardWarnHint}"
                        Style="{StaticResource Caption}" />
 
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding Stops}" Spacing="0">
@@ -60,47 +61,47 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
 
-                <Label Text="Days" Style="{StaticResource SectionTitle}" />
+                <Label Text="{loc:Tr Editor_Days}" Style="{StaticResource SectionTitle}" />
                 <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
                     <HorizontalStackLayout Margin="0,0,8,0">
                         <CheckBox IsChecked="{Binding Monday}" />
-                        <Label Text="Mon" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="{loc:Tr Common_Mon}" FontSize="12" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                     <HorizontalStackLayout Margin="0,0,8,0">
                         <CheckBox IsChecked="{Binding Tuesday}" />
-                        <Label Text="Tue" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="{loc:Tr Common_Tue}" FontSize="12" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                     <HorizontalStackLayout Margin="0,0,8,0">
                         <CheckBox IsChecked="{Binding Wednesday}" />
-                        <Label Text="Wed" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="{loc:Tr Common_Wed}" FontSize="12" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                     <HorizontalStackLayout Margin="0,0,8,0">
                         <CheckBox IsChecked="{Binding Thursday}" />
-                        <Label Text="Thu" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="{loc:Tr Common_Thu}" FontSize="12" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                     <HorizontalStackLayout Margin="0,0,8,0">
                         <CheckBox IsChecked="{Binding Friday}" />
-                        <Label Text="Fri" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="{loc:Tr Common_Fri}" FontSize="12" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                     <HorizontalStackLayout Margin="0,0,8,0">
                         <CheckBox IsChecked="{Binding Saturday}" />
-                        <Label Text="Sat" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="{loc:Tr Common_Sat}" FontSize="12" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                     <HorizontalStackLayout>
                         <CheckBox IsChecked="{Binding Sunday}" />
-                        <Label Text="Sun" FontSize="12" VerticalOptions="Center" />
+                        <Label Text="{loc:Tr Common_Sun}" FontSize="12" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                 </FlexLayout>
 
-                <Label Text="Departures" Style="{StaticResource SectionTitle}" />
+                <Label Text="{loc:Tr Editor_Departures}" Style="{StaticResource SectionTitle}" />
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
                     <Picker Grid.Column="0"
-                            Title="Departure time"
+                            Title="{loc:Tr Editor_DepartureTime}"
                             ItemsSource="{Binding AvailableDepartures}"
                             ItemDisplayBinding="{Binding Label}"
                             SelectedItem="{Binding SelectedDepartureOption}" />
                     <Button Grid.Column="1"
-                            Text="Add"
+                            Text="{loc:Tr Common_Add}"
                             FontSize="12"
                             Padding="12,6"
                             Style="{StaticResource SecondaryButton}"
@@ -115,7 +116,7 @@
                                 <Label Grid.Column="0" Text="{Binding Label}"
                                        Style="{StaticResource Body}"
                                        VerticalOptions="Center" />
-                                <Button Grid.Column="1" Text="Remove"
+                                <Button Grid.Column="1" Text="{loc:Tr Common_Remove}"
                                         FontSize="10" Padding="8,2"
                                         Style="{StaticResource GhostButton}"
                                         HorizontalOptions="Start"
@@ -126,8 +127,8 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
 
-                <Label Text="Name" Style="{StaticResource SectionTitle}" />
-                <Entry Placeholder="Watch name" Text="{Binding Name}" />
+                <Label Text="{loc:Tr Editor_Name}" Style="{StaticResource SectionTitle}" />
+                <Entry Placeholder="{loc:Tr Editor_WatchName}" Text="{Binding Name}" />
             </VerticalStackLayout>
         </ScrollView>
 
@@ -138,11 +139,11 @@
                    Style="{StaticResource Caption}" />
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
                 <Button Grid.Column="0"
-                        Text="Save changes"
+                        Text="{loc:Tr Editor_SaveChanges}"
                         Style="{StaticResource PrimaryButton}"
                         Command="{Binding SaveCommand}" />
                 <Button Grid.Column="1"
-                        Text="Delete"
+                        Text="{loc:Tr Common_Delete}"
                         Style="{StaticResource DangerButton}"
                         Command="{Binding DeleteWatchCommand}" />
             </Grid>

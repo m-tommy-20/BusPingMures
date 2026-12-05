@@ -4,38 +4,49 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:components="clr-namespace:BusPing.Components"
-    Title="Settings">
+    xmlns:loc="clr-namespace:BusPing.Localization"
+    Title="{loc:Tr Tab_Settings}">
 
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceLg}">
 
-            <components:SectionHeader Title="Appearance" />
+            <components:SectionHeader Title="{loc:Tr Settings_Appearance}" />
+
             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                <Label Text="Theme" Style="{StaticResource FieldLabel}" />
+                <Label Text="{loc:Tr Settings_Language}" Style="{StaticResource FieldLabel}" />
+                <Picker ItemsSource="{Binding LanguageOptions}"
+                        SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}"
+                        Title="{loc:Tr Settings_Language}" />
+                <Label Text="{loc:Tr Settings_LanguageHint}"
+                       Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
+                <Label Text="{loc:Tr Settings_Theme}" Style="{StaticResource FieldLabel}" />
                 <Picker ItemsSource="{Binding ThemeOptions}"
                         SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"
-                        Title="Theme" />
-                <Label Text="Changes apply immediately."
+                        Title="{loc:Tr Settings_Theme}" />
+                <Label Text="{loc:Tr Settings_ThemeHint}"
                        Style="{StaticResource Caption}" />
             </VerticalStackLayout>
 
             <BoxView Style="{StaticResource Divider}" />
 
-            <components:SectionHeader Title="Background reliability" />
+            <components:SectionHeader Title="{loc:Tr Settings_BackgroundReliability}" />
             <components:StatusChip Text="{Binding BatteryChipText}" Tone="{Binding BatteryTone}" />
             <Label Text="{Binding BatterySummary}" Style="{StaticResource Caption}" />
-            <Button Text="Battery optimisation guidance"
+            <Button Text="{loc:Tr Settings_BatteryGuidance}"
                     Style="{StaticResource SecondaryButton}"
                     Command="{Binding OpenBatteryHelpCommand}" />
 
             <BoxView Style="{StaticResource Divider}" />
 
-            <Label Text="About" Style="{StaticResource SectionTitle}">
+            <Label Text="{loc:Tr Settings_About}" Style="{StaticResource SectionTitle}">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding AboutTappedCommand}" />
                 </Label.GestureRecognizers>
             </Label>
-            <Label Text="BusPing 1.0 — student project. Live data: live.transportlocal.ro. Schedules: GTFS feed from the same host."
+            <Label Text="{loc:Tr Settings_AboutText}"
                    Style="{StaticResource Caption}" />
             <Label Text="{Binding DevTapHint}"
                    IsVisible="{Binding ShowDevHint}"
@@ -46,24 +57,24 @@
                                  IsVisible="{Binding DevModeUnlocked}">
                 <BoxView Style="{StaticResource Divider}" />
 
-                <components:SectionHeader Title="Developer"
-                                          Subtitle="Hidden tools used for testing the watcher." />
+                <components:SectionHeader Title="{loc:Tr Settings_Developer}"
+                                          Subtitle="{loc:Tr Settings_DeveloperSubtitle}" />
 
                 <components:StatusChip Text="{Binding WatchingChipText}" Tone="{Binding WatchingTone}" />
                 <Label Text="{Binding WatchingSummary}" Style="{StaticResource Caption}" />
-                <Button Text="Start watching"
+                <Button Text="{loc:Tr Settings_StartWatching}"
                         Style="{StaticResource PrimaryButton}"
                         IsVisible="{Binding IsNotWatching}"
                         Command="{Binding StartWatchingCommand}" />
-                <Button Text="Stop watching"
+                <Button Text="{loc:Tr Settings_StopWatching}"
                         Style="{StaticResource SecondaryButton}"
                         IsVisible="{Binding IsWatching}"
                         Command="{Binding StopWatchingCommand}" />
 
-                <components:SectionHeader Title="Watcher tuning" />
+                <components:SectionHeader Title="{loc:Tr Settings_WatcherTuning}" />
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMd}">
                     <Label Grid.Column="0"
-                           Text="{Binding PollSeconds, StringFormat='Poll every {0} seconds'}"
+                           Text="{Binding PollSecondsText}"
                            Style="{StaticResource Body}"
                            VerticalOptions="Center" />
                     <Stepper Grid.Column="1"
@@ -75,7 +86,7 @@
 
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMd}">
                     <Label Grid.Column="0"
-                           Text="{Binding DefaultLeadMinutes, StringFormat='Default warning: {0} minutes before'}"
+                           Text="{Binding DefaultLeadText}"
                            Style="{StaticResource Body}"
                            VerticalOptions="Center" />
                     <Stepper Grid.Column="1"
@@ -87,13 +98,13 @@
 
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMd}">
                     <Label Grid.Column="0"
-                           Text="Notification sound"
+                           Text="{loc:Tr Settings_NotificationSound}"
                            Style="{StaticResource Body}"
                            VerticalOptions="Center" />
                     <Switch Grid.Column="1" IsToggled="{Binding SoundEnabled}" />
                 </Grid>
 
-                <Button Text="Save watcher settings"
+                <Button Text="{loc:Tr Settings_SaveWatcherSettings}"
                         Style="{StaticResource PrimaryButton}"
                         Command="{Binding SaveCommand}" />
                 <Label Text="{Binding StatusMessage}"
@@ -101,18 +112,18 @@
                        TextColor="{StaticResource Danger}"
                        Style="{StaticResource Caption}" />
 
-                <components:SectionHeader Title="Data" />
-                <Label Text="BusPing reads the public GTFS feed and live vehicle positions published by the Târgu Mureș local transport operator. The timetable is also checked automatically once a day at startup."
+                <components:SectionHeader Title="{loc:Tr Settings_Data}" />
+                <Label Text="{loc:Tr Settings_DataText}"
                        Style="{StaticResource Caption}" />
-                <Button Text="Refresh schedule now"
+                <Button Text="{loc:Tr Settings_RefreshSchedule}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding RefreshScheduleCommand}" />
                 <Label Text="{Binding ScheduleStatus}" Style="{StaticResource Caption}" />
 
-                <Button Text="Alert history"
+                <Button Text="{loc:Tr Settings_AlertHistory}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding OpenAlertHistoryCommand}" />
-                <Button Text="Disable developer mode"
+                <Button Text="{loc:Tr Settings_DisableDeveloper}"
                         Style="{StaticResource DangerButton}"
                         HorizontalOptions="Start"
                         Command="{Binding DisableDeveloperModeCommand}" />

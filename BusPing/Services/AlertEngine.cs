@@ -1,3 +1,4 @@
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services.Interfaces;
 using Microsoft.Extensions.Logging;
@@ -453,19 +454,28 @@ public sealed class AlertEngine : IAlertEngine
         EtaResult terminusEta,
         EtaResult? alertEta)
     {
-        var bus = string.IsNullOrEmpty(vehicle.VehicleId) ? "The bus" : $"Bus {vehicle.VehicleId}";
+        var bus = string.IsNullOrEmpty(vehicle.VehicleId)
+            ? Loc.T("Alert_TheBus")
+            : Loc.F("Alert_Bus", vehicle.VehicleId);
         var position = alertEta?.IsAtStop == true
-            ? $"is at {alertStop.StopName}"
-            : $"just passed {alertStop.StopName}";
+            ? Loc.F("Alert_IsAt", alertStop.StopName)
+            : Loc.F("Alert_JustPassed", alertStop.StopName);
         var towards = string.IsNullOrWhiteSpace(trip.Headsign)
             ? string.Empty
-            : $" towards {trip.Headsign}";
-        var continues = string.Equals(terminusName, watch.BoardingStopName, StringComparison.OrdinalIgnoreCase)
-            ? string.Empty
-            : $" Your bus leaves from {watch.BoardingStopName} after it arrives.";
+            : " " + Loc.F("Alert_Towards", trip.Headsign);
 
-        return $"{bus} on line {watch.RouteShortName}{towards} {position}. " +
-               $"{terminusEta.RoundedMinutes} min to {terminusName}.{continues}";
+        var message = Loc.F(
+            "Alert_Message",
+            bus,
+            watch.RouteShortName,
+            towards,
+            position,
+            terminusEta.RoundedMinutes,
+            terminusName);
+
+        return string.Equals(terminusName, watch.BoardingStopName, StringComparison.OrdinalIgnoreCase)
+            ? message
+            : message + " " + Loc.F("Alert_Continues", watch.BoardingStopName);
     }
 
     private bool ShouldFire(
@@ -623,15 +633,23 @@ public sealed class AlertEngine : IAlertEngine
         EtaResult boardingEta,
         EtaResult? alertEta)
     {
-        var bus = string.IsNullOrEmpty(vehicle.VehicleId) ? "The bus" : $"Bus {vehicle.VehicleId}";
+        var bus = string.IsNullOrEmpty(vehicle.VehicleId)
+            ? Loc.T("Alert_TheBus")
+            : Loc.F("Alert_Bus", vehicle.VehicleId);
         var position = alertEta?.IsAtStop == true
-            ? $"is at {alertStop.StopName}"
-            : $"just passed {alertStop.StopName}";
+            ? Loc.F("Alert_IsAt", alertStop.StopName)
+            : Loc.F("Alert_JustPassed", alertStop.StopName);
         var towards = string.IsNullOrWhiteSpace(trip.Headsign)
             ? string.Empty
-            : $" towards {trip.Headsign}";
+            : " " + Loc.F("Alert_Towards", trip.Headsign);
 
-        return $"{bus} on line {watch.RouteShortName}{towards} {position}. " +
-               $"{boardingEta.RoundedMinutes} min to {watch.BoardingStopName}.";
+        return Loc.F(
+            "Alert_Message",
+            bus,
+            watch.RouteShortName,
+            towards,
+            position,
+            boardingEta.RoundedMinutes,
+            watch.BoardingStopName);
     }
 }

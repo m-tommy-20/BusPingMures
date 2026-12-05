@@ -18,6 +18,6 @@ public partial class SettingsPage : ContentPage
         // The user may have changed the system battery setting elsewhere.
         _viewModel.RefreshBatteryStatus();
         _viewModel.RefreshWatchingStatus();
-        _viewModel.MarkThemeReady();
+        _viewModel.MarkReady();
     }
 }

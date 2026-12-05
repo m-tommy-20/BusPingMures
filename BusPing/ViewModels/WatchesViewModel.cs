@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using BusPing.Localization;
 using BusPing.Models;
 using BusPing.Services;
 using BusPing.Services.Interfaces;
@@ -13,6 +14,9 @@ public sealed partial class WatchesViewModel : BaseViewModel
     private readonly IWatchScheduler _scheduler;
     private readonly IGtfsService _gtfs;
 
+    private IReadOnlyList<WatchRule> _rules = [];
+    private GtfsData? _data;
+
     public WatchesViewModel(
         IWatchRepository repository,
         IWatchScheduler scheduler,
@@ -21,7 +25,7 @@ public sealed partial class WatchesViewModel : BaseViewModel
         _repository = repository;
         _scheduler = scheduler;
         _gtfs = gtfs;
-        Title = "Watches";
+        Title = Loc.T("Tab_Watches");
     }
 
     public string Title { get; }
@@ -31,6 +35,12 @@ public sealed partial class WatchesViewModel : BaseViewModel
 
     public ObservableCollection<WatchCardViewModel> Watches { get; } = [];
 
+    protected override void RefreshLocalizedText()
+    {
+        base.RefreshLocalizedText();
+        RebuildWatches();
+    }
+
     public async Task InitializeAsync() => await LoadAsync();
 
     [RelayCommand]
@@ -39,17 +49,9 @@ public sealed partial class WatchesViewModel : BaseViewModel
         IsBusy = true;
         try
         {
-            var rules = await _repository.GetAllAsync();
-            var data = await _gtfs.LoadAsync();
-
-            Watches.Clear();
-            foreach (var rule in rules.OrderBy(r => r.RouteShortName, RouteNumberComparer.Instance)
-                         .ThenBy(r => r.WindowStartMinutes))
-            {
-                Watches.Add(new WatchCardViewModel(rule, OriginFor(rule, data)));
-            }
-
-            IsEmpty = Watches.Count == 0;
+            _rules = await _repository.GetAllAsync();
+            _data = await _gtfs.LoadAsync();
+            RebuildWatches();
         }
         catch (Exception ex)
         {
@@ -60,6 +62,25 @@ public sealed partial class WatchesViewModel : BaseViewModel
         {
             IsBusy = false;
         }
+    }
+
+    private void RebuildWatches()
+    {
+        Watches.Clear();
+        if (_data is null)
+        {
+            IsEmpty = true;
+            return;
+        }
+
+        foreach (var rule in _rules
+                     .OrderBy(r => r.RouteShortName, RouteNumberComparer.Instance)
+                     .ThenBy(r => r.WindowStartMinutes))
+        {
+            Watches.Add(new WatchCardViewModel(rule, OriginFor(rule, _data)));
+        }
+
+        IsEmpty = Watches.Count == 0;
     }
 
     private static string? OriginFor(WatchRule rule, GtfsData data)

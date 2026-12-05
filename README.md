@@ -18,12 +18,21 @@ close to yours.
 
 | Tab | What it does |
 |---|---|
-| **Dashboard** | Schedule/live status, per-watch live card (matched bus, ETA, next departure); pull to refresh or updates every minute |
+| **Home** | Schedule/live status, per-watch live card (matched bus, ETA, next departure); pull to refresh or updates every minute |
 | **Commute** | Direct A→B planner: nearest/picked boarding stop, live bus options, active trip with boarding prompt, onboard stop countdown and destination alerts |
 | **Routes** | Search lines, switch direction, inspect the stop timeline |
 | **Watches** | List, create, edit, delete and enable/disable watch rules |
 | **Alerts** | Fired alerts with filters/summary: per-day counts, average ETA. Reached through the hidden developer section: tap **About** ten times in Settings, then **Alert history**. |
-| **Settings** | Theme, watching start/stop, poll interval, default lead time, sound, delete confirmation, GTFS refresh, battery guidance |
+| **Settings** | Language, theme, watching start/stop, poll interval, default lead time, sound, delete confirmation, GTFS refresh, battery guidance |
+
+## Languages
+
+The UI is available in **English**, **Romanian** and **Hungarian**, with a
+**System default** option. Changing the language in Settings updates the whole
+app in place. UI strings live in
+`BusPing/Resources/Localization/AppResources*.resx`; notification text and
+engine-generated alert messages are localized too. Stored user data (custom
+watch names, already-fired alert messages) is not retranslated.
 
 ## Data sources
 
