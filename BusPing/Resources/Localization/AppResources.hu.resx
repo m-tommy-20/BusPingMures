@@ -13,43 +13,43 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Common_Direction" xml:space="preserve">
-    <value>IrÃ¡ny</value>
+    <value>Irány</value>
   </data>
   <data name="Common_Line" xml:space="preserve">
-    <value>JÃ¡rat</value>
+    <value>Járat</value>
   </data>
   <data name="Common_Departures" xml:space="preserve">
-    <value>IndulÃ¡sok</value>
+    <value>Indulások</value>
   </data>
   <data name="Common_Add" xml:space="preserve">
-    <value>HozzÃ¡adÃ¡s</value>
+    <value>Hozzáadás</value>
   </data>
   <data name="Common_Remove" xml:space="preserve">
-    <value>TÃ¶rlÃ©s</value>
+    <value>Törlés</value>
   </data>
   <data name="Common_Back" xml:space="preserve">
     <value>Vissza</value>
   </data>
   <data name="Common_Next" xml:space="preserve">
-    <value>TovÃ¡bb</value>
+    <value>Tovább</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
-    <value>MentÃ©s</value>
+    <value>Mentés</value>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
-    <value>MÃ©gse</value>
+    <value>Mégse</value>
   </data>
   <data name="Common_Delete" xml:space="preserve">
-    <value>TÃ¶rlÃ©s</value>
+    <value>Törlés</value>
   </data>
   <data name="Common_Close" xml:space="preserve">
-    <value>BezÃ¡rÃ¡s</value>
+    <value>Bezárás</value>
   </data>
   <data name="Common_Stop" xml:space="preserve">
-    <value>LeÃ¡llÃ­tÃ¡s</value>
+    <value>Leállítás</value>
   </data>
   <data name="Common_Refresh" xml:space="preserve">
-    <value>FrissÃ­tÃ©s</value>
+    <value>Frissítés</value>
   </data>
   <data name="Common_Today" xml:space="preserve">
     <value>Ma</value>
@@ -61,10 +61,10 @@
     <value>Minden nap</value>
   </data>
   <data name="Common_NoDays" xml:space="preserve">
-    <value>nincs kivÃ¡lasztott nap</value>
+    <value>nincs kiválasztott nap</value>
   </data>
   <data name="Common_Mon" xml:space="preserve">
-    <value>HÃ©t</value>
+    <value>Hét</value>
   </data>
   <data name="Common_Tue" xml:space="preserve">
     <value>Ked</value>
@@ -73,10 +73,10 @@
     <value>Sze</value>
   </data>
   <data name="Common_Thu" xml:space="preserve">
-    <value>CsÃ¼t</value>
+    <value>Csüt</value>
   </data>
   <data name="Common_Fri" xml:space="preserve">
-    <value>PÃ©n</value>
+    <value>Pén</value>
   </data>
   <data name="Common_Sat" xml:space="preserve">
     <value>Szo</value>
@@ -85,244 +85,244 @@
     <value>Vas</value>
   </data>
   <data name="Common_DirectionNumber" xml:space="preserve">
-    <value>{0}. irÃ¡ny</value>
+    <value>{0}. irány</value>
   </data>
   <data name="Common_Bus" xml:space="preserve">
     <value>{0} busz</value>
   </data>
   <data name="Common_StopsRemaining" xml:space="preserve">
-    <value>{0} megÃ¡llÃ³ van hÃ¡tra</value>
+    <value>{0} megálló van hátra</value>
   </data>
   <data name="Tab_Home" xml:space="preserve">
-    <value>KezdÅ‘lap</value>
+    <value>Kezdőlap</value>
   </data>
   <data name="Tab_Commute" xml:space="preserve">
-    <value>UtazÃ¡s</value>
+    <value>Utazás</value>
   </data>
   <data name="Tab_Routes" xml:space="preserve">
-    <value>JÃ¡ratok</value>
+    <value>Járatok</value>
   </data>
   <data name="Tab_Watches" xml:space="preserve">
-    <value>FigyelÃ©sek</value>
+    <value>Figyelések</value>
   </data>
   <data name="Tab_Settings" xml:space="preserve">
-    <value>BeÃ¡llÃ­tÃ¡sok</value>
+    <value>Beállítások</value>
   </data>
   <data name="Dashboard_Subtitle" xml:space="preserve">
-    <value>Ã‰lÅ‘ buszÃ©rtesÃ­tÃ©sek MarosvÃ¡sÃ¡rhelyen</value>
+    <value>Élő buszértesítések Marosvásárhelyen</value>
   </data>
   <data name="Dashboard_YourWatches" xml:space="preserve">
-    <value>FigyelÃ©seid</value>
+    <value>Figyeléseid</value>
   </data>
   <data name="Dashboard_NoWatches" xml:space="preserve">
-    <value>MÃ©g nincs figyelÃ©s â€” add hozzÃ¡ az elsÅ‘ jÃ¡ratot a FigyelÃ©sek fÃ¼lÃ¶n.</value>
+    <value>Még nincs figyelés — add hozzá az első járatot a Figyelések fülön.</value>
   </data>
   <data name="Dashboard_VehiclesOnRoad" xml:space="preserve">
-    <value>{0} busz az Ãºton</value>
+    <value>{0} busz az úton</value>
   </data>
   <data name="Dashboard_ScheduleNotLoaded" xml:space="preserve">
-    <value>A menetrend nincs betÃ¶ltve</value>
+    <value>A menetrend nincs betöltve</value>
   </data>
   <data name="Dashboard_LiveNotLoaded" xml:space="preserve">
-    <value>Az Ã©lÅ‘ adatok nincsenek betÃ¶ltve</value>
+    <value>Az élő adatok nincsenek betöltve</value>
   </data>
   <data name="Dashboard_BatteryWarning" xml:space="preserve">
-    <value>Az akkumulÃ¡tor-optimalizÃ¡lÃ¡s be van kapcsolva â€” az Ã©rtesÃ­tÃ©sek kÃ©shetnek. Nyisd meg: BeÃ¡llÃ­tÃ¡sok â†’ AkkumulÃ¡tor-ÃºtmutatÃ³.</value>
+    <value>Az akkumulátor-optimalizálás be van kapcsolva — az értesítések késhetnek. Nyisd meg: Beállítások → Akkumulátor-útmutató.</value>
   </data>
   <data name="Dashboard_WatchingOn" xml:space="preserve">
-    <value>A hÃ¡ttÃ©rfigyelÃ©s be van kapcsolva. Az Ã©rtesÃ­tÃ©sek akkor is megÃ©rkeznek, ha az alkalmazÃ¡s be van zÃ¡rva.</value>
+    <value>A háttérfigyelés be van kapcsolva. Az értesítések akkor is megérkeznek, ha az alkalmazás be van zárva.</value>
   </data>
   <data name="Dashboard_WatchingOff" xml:space="preserve">
-    <value>A hÃ¡ttÃ©rfigyelÃ©s ki van kapcsolva. IndÃ­tsd el, hogy Ã©rtesÃ­tÃ©seket kapj a telefonodra.</value>
+    <value>A háttérfigyelés ki van kapcsolva. Indítsd el, hogy értesítéseket kapj a telefonodra.</value>
   </data>
   <data name="Dashboard_Snapped" xml:space="preserve">
-    <value>{0} figyelÃ©s menetrendje frissÃ¼lt az aktuÃ¡lis menetrendhez.</value>
+    <value>{0} figyelés menetrendje frissült az aktuális menetrendhez.</value>
   </data>
   <data name="Dashboard_LiveStale" xml:space="preserve">
-    <value>Az Ã©lÅ‘ adatok nem Ã©rhetÅ‘k el â€” {0} gyorsÃ­tÃ³tÃ¡razott busz lÃ¡thatÃ³</value>
+    <value>Az élő adatok nem érhetők el — {0} gyorsítótárazott busz látható</value>
   </data>
   <data name="Dashboard_LiveSeen" xml:space="preserve">
-    <value>Ã‰lÅ‘: {0} busz lÃ¡thatÃ³ ekkor: {1}</value>
+    <value>Élő: {0} busz látható ekkor: {1}</value>
   </data>
   <data name="Dashboard_WatchingStarted" xml:space="preserve">
-    <value>A hÃ¡ttÃ©rfigyelÃ©s elindult.</value>
+    <value>A háttérfigyelés elindult.</value>
   </data>
   <data name="Dashboard_WatchingStartFailed" xml:space="preserve">
-    <value>Az Android nem indÃ­totta el a figyelÃ©st. EllenÅ‘rizd az Ã©rtesÃ­tÃ©si engedÃ©lyeket.</value>
+    <value>Az Android nem indította el a figyelést. Ellenőrizd az értesítési engedélyeket.</value>
   </data>
   <data name="Dashboard_WatchingStopped" xml:space="preserve">
-    <value>A hÃ¡ttÃ©rfigyelÃ©s leÃ¡llt.</value>
+    <value>A háttérfigyelés leállt.</value>
   </data>
   <data name="Dashboard_LoadingSchedule" xml:space="preserve">
-    <value>Menetrend betÃ¶ltÃ©seâ€¦</value>
+    <value>Menetrend betöltése…</value>
   </data>
   <data name="Dashboard_ScheduleCount" xml:space="preserve">
-    <value>Menetrend: {0} jÃ¡rat Â· {1} megÃ¡llÃ³</value>
+    <value>Menetrend: {0} járat · {1} megálló</value>
   </data>
   <data name="Dashboard_ScheduleUnavailable" xml:space="preserve">
-    <value>A menetrend nem elÃ©rhetÅ‘</value>
+    <value>A menetrend nem elérhető</value>
   </data>
   <data name="Watch_BoardAt" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s: {0}</value>
+    <value>Felszállás: {0}</value>
   </data>
   <data name="Watch_WarnAt" xml:space="preserve">
-    <value>FigyelmeztetÃ©s: {0}</value>
+    <value>Figyelmeztetés: {0}</value>
   </data>
   <data name="Watch_NoWarnings" xml:space="preserve">
-    <value>Nincs kivÃ¡lasztott figyelmeztetÅ‘ megÃ¡llÃ³</value>
+    <value>Nincs kiválasztott figyelmeztető megálló</value>
   </data>
   <data name="Watch_Departures" xml:space="preserve">
-    <value>IndulÃ¡sok: {0}</value>
+    <value>Indulások: {0}</value>
   </data>
   <data name="Watch_NoDepartureSelected" xml:space="preserve">
-    <value>Nincs kivÃ¡lasztott indulÃ¡s</value>
+    <value>Nincs kiválasztott indulás</value>
   </data>
   <data name="Watch_NoUpcoming" xml:space="preserve">
-    <value>Nincs kÃ¶vetkezÅ‘ indulÃ¡s</value>
+    <value>Nincs következő indulás</value>
   </data>
   <data name="Watch_NextDeparture" xml:space="preserve">
-    <value>KÃ¶vetkezÅ‘ indulÃ¡s: {0}</value>
+    <value>Következő indulás: {0}</value>
   </data>
   <data name="Watch_NextDepartureDay" xml:space="preserve">
-    <value>KÃ¶vetkezÅ‘ indulÃ¡s: {0} {1}</value>
+    <value>Következő indulás: {0} {1}</value>
   </data>
   <data name="Watch_Updated" xml:space="preserve">
-    <value>frissÃ­tve: {0}</value>
+    <value>frissítve: {0}</value>
   </data>
   <data name="Watch_StopsAway" xml:space="preserve">
-    <value>{0} Â· {1} megÃ¡llÃ³ra</value>
+    <value>{0} · {1} megállóra</value>
   </data>
   <data name="Watch_MinTo" xml:space="preserve">
     <value>{0} perc: {1}</value>
   </data>
   <data name="Watch_Inbound" xml:space="preserve">
-    <value>{0} Ã©rkezÅ‘ben</value>
+    <value>{0} érkezőben</value>
   </data>
   <data name="Watch_Then" xml:space="preserve">
     <value>{0}, majd {1}</value>
   </data>
   <data name="Watch_Waiting" xml:space="preserve">
-    <value>Buszra vÃ¡rakozÃ¡s</value>
+    <value>Buszra várakozás</value>
   </data>
   <data name="Watch_NoVehicle" xml:space="preserve">
-    <value>MÃ©g nincs megfelelÅ‘ busz az Ã©lÅ‘ adatokban. {0}.</value>
+    <value>Még nincs megfelelő busz az élő adatokban. {0}.</value>
   </data>
   <data name="Watch_OutsideWindow" xml:space="preserve">
-    <value>A figyelÃ©si idÅ‘szakon kÃ­vÃ¼l</value>
+    <value>A figyelési időszakon kívül</value>
   </data>
   <data name="Watch_GtfsConfirmed" xml:space="preserve">
     <value>GTFS-igazolt</value>
   </data>
   <data name="Watch_DirectionDetected" xml:space="preserve">
-    <value>irÃ¡ny Ã©szlelve</value>
+    <value>irány észlelve</value>
   </data>
   <data name="Routes_SearchPlaceholder" xml:space="preserve">
-    <value>KeresÃ©s jÃ¡rat- vagy vonalszÃ¡mra</value>
+    <value>Keresés járat- vagy vonalszámra</value>
   </data>
   <data name="Routes_CurrentLocation" xml:space="preserve">
     <value>Jelenlegi helyzet</value>
   </data>
   <data name="Routes_NoLive" xml:space="preserve">
-    <value>Ebben az irÃ¡nyban jelenleg nincs Ã©lÅ‘ busz.</value>
+    <value>Ebben az irányban jelenleg nincs élő busz.</value>
   </data>
   <data name="Routes_ChooseLine" xml:space="preserve">
-    <value>VÃ¡lassz egy jÃ¡ratot a megÃ¡llÃ³k megtekintÃ©sÃ©hez</value>
+    <value>Válassz egy járatot a megállók megtekintéséhez</value>
   </data>
   <data name="Routes_ChooseLineDirection" xml:space="preserve">
-    <value>VÃ¡lassz egy jÃ¡ratot Ã©s irÃ¡nyt</value>
+    <value>Válassz egy járatot és irányt</value>
   </data>
   <data name="Routes_NoService7" xml:space="preserve">
-    <value>A kÃ¶vetkezÅ‘ 7 napban nincs jÃ¡rat</value>
+    <value>A következő 7 napban nincs járat</value>
   </data>
   <data name="Routes_NoScheduledDepartures" xml:space="preserve">
-    <value>Nincsenek menetrend szerinti indulÃ¡sok</value>
+    <value>Nincsenek menetrend szerinti indulások</value>
   </data>
   <data name="Routes_ChooseDeparture" xml:space="preserve">
-    <value>VÃ¡lassz egy indulÃ¡st</value>
+    <value>Válassz egy indulást</value>
   </data>
   <data name="Routes_NoStops" xml:space="preserve">
-    <value>Ehhez az indulÃ¡shoz nincsenek megÃ¡llÃ³k</value>
+    <value>Ehhez az induláshoz nincsenek megállók</value>
   </data>
   <data name="Routes_TimelineSummary" xml:space="preserve">
-    <value>IndulÃ¡s {0} innen: {1} Â· {2} megÃ¡llÃ³ Â· Ã©rkezÃ©s: {3}</value>
+    <value>Indulás {0} innen: {1} · {2} megálló · érkezés: {3}</value>
   </data>
   <data name="Routes_Detail" xml:space="preserve">
-    <value>{0} menetrend szerinti jÃ¡rat Â· {1} megÃ¡llÃ³</value>
+    <value>{0} menetrend szerinti járat · {1} megálló</value>
   </data>
   <data name="Routes_Trips" xml:space="preserve">
-    <value>{0} jÃ¡rat</value>
+    <value>{0} járat</value>
   </data>
   <data name="Current_At" xml:space="preserve">
     <value>Itt: {0}</value>
   </data>
   <data name="Current_HeadingTo" xml:space="preserve">
-    <value>Ãšton ide: {0}</value>
+    <value>Úton ide: {0}</value>
   </data>
   <data name="Watches_YourRules" xml:space="preserve">
-    <value>FigyelÃ©si szabÃ¡lyaid</value>
+    <value>Figyelési szabályaid</value>
   </data>
   <data name="Watches_EmptyTitle" xml:space="preserve">
-    <value>MÃ©g nincs figyelÃ©s.</value>
+    <value>Még nincs figyelés.</value>
   </data>
   <data name="Watches_EmptyBody" xml:space="preserve">
-    <value>Hozz lÃ©tre figyelÃ©st, hogy Ã©rtesÃ­tÃ©st kapj, mielÅ‘tt a busz elÃ©ri a megÃ¡llÃ³dat.</value>
+    <value>Hozz létre figyelést, hogy értesítést kapj, mielőtt a busz eléri a megállódat.</value>
   </data>
   <data name="Watches_Disable" xml:space="preserve">
-    <value>KikapcsolÃ¡s</value>
+    <value>Kikapcsolás</value>
   </data>
   <data name="Watches_Enable" xml:space="preserve">
-    <value>BekapcsolÃ¡s</value>
+    <value>Bekapcsolás</value>
   </data>
   <data name="Settings_Appearance" xml:space="preserve">
-    <value>MegjelenÃ©s</value>
+    <value>Megjelenés</value>
   </data>
   <data name="Settings_Language" xml:space="preserve">
     <value>Nyelv</value>
   </data>
   <data name="Settings_LanguageSystem" xml:space="preserve">
-    <value>Rendszer alapÃ©rtelmezett</value>
+    <value>Rendszer alapértelmezett</value>
   </data>
   <data name="Settings_LanguageHint" xml:space="preserve">
-    <value>A mÃ³dosÃ­tÃ¡sok azonnal Ã©letbe lÃ©pnek.</value>
+    <value>A módosítások azonnal életbe lépnek.</value>
   </data>
   <data name="Settings_Theme" xml:space="preserve">
-    <value>TÃ©ma</value>
+    <value>Téma</value>
   </data>
   <data name="Settings_FollowSystem" xml:space="preserve">
     <value>Rendszer szerint</value>
   </data>
   <data name="Settings_Light" xml:space="preserve">
-    <value>VilÃ¡gos</value>
+    <value>Világos</value>
   </data>
   <data name="Settings_Dark" xml:space="preserve">
-    <value>SÃ¶tÃ©t</value>
+    <value>Sötét</value>
   </data>
   <data name="Settings_ThemeHint" xml:space="preserve">
-    <value>A mÃ³dosÃ­tÃ¡sok azonnal Ã©letbe lÃ©pnek.</value>
+    <value>A módosítások azonnal életbe lépnek.</value>
   </data>
   <data name="Settings_BackgroundReliability" xml:space="preserve">
-    <value>HÃ¡ttÃ©r-megbÃ­zhatÃ³sÃ¡g</value>
+    <value>Háttér-megbízhatóság</value>
   </data>
   <data name="Settings_BatteryGuidance" xml:space="preserve">
-    <value>AkkumulÃ¡tor-optimalizÃ¡lÃ¡si ÃºtmutatÃ³</value>
+    <value>Akkumulátor-optimalizálási útmutató</value>
   </data>
   <data name="Settings_About" xml:space="preserve">
-    <value>NÃ©vjegy</value>
+    <value>Névjegy</value>
   </data>
   <data name="Settings_AboutText" xml:space="preserve">
-    <value>BusPing 1.0 â€” hallgatÃ³i projekt. Ã‰lÅ‘ adatok: live.transportlocal.ro. Menetrend: GTFS csatorna ugyanarrÃ³l a szerverrÅ‘l.</value>
+    <value>BusPing 1.0 — hallgatói projekt. Élő adatok: live.transportlocal.ro. Menetrend: GTFS csatorna ugyanarról a szerverről.</value>
   </data>
   <data name="Settings_Developer" xml:space="preserve">
-    <value>FejlesztÅ‘</value>
+    <value>Fejlesztő</value>
   </data>
   <data name="Settings_DeveloperSubtitle" xml:space="preserve">
-    <value>Rejtett eszkÃ¶zÃ¶k a figyelÃ©s tesztelÃ©sÃ©hez.</value>
+    <value>Rejtett eszközök a figyelés teszteléséhez.</value>
   </data>
   <data name="Settings_StartWatching" xml:space="preserve">
-    <value>FigyelÃ©s indÃ­tÃ¡sa</value>
+    <value>Figyelés indítása</value>
   </data>
   <data name="Settings_StopWatching" xml:space="preserve">
-    <value>FigyelÃ©s leÃ¡llÃ­tÃ¡sa</value>
+    <value>Figyelés leállítása</value>
   </data>
   <data name="Settings_Watching" xml:space="preserve">
     <value>Figyel</value>
@@ -331,322 +331,322 @@
     <value>Ki</value>
   </data>
   <data name="Settings_WatchingSummaryOn" xml:space="preserve">
-    <value>A hÃ¡ttÃ©rfigyelÃ©s fut. Az Ã©rtesÃ­tÃ©sek akkor is megÃ©rkeznek, ha az alkalmazÃ¡s be van zÃ¡rva.</value>
+    <value>A háttérfigyelés fut. Az értesítések akkor is megérkeznek, ha az alkalmazás be van zárva.</value>
   </data>
   <data name="Settings_WatchingSummaryOff" xml:space="preserve">
-    <value>A figyelÃ©s ki van kapcsolva. ÃltalÃ¡ban a mentett Ã©bresztÃ©sek indÃ­tjÃ¡k el; itt tesztelÃ©shez indÃ­thatod.</value>
+    <value>A figyelés ki van kapcsolva. Általában a mentett ébresztések indítják el; itt teszteléshez indíthatod.</value>
   </data>
   <data name="Settings_WatcherTuning" xml:space="preserve">
-    <value>FigyelÃ©s hangolÃ¡sa</value>
+    <value>Figyelés hangolása</value>
   </data>
   <data name="Settings_PollEvery" xml:space="preserve">
-    <value>LekÃ©rdezÃ©s {0} mÃ¡sodpercenkÃ©nt</value>
+    <value>Lekérdezés {0} másodpercenként</value>
   </data>
   <data name="Settings_DefaultWarning" xml:space="preserve">
-    <value>AlapÃ©rtelmezett figyelmeztetÃ©s: {0} perccel elÅ‘bb</value>
+    <value>Alapértelmezett figyelmeztetés: {0} perccel előbb</value>
   </data>
   <data name="Settings_NotificationSound" xml:space="preserve">
-    <value>Ã‰rtesÃ­tÃ©si hang</value>
+    <value>Értesítési hang</value>
   </data>
   <data name="Settings_SaveWatcherSettings" xml:space="preserve">
-    <value>FigyelÃ©si beÃ¡llÃ­tÃ¡sok mentÃ©se</value>
+    <value>Figyelési beállítások mentése</value>
   </data>
   <data name="Settings_Data" xml:space="preserve">
     <value>Adatok</value>
   </data>
   <data name="Settings_DataText" xml:space="preserve">
-    <value>A BusPing a marosvÃ¡sÃ¡rhelyi helyi kÃ¶zlekedÃ©si szolgÃ¡ltatÃ³ nyilvÃ¡nos GTFS-csatornÃ¡jÃ¡t Ã©s Ã©lÅ‘ jÃ¡rmÅ±pozÃ­ciÃ³it olvassa. A menetrendet indÃ­tÃ¡skor naponta egyszer automatikusan ellenÅ‘rzi.</value>
+    <value>A BusPing a marosvásárhelyi helyi közlekedési szolgáltató nyilvános GTFS-csatornáját és élő járműpozícióit olvassa. A menetrendet indításkor naponta egyszer automatikusan ellenőrzi.</value>
   </data>
   <data name="Settings_RefreshSchedule" xml:space="preserve">
-    <value>Menetrend frissÃ­tÃ©se most</value>
+    <value>Menetrend frissítése most</value>
   </data>
   <data name="Settings_AlertHistory" xml:space="preserve">
-    <value>Ã‰rtesÃ­tÃ©si elÅ‘zmÃ©nyek</value>
+    <value>Értesítési előzmények</value>
   </data>
   <data name="Settings_DisableDeveloper" xml:space="preserve">
-    <value>FejlesztÅ‘i mÃ³d kikapcsolÃ¡sa</value>
+    <value>Fejlesztői mód kikapcsolása</value>
   </data>
   <data name="Settings_Saved" xml:space="preserve">
-    <value>BeÃ¡llÃ­tÃ¡sok mentve</value>
+    <value>Beállítások mentve</value>
   </data>
   <data name="Settings_DownloadingSchedule" xml:space="preserve">
-    <value>Menetrend letÃ¶ltÃ©seâ€¦</value>
+    <value>Menetrend letöltése…</value>
   </data>
   <data name="Settings_ScheduleUpdated" xml:space="preserve">
-    <value>FrissÃ­tve: {0} jÃ¡rat Â· {1} megÃ¡llÃ³</value>
+    <value>Frissítve: {0} járat · {1} megálló</value>
   </data>
   <data name="Settings_ScheduleReAligned" xml:space="preserve">
-    <value>{0} figyelÃ©si menetrend ÃºjraigazÃ­tva</value>
+    <value>{0} figyelési menetrend újraigazítva</value>
   </data>
   <data name="Settings_UpdateFailed" xml:space="preserve">
-    <value>A frissÃ­tÃ©s sikertelen</value>
+    <value>A frissítés sikertelen</value>
   </data>
   <data name="Settings_WatchingStarted" xml:space="preserve">
-    <value>A hÃ¡ttÃ©rfigyelÃ©s elindult.</value>
+    <value>A háttérfigyelés elindult.</value>
   </data>
   <data name="Settings_WatchingStartFailed" xml:space="preserve">
-    <value>Az Android nem indÃ­totta el a figyelÃ©st.</value>
+    <value>Az Android nem indította el a figyelést.</value>
   </data>
   <data name="Settings_WatchingStopped" xml:space="preserve">
-    <value>A figyelÃ©s leÃ¡llt.</value>
+    <value>A figyelés leállt.</value>
   </data>
   <data name="Settings_DevModeTitle" xml:space="preserve">
-    <value>FejlesztÅ‘i mÃ³d</value>
+    <value>Fejlesztői mód</value>
   </data>
   <data name="Settings_DevModeUnlocked" xml:space="preserve">
-    <value>Feloldottad a fejlesztÅ‘i mÃ³dot.</value>
+    <value>Feloldottad a fejlesztői módot.</value>
   </data>
   <data name="Settings_DevTapsRemaining" xml:space="preserve">
-    <value>MÃ©g {0} koppintÃ¡s a fejlesztÅ‘i mÃ³dig</value>
+    <value>Még {0} koppintás a fejlesztői módig</value>
   </data>
   <data name="Settings_BatteryExempt" xml:space="preserve">
-    <value>A BusPing mentesÃ¼l az akkumulÃ¡tor-optimalizÃ¡lÃ¡s alÃ³l.</value>
+    <value>A BusPing mentesül az akkumulátor-optimalizálás alól.</value>
   </data>
   <data name="Settings_BatteryOptimised" xml:space="preserve">
-    <value>Az akkumulÃ¡tor-optimalizÃ¡lÃ¡s be van kapcsolva â€” a hÃ¡ttÃ©rbeli Ã©rtesÃ­tÃ©sek kÃ©shetnek vagy leÃ¡llhatnak.</value>
+    <value>Az akkumulátor-optimalizálás be van kapcsolva — a háttérbeli értesítések késhetnek vagy leállhatnak.</value>
   </data>
   <data name="Settings_Exempt" xml:space="preserve">
-    <value>MentesÃ­tve</value>
+    <value>Mentesítve</value>
   </data>
   <data name="Settings_Optimised" xml:space="preserve">
-    <value>OptimalizÃ¡lva</value>
+    <value>Optimalizálva</value>
   </data>
   <data name="Editor_AddTitle" xml:space="preserve">
-    <value>FigyelÃ©s hozzÃ¡adÃ¡sa</value>
+    <value>Figyelés hozzáadása</value>
   </data>
   <data name="Editor_EditTitle" xml:space="preserve">
-    <value>FigyelÃ©s szerkesztÃ©se</value>
+    <value>Figyelés szerkesztése</value>
   </data>
   <data name="Editor_Step" xml:space="preserve">
-    <value>{0}. lÃ©pÃ©s / {1}-bÃ³l/-bÅ‘l</value>
+    <value>{0}. lépés / {1}-ból/-ből</value>
   </data>
   <data name="Editor_PickLine" xml:space="preserve">
-    <value>VÃ¡laszd ki a jÃ¡ratot</value>
+    <value>Válaszd ki a járatot</value>
   </data>
   <data name="Editor_PickLineHint" xml:space="preserve">
-    <value>VÃ¡laszd ki a jÃ¡ratot Ã©s az utazÃ¡si irÃ¡nyt.</value>
+    <value>Válaszd ki a járatot és az utazási irányt.</value>
   </data>
   <data name="Editor_WhereBoard" xml:space="preserve">
-    <value>Hol szÃ¡llsz fel?</value>
+    <value>Hol szállsz fel?</value>
   </data>
   <data name="Editor_WhereBoardHint" xml:space="preserve">
-    <value>VÃ¡laszd ki a felszÃ¡llÃ¡si megÃ¡llÃ³t. Az elÅ‘tte lÃ©vÅ‘ megÃ¡llÃ³k figyelmeztetÃ©sre hasznÃ¡lhatÃ³k.</value>
+    <value>Válaszd ki a felszállási megállót. Az előtte lévő megállók figyelmeztetésre használhatók.</value>
   </data>
   <data name="Editor_WhereWarn" xml:space="preserve">
-    <value>Hol figyelmeztessÃ¼nk?</value>
+    <value>Hol figyelmeztessünk?</value>
   </data>
   <data name="Editor_WhereWarnHint" xml:space="preserve">
-    <value>VÃ¡laszd ki a felszÃ¡llÃ¡si megÃ¡llÃ³ elÅ‘tti megÃ¡llÃ³kat. A BusPing Ã©rtesÃ­t, amikor a busz elÃ©ri Å‘ket. Ha a jÃ¡rat elejÃ©n szÃ¡llsz fel, a beÃ©rkezÅ‘ jÃ¡rat megÃ¡llÃ³i is szerepelnek.</value>
+    <value>Válaszd ki a felszállási megálló előtti megállókat. A BusPing értesít, amikor a busz eléri őket. Ha a járat elején szállsz fel, a beérkező járat megállói is szerepelnek.</value>
   </data>
   <data name="Editor_WhenTravel" xml:space="preserve">
     <value>Mikor utazol?</value>
   </data>
   <data name="Editor_WhenTravelHint" xml:space="preserve">
-    <value>VÃ¡laszd ki az utazÃ¡si napokat, majd add hozzÃ¡ az indulÃ¡sokat.</value>
+    <value>Válaszd ki az utazási napokat, majd add hozzá az indulásokat.</value>
   </data>
   <data name="Editor_Days" xml:space="preserve">
     <value>Napok</value>
   </data>
   <data name="Editor_Departures" xml:space="preserve">
-    <value>IndulÃ¡sok</value>
+    <value>Indulások</value>
   </data>
   <data name="Editor_DepartureTime" xml:space="preserve">
-    <value>IndulÃ¡s ideje</value>
+    <value>Indulás ideje</value>
   </data>
   <data name="Editor_NameWatch" xml:space="preserve">
-    <value>Nevezd el a figyelÃ©st</value>
+    <value>Nevezd el a figyelést</value>
   </data>
   <data name="Editor_NameHint" xml:space="preserve">
-    <value>Nem kÃ¶telezÅ‘ â€” alapÃ©rtelmezett nevet kÃ©szÃ­tÃ¼nk a jÃ¡ratbÃ³l Ã©s irÃ¡nybÃ³l.</value>
+    <value>Nem kötelező — alapértelmezett nevet készítünk a járatból és irányból.</value>
   </data>
   <data name="Editor_WatchNameOptional" xml:space="preserve">
-    <value>FigyelÃ©s neve (nem kÃ¶telezÅ‘)</value>
+    <value>Figyelés neve (nem kötelező)</value>
   </data>
   <data name="Editor_DeleteWatch" xml:space="preserve">
-    <value>FigyelÃ©s tÃ¶rlÃ©se</value>
+    <value>Figyelés törlése</value>
   </data>
   <data name="Editor_SaveWatch" xml:space="preserve">
-    <value>FigyelÃ©s mentÃ©se</value>
+    <value>Figyelés mentése</value>
   </data>
   <data name="Editor_LineAndDirection" xml:space="preserve">
-    <value>JÃ¡rat Ã©s irÃ¡ny</value>
+    <value>Járat és irány</value>
   </data>
   <data name="Editor_BoardingAndWarnings" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s Ã©s figyelmeztetÃ©sek</value>
+    <value>Felszállás és figyelmeztetések</value>
   </data>
   <data name="Editor_BoardWarnHint" xml:space="preserve">
-    <value>Koppints a FelszÃ¡llÃ¡s gombra a felszÃ¡llÃ³ megÃ¡llÃ³nÃ¡l, majd a FigyelmeztetÃ©s gombra az elÅ‘tte lÃ©vÅ‘ megÃ¡llÃ³knÃ¡l.</value>
+    <value>Koppints a Felszállás gombra a felszálló megállónál, majd a Figyelmeztetés gombra az előtte lévő megállóknál.</value>
   </data>
   <data name="Editor_Name" xml:space="preserve">
-    <value>NÃ©v</value>
+    <value>Név</value>
   </data>
   <data name="Editor_WatchName" xml:space="preserve">
-    <value>FigyelÃ©s neve</value>
+    <value>Figyelés neve</value>
   </data>
   <data name="Editor_SaveChanges" xml:space="preserve">
-    <value>MÃ³dosÃ­tÃ¡sok mentÃ©se</value>
+    <value>Módosítások mentése</value>
   </data>
   <data name="Editor_Boarding" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s</value>
+    <value>Felszállás</value>
   </data>
   <data name="Editor_BoardingSelected" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s âœ“</value>
+    <value>Felszállás ✓</value>
   </data>
   <data name="Editor_Warn" xml:space="preserve">
-    <value>FigyelmeztetÃ©s</value>
+    <value>Figyelmeztetés</value>
   </data>
   <data name="Editor_WarnSelected" xml:space="preserve">
-    <value>FigyelmeztetÃ©s âœ“</value>
+    <value>Figyelmeztetés ✓</value>
   </data>
   <data name="Editor_Incoming" xml:space="preserve">
-    <value>(beÃ©rkezÅ‘)</value>
+    <value>(beérkező)</value>
   </data>
   <data name="Editor_PickLineDirectionValidation" xml:space="preserve">
-    <value>VÃ¡lassz jÃ¡ratot Ã©s irÃ¡nyt a folytatÃ¡shoz.</value>
+    <value>Válassz járatot és irányt a folytatáshoz.</value>
   </data>
   <data name="Editor_SelectBoardingValidation" xml:space="preserve">
-    <value>VÃ¡laszd ki a felszÃ¡llÃ¡si megÃ¡llÃ³t.</value>
+    <value>Válaszd ki a felszállási megállót.</value>
   </data>
   <data name="Editor_SelectWarningValidation" xml:space="preserve">
-    <value>VÃ¡lassz legalÃ¡bb egy figyelmeztetÅ‘ megÃ¡llÃ³t.</value>
+    <value>Válassz legalább egy figyelmeztető megállót.</value>
   </data>
   <data name="Editor_SelectDayValidation" xml:space="preserve">
-    <value>VÃ¡lassz legalÃ¡bb egy utazÃ¡si napot.</value>
+    <value>Válassz legalább egy utazási napot.</value>
   </data>
   <data name="Editor_AddDepartureValidation" xml:space="preserve">
-    <value>Adj hozzÃ¡ legalÃ¡bb egy indulÃ¡si idÅ‘t.</value>
+    <value>Adj hozzá legalább egy indulási időt.</value>
   </data>
   <data name="Editor_SelectionInitial" xml:space="preserve">
-    <value>VÃ¡lassz jÃ¡ratot, majd a felszÃ¡llÃ¡si megÃ¡llÃ³t.</value>
+    <value>Válassz járatot, majd a felszállási megállót.</value>
   </data>
   <data name="Editor_BoardingAt" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s: {0} ({1}). Most vÃ¡laszd ki az elÅ‘tte lÃ©vÅ‘ figyelmeztetÅ‘ megÃ¡llÃ³kat.</value>
+    <value>Felszállás: {0} ({1}). Most válaszd ki az előtte lévő figyelmeztető megállókat.</value>
   </data>
   <data name="Editor_BoardingSummary" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s: {0} Â· {1} figyelmeztetÅ‘ megÃ¡llÃ³</value>
+    <value>Felszállás: {0} · {1} figyelmeztető megálló</value>
   </data>
   <data name="Editor_ChooseBoardingFirst" xml:space="preserve">
-    <value>ElÅ‘szÃ¶r vÃ¡lassz felszÃ¡llÃ¡si megÃ¡llÃ³t.</value>
+    <value>Először válassz felszállási megállót.</value>
   </data>
   <data name="Editor_IncomingFirstThree" xml:space="preserve">
-    <value>A beÃ©rkezÅ‘ jÃ¡rat figyelmeztetÃ©sei csak az elsÅ‘ hÃ¡rom megÃ¡llÃ³ valamelyikÃ©nÃ©l valÃ³ felszÃ¡llÃ¡s esetÃ©n Ã©rhetÅ‘k el.</value>
+    <value>A beérkező járat figyelmeztetései csak az első három megálló valamelyikénél való felszállás esetén érhetők el.</value>
   </data>
   <data name="Editor_WarningsBeforeBoarding" xml:space="preserve">
-    <value>A figyelmeztetÅ‘ megÃ¡llÃ³knak a felszÃ¡llÃ¡si megÃ¡llÃ³ elÅ‘tt kell lenniÃ¼k.</value>
+    <value>A figyelmeztető megállóknak a felszállási megálló előtt kell lenniük.</value>
   </data>
   <data name="Editor_SelectLineDirection" xml:space="preserve">
-    <value>VÃ¡lassz jÃ¡ratot Ã©s irÃ¡nyt.</value>
+    <value>Válassz járatot és irányt.</value>
   </data>
   <data name="Editor_SelectBoarding" xml:space="preserve">
-    <value>VÃ¡laszd ki a felszÃ¡llÃ¡si megÃ¡llÃ³t.</value>
+    <value>Válaszd ki a felszállási megállót.</value>
   </data>
   <data name="Editor_SelectDeparture" xml:space="preserve">
-    <value>VÃ¡lassz legalÃ¡bb egy pontos indulÃ¡st a felszÃ¡llÃ¡si megÃ¡llÃ³bÃ³l.</value>
+    <value>Válassz legalább egy pontos indulást a felszállási megállóból.</value>
   </data>
   <data name="Editor_WatchSaved" xml:space="preserve">
-    <value>FigyelÃ©s mentve</value>
+    <value>Figyelés mentve</value>
   </data>
   <data name="Editor_DeleteConfirmTitle" xml:space="preserve">
-    <value>TÃ¶rlÃ¶d a figyelÃ©st?</value>
+    <value>Törlöd a figyelést?</value>
   </data>
   <data name="Editor_DeleteConfirmMessage" xml:space="preserve">
-    <value>EltÃ¡volÃ­tod: â€ž{0}â€? Ez nem vonhatÃ³ vissza.</value>
+    <value>Eltávolítod: „{0}”? Ez nem vonható vissza.</value>
   </data>
   <data name="Alerts_Title" xml:space="preserve">
-    <value>Ã‰rtesÃ­tÃ©sek</value>
+    <value>Értesítések</value>
   </data>
   <data name="Alerts_Total" xml:space="preserve">
-    <value>kivÃ¡ltott Ã©rtesÃ­tÃ©s</value>
+    <value>kiváltott értesítés</value>
   </data>
   <data name="Alerts_AverageEta" xml:space="preserve">
-    <value>Ã¡tlagos ETA az Ã©rtesÃ­tÃ©snÃ©l</value>
+    <value>átlagos ETA az értesítésnél</value>
   </data>
   <data name="Alerts_Last14" xml:space="preserve">
-    <value>UtolsÃ³ 14 nap</value>
+    <value>Utolsó 14 nap</value>
   </data>
   <data name="Alerts_ClearHistory" xml:space="preserve">
-    <value>ElÅ‘zmÃ©nyek tÃ¶rlÃ©se</value>
+    <value>Előzmények törlése</value>
   </data>
   <data name="Alerts_EmptyTitle" xml:space="preserve">
-    <value>MÃ©g nincs Ã©rtesÃ­tÃ©s.</value>
+    <value>Még nincs értesítés.</value>
   </data>
   <data name="Alerts_EmptyBody" xml:space="preserve">
-    <value>Amikor egy figyelÃ©s aktivÃ¡lÃ³dik, az esemÃ©ny itt jelenik meg a mÃ¶gÃ¶tte lÃ©vÅ‘ ETA-val.</value>
+    <value>Amikor egy figyelés aktiválódik, az esemény itt jelenik meg a mögötte lévő ETA-val.</value>
   </data>
   <data name="Alerts_ClearConfirmTitle" xml:space="preserve">
-    <value>TÃ¶rlÃ¶d az elÅ‘zmÃ©nyeket?</value>
+    <value>Törlöd az előzményeket?</value>
   </data>
   <data name="Alerts_ClearConfirmMessage" xml:space="preserve">
-    <value>TÃ¶rlÃ¶d az Ã¶sszes tÃ¡rolt Ã©rtesÃ­tÃ©si esemÃ©nyt?</value>
+    <value>Törlöd az összes tárolt értesítési eseményt?</value>
   </data>
   <data name="Alerts_Clear" xml:space="preserve">
-    <value>TÃ¶rlÃ©s</value>
+    <value>Törlés</value>
   </data>
   <data name="Alerts_Daily" xml:space="preserve">
-    <value>{0} Â· {1} Ã©rtesÃ­tÃ©s</value>
+    <value>{0} · {1} értesítés</value>
   </data>
   <data name="Alerts_MinTo" xml:space="preserve">
     <value>{0} perc: {1}</value>
   </data>
   <data name="Battery_Title" xml:space="preserve">
-    <value>AkkumulÃ¡tor-ÃºtmutatÃ³</value>
+    <value>Akkumulátor-útmutató</value>
   </data>
   <data name="Battery_StatusOk" xml:space="preserve">
-    <value>A BusPing futhat a hÃ¡ttÃ©rben</value>
+    <value>A BusPing futhat a háttérben</value>
   </data>
   <data name="Battery_StatusWarn" xml:space="preserve">
-    <value>Az akkumulÃ¡tor-optimalizÃ¡lÃ¡s kÃ©sleltetheti az Ã©rtesÃ­tÃ©seket</value>
+    <value>Az akkumulátor-optimalizálás késleltetheti az értesítéseket</value>
   </data>
   <data name="Battery_DetailOk" xml:space="preserve">
-    <value>Az Android nem Ã¡llÃ­tja le a BusPinget figyelÃ©s kÃ¶zben. Tartsd engedÃ©lyezve a folyamatos Ã©rtesÃ­tÃ©st.</value>
+    <value>Az Android nem állítja le a BusPinget figyelés közben. Tartsd engedélyezve a folyamatos értesítést.</value>
   </data>
   <data name="Battery_DetailWarn" xml:space="preserve">
-    <value>Az Android energiatakarÃ©kossÃ¡g miatt szÃ¼neteltetheti vagy leÃ¡llÃ­thatja a hÃ¡ttÃ©ralkalmazÃ¡sokat. EngedÃ©lyezd a BusPing korlÃ¡tozÃ¡s nÃ©lkÃ¼li futÃ¡sÃ¡t, kÃ¼lÃ¶nben az Ã©rtesÃ­tÃ©sek kÃ©sve vagy egyÃ¡ltalÃ¡n nem Ã©rkeznek meg.</value>
+    <value>Az Android energiatakarékosság miatt szüneteltetheti vagy leállíthatja a háttéralkalmazásokat. Engedélyezd a BusPing korlátozás nélküli futását, különben az értesítések késve vagy egyáltalán nem érkeznek meg.</value>
   </data>
   <data name="Battery_Allow" xml:space="preserve">
-    <value>HÃ¡ttÃ©rtevÃ©kenysÃ©g engedÃ©lyezÃ©se</value>
+    <value>Háttértevékenység engedélyezése</value>
   </data>
   <data name="Battery_AllowHint" xml:space="preserve">
-    <value>Megnyitja a rendszer pÃ¡rbeszÃ©dpanelÃ©t, amely mentesÃ­ti a BusPinget az akkumulÃ¡tor-optimalizÃ¡lÃ¡s alÃ³l.</value>
+    <value>Megnyitja a rendszer párbeszédpanelét, amely mentesíti a BusPinget az akkumulátor-optimalizálás alól.</value>
   </data>
   <data name="Battery_CheckAgain" xml:space="preserve">
-    <value>ÃšjraellenÅ‘rzÃ©s</value>
+    <value>Újraellenőrzés</value>
   </data>
   <data name="Battery_OpenSettings" xml:space="preserve">
-    <value>AlkalmazÃ¡sbeÃ¡llÃ­tÃ¡sok megnyitÃ¡sa</value>
+    <value>Alkalmazásbeállítások megnyitása</value>
   </data>
   <data name="Battery_ManufacturerNotes" xml:space="preserve">
-    <value>GyÃ¡rtÃ³i megjegyzÃ©sek</value>
+    <value>Gyártói megjegyzések</value>
   </data>
   <data name="Battery_XiaomiTitle" xml:space="preserve">
     <value>Xiaomi / POCO / Redmi (MIUI, HyperOS)</value>
   </data>
   <data name="Battery_XiaomiText" xml:space="preserve">
-    <value>BeÃ¡llÃ­tÃ¡sok â†’ AlkalmazÃ¡sok â†’ AlkalmazÃ¡sok kezelÃ©se â†’ BusPing â†’ Automatikus indÃ­tÃ¡s: be. Majd AkkumulÃ¡torkÃ­mÃ©lÅ‘ â†’ Nincs korlÃ¡tozÃ¡s. ZÃ¡rold a BusPinget a legutÃ³bbi alkalmazÃ¡sok listÃ¡jÃ¡ban is.</value>
+    <value>Beállítások → Alkalmazások → Alkalmazások kezelése → BusPing → Automatikus indítás: be. Majd Akkumulátorkímélő → Nincs korlátozás. Zárold a BusPinget a legutóbbi alkalmazások listájában is.</value>
   </data>
   <data name="Battery_SamsungTitle" xml:space="preserve">
     <value>Samsung (One UI)</value>
   </data>
   <data name="Battery_SamsungText" xml:space="preserve">
-    <value>BeÃ¡llÃ­tÃ¡sok â†’ AkkumulÃ¡tor â†’ HÃ¡ttÃ©rhasznÃ¡lati korlÃ¡tok â†’ tÃ¡volÃ­tsd el a BusPinget az AlvÃ³ alkalmazÃ¡sok Ã©s a MÃ©lyen alvÃ³ alkalmazÃ¡sok kÃ¶zÃ¼l.</value>
+    <value>Beállítások → Akkumulátor → Háttérhasználati korlátok → távolítsd el a BusPinget az Alvó alkalmazások és a Mélyen alvó alkalmazások közül.</value>
   </data>
   <data name="Battery_HuaweiTitle" xml:space="preserve">
     <value>Huawei / Honor</value>
   </data>
   <data name="Battery_HuaweiText" xml:space="preserve">
-    <value>BeÃ¡llÃ­tÃ¡sok â†’ AkkumulÃ¡tor â†’ AlkalmazÃ¡sindÃ­tÃ¡s â†’ BusPing â†’ KÃ©zi kezelÃ©s: engedÃ©lyezd az Automatikus indÃ­tÃ¡s, MÃ¡sodlagos indÃ­tÃ¡s Ã©s HÃ¡ttÃ©rben futÃ¡s opciÃ³kat.</value>
+    <value>Beállítások → Akkumulátor → Alkalmazásindítás → BusPing → Kézi kezelés: engedélyezd az Automatikus indítás, Másodlagos indítás és Háttérben futás opciókat.</value>
   </data>
   <data name="Battery_OnePlusTitle" xml:space="preserve">
     <value>OnePlus / OPPO / Realme</value>
   </data>
   <data name="Battery_OnePlusText" xml:space="preserve">
-    <value>BeÃ¡llÃ­tÃ¡sok â†’ AkkumulÃ¡tor â†’ AkkumulÃ¡tor-optimalizÃ¡lÃ¡s â†’ BusPing â†’ Ne optimalizÃ¡lja. EngedÃ©lyezd az automatikus indÃ­tÃ¡st az alkalmazÃ¡s akkumulÃ¡tor-beÃ¡llÃ­tÃ¡saiban.</value>
+    <value>Beállítások → Akkumulátor → Akkumulátor-optimalizálás → BusPing → Ne optimalizálja. Engedélyezd az automatikus indítást az alkalmazás akkumulátor-beállításaiban.</value>
   </data>
   <data name="Battery_Notice" xml:space="preserve">
-    <value>A folyamatos â€žBusPing figyelâ€ Ã©rtesÃ­tÃ©st az Android megkÃ¶veteli a hÃ¡ttÃ©rmunkÃ¡hoz. Ne rejtsd el: nÃ©lkÃ¼le a rendszer leÃ¡llÃ­thatja a figyelÃ©st.</value>
+    <value>A folyamatos „BusPing figyel” értesítést az Android megköveteli a háttérmunkához. Ne rejtsd el: nélküle a rendszer leállíthatja a figyelést.</value>
   </data>
   <data name="Commute_Title" xml:space="preserve">
-    <value>UtazÃ¡s</value>
+    <value>Utazás</value>
   </data>
   <data name="Commute_From" xml:space="preserve">
     <value>Innen</value>
@@ -655,187 +655,187 @@
     <value>Ide</value>
   </data>
   <data name="Commute_FromPlaceholder" xml:space="preserve">
-    <value>pl. PiaÈ›a Trandafirilor</value>
+    <value>pl. Piața Trandafirilor</value>
   </data>
   <data name="Commute_ToPlaceholder" xml:space="preserve">
     <value>pl. Shopping City</value>
   </data>
   <data name="Commute_LocationUnavailable" xml:space="preserve">
-    <value>A helyzet nem Ã©rhetÅ‘ el â€” keress rÃ¡ a felszÃ¡llÃ¡si megÃ¡llÃ³ra.</value>
+    <value>A helyzet nem érhető el — keress rá a felszállási megállóra.</value>
   </data>
   <data name="Commute_Departures" xml:space="preserve">
-    <value>IndulÃ¡sok</value>
+    <value>Indulások</value>
   </data>
   <data name="Commute_NoDirect" xml:space="preserve">
-    <value>Jelenleg nincs kÃ¶zvetlen busz erre az Ãºtvonalra.</value>
+    <value>Jelenleg nincs közvetlen busz erre az útvonalra.</value>
   </data>
   <data name="Commute_Start" xml:space="preserve">
-    <value>UtazÃ¡s indÃ­tÃ¡sa</value>
+    <value>Utazás indítása</value>
   </data>
   <data name="Commute_Cancel" xml:space="preserve">
-    <value>UtazÃ¡s megszakÃ­tÃ¡sa</value>
+    <value>Utazás megszakítása</value>
   </data>
   <data name="Commute_OnBoard" xml:space="preserve">
-    <value>FelszÃ¡lltam</value>
+    <value>Felszálltam</value>
   </data>
   <data name="Commute_CountdownHint" xml:space="preserve">
-    <value>A cÃ©lÃ¡llomÃ¡sig visszaszÃ¡mlÃ¡lÃ¡s kikapcsolt kÃ©pernyÅ‘nÃ©l is folytatÃ³dik az Ã©rtesÃ­tÃ©sben.</value>
+    <value>A célállomásig visszaszámlálás kikapcsolt képernyőnél is folytatódik az értesítésben.</value>
   </data>
   <data name="Commute_BoardAt" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s: {0}</value>
+    <value>Felszállás: {0}</value>
   </data>
   <data name="Commute_GetOffAt" xml:space="preserve">
-    <value>leszÃ¡llÃ¡s: {0}</value>
+    <value>leszállás: {0}</value>
   </data>
   <data name="Commute_ActiveDetail" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s: {0} Â· leszÃ¡llÃ¡s: {1}</value>
+    <value>Felszállás: {0} · leszállás: {1}</value>
   </data>
   <data name="Commute_WalkToStop" xml:space="preserve">
-    <value>~{0} perc gyalog a megÃ¡llÃ³ig ({1} m)</value>
+    <value>~{0} perc gyalog a megállóig ({1} m)</value>
   </data>
   <data name="Commute_AtBoarding" xml:space="preserve">
-    <value>A felszÃ¡llÃ¡si megÃ¡llÃ³nÃ¡l vagy</value>
+    <value>A felszállási megállónál vagy</value>
   </data>
   <data name="Commute_WalkUnavailable" xml:space="preserve">
-    <value>A gyaloglÃ¡si idÅ‘ nem elÃ©rhetÅ‘</value>
+    <value>A gyaloglási idő nem elérhető</value>
   </data>
   <data name="Commute_BusIn" xml:space="preserve">
-    <value>Busz {0} perc mÃºlva</value>
+    <value>Busz {0} perc múlva</value>
   </data>
   <data name="Commute_LocatingBus" xml:space="preserve">
-    <value>Busz keresÃ©seâ€¦</value>
+    <value>Busz keresése…</value>
   </data>
   <data name="Commute_LiveUnavailable" xml:space="preserve">
-    <value>Az Ã©lÅ‘ helyzet nem elÃ©rhetÅ‘; az utolsÃ³ ismert Ã¡llapot lÃ¡thatÃ³</value>
+    <value>Az élő helyzet nem elérhető; az utolsó ismert állapot látható</value>
   </data>
   <data name="Commute_LiveUnavailableShort" xml:space="preserve">
-    <value>Az Ã©lÅ‘ helyzet nem Ã©rhetÅ‘ el</value>
+    <value>Az élő helyzet nem érhető el</value>
   </data>
   <data name="Commute_StopsUntil" xml:space="preserve">
-    <value>{0} megÃ¡llÃ³ a kÃ¶vetkezÅ‘ig: {1}</value>
+    <value>{0} megálló a következőig: {1}</value>
   </data>
   <data name="Commute_Updating" xml:space="preserve">
-    <value>FrissÃ­tÃ©sâ€¦</value>
+    <value>Frissítés…</value>
   </data>
   <data name="Commute_WalkMinutes" xml:space="preserve">
     <value>~{0} perc gyalog</value>
   </data>
   <data name="Commute_AtStop" xml:space="preserve">
-    <value>a megÃ¡llÃ³nÃ¡l</value>
+    <value>a megállónál</value>
   </data>
   <data name="Commute_WalkUnavailableShort" xml:space="preserve">
-    <value>gyaloglÃ¡si idÅ‘ nem elÃ©rhetÅ‘</value>
+    <value>gyaloglási idő nem elérhető</value>
   </data>
   <data name="Commute_BusInRide" xml:space="preserve">
-    <value>Busz {0} perc mÃºlva Â· {1} perc utazÃ¡s</value>
+    <value>Busz {0} perc múlva · {1} perc utazás</value>
   </data>
   <data name="Commute_ScheduledRide" xml:space="preserve">
-    <value>Menetrend: {0} Â· {1} perc utazÃ¡s</value>
+    <value>Menetrend: {0} · {1} perc utazás</value>
   </data>
   <data name="Commute_Arrive" xml:space="preserve">
-    <value>Ã‰rkezÃ©s: {0}</value>
+    <value>Érkezés: {0}</value>
   </data>
   <data name="Commute_ToDestination" xml:space="preserve">
     <value>ide: {0}</value>
   </data>
   <data name="Commute_RideMinutes" xml:space="preserve">
-    <value>{0} perc utazÃ¡s</value>
+    <value>{0} perc utazás</value>
   </data>
   <data name="Commute_BoardAtDetail" xml:space="preserve">
-    <value>FelszÃ¡llÃ¡s: {0}</value>
+    <value>Felszállás: {0}</value>
   </data>
   <data name="Commute_LineTitle" xml:space="preserve">
-    <value>{0} jÃ¡rat</value>
+    <value>Járat: {0}</value>
   </data>
   <data name="Commute_LineTo" xml:space="preserve">
-    <value>{0} jÃ¡rat â†’ {1}</value>
+    <value>Járat: {0} → {1}</value>
   </data>
   <data name="Commute_StopsRemaining" xml:space="preserve">
-    <value>{0} megÃ¡llÃ³ van hÃ¡tra</value>
+    <value>{0} megálló van hátra</value>
   </data>
   <data name="Commute_StopsTo" xml:space="preserve">
-    <value>{0} megÃ¡llÃ³ ide: {1}</value>
+    <value>{0} megálló ide: {1}</value>
   </data>
   <data name="Commute_NoDirectShort" xml:space="preserve">
-    <value>Nincs kÃ¶zvetlen busz</value>
+    <value>Nincs közvetlen busz</value>
   </data>
   <data name="Map_Title" xml:space="preserve">
-    <value>VÃ¡lassz megÃ¡llÃ³t</value>
+    <value>Válassz megállót</value>
   </data>
   <data name="Map_Hint" xml:space="preserve">
-    <value>Koppints egy megÃ¡llÃ³ra a tÃ©rkÃ©pen a kivÃ¡lasztÃ¡shoz.</value>
+    <value>Koppints egy megállóra a térképen a kiválasztáshoz.</value>
   </data>
   <data name="Map_YouAreHere" xml:space="preserve">
     <value>Itt vagy</value>
   </data>
   <data name="Map_LoadFailed" xml:space="preserve">
-    <value>A tÃ©rkÃ©p betÃ¶ltÃ©se nem sikerÃ¼lt: {0}</value>
+    <value>A térkép betöltése nem sikerült: {0}</value>
   </data>
   <data name="Notify_ServiceTitle" xml:space="preserve">
     <value>A BusPing figyel</value>
   </data>
   <data name="Notify_ServiceText" xml:space="preserve">
-    <value>A mentett buszok figyelÃ©se</value>
+    <value>A mentett buszok figyelése</value>
   </data>
   <data name="Notify_LineStop" xml:space="preserve">
-    <value>{0} jÃ¡rat Â· {1}</value>
+    <value>{0} járat · {1}</value>
   </data>
   <data name="Notify_Approaching" xml:space="preserve">
-    <value>A busz kÃ¶zeledik: {0}.</value>
+    <value>A busz közeledik: {0}.</value>
   </data>
   <data name="Notify_LineIn" xml:space="preserve">
-    <value>{0} jÃ¡rat {1} perc mÃºlva</value>
+    <value>{0} járat {1} perc múlva</value>
   </data>
   <data name="Notify_AtStop" xml:space="preserve">
-    <value>A {0} jÃ¡rat itt van: {1}</value>
+    <value>A {0} járat itt van: {1}</value>
   </data>
   <data name="Notify_BoardingPrompt" xml:space="preserve">
-    <value>Koppints a â€žFelszÃ¡lltamâ€ gombra a cÃ©lÃ¡llomÃ¡sig visszaszÃ¡mlÃ¡lÃ¡s elindÃ­tÃ¡sÃ¡hoz.</value>
+    <value>Koppints a „Felszálltam” gombra a célállomásig visszaszámlálás elindításához.</value>
   </data>
   <data name="Notify_OnboardTitle" xml:space="preserve">
-    <value>{0} jÃ¡rat â†’ {1}</value>
+    <value>{0} járat → {1}</value>
   </data>
   <data name="Notify_OnboardText" xml:space="preserve">
-    <value>{0} megÃ¡llÃ³ hÃ¡tra Â· {1} perc</value>
+    <value>{0} megálló hátra · {1} perc</value>
   </data>
   <data name="Notify_OnboardTextNoEta" xml:space="preserve">
-    <value>{0} megÃ¡llÃ³ hÃ¡tra</value>
+    <value>{0} megálló hátra</value>
   </data>
   <data name="Notify_WaitingText" xml:space="preserve">
-    <value>~{0} perc gyalog ({1} m) Â· Busz {2} perc mÃºlva</value>
+    <value>~{0} perc gyalog ({1} m) · Busz {2} perc múlva</value>
   </data>
   <data name="Notify_AtStopText" xml:space="preserve">
-    <value>A megÃ¡llÃ³nÃ¡l Â· Busz {0} perc mÃºlva</value>
+    <value>A megállónál · Busz {0} perc múlva</value>
   </data>
   <data name="Notify_BusOnly" xml:space="preserve">
-    <value>Busz {0} perc mÃºlva</value>
+    <value>Busz {0} perc múlva</value>
   </data>
   <data name="Notify_Locating" xml:space="preserve">
-    <value>Busz keresÃ©seâ€¦</value>
+    <value>Busz keresése…</value>
   </data>
   <data name="Notify_DestinationSoonTitle" xml:space="preserve">
-    <value>{0} megÃ¡llÃ³ ide: {1}</value>
+    <value>{0} megálló ide: {1}</value>
   </data>
   <data name="Notify_GetReady" xml:space="preserve">
-    <value>KÃ©szÃ¼lj a leszÃ¡llÃ¡sra.</value>
+    <value>Készülj a leszállásra.</value>
   </data>
   <data name="Notify_ArrivedTitle" xml:space="preserve">
-    <value>MegÃ©rkeztÃ©l: {0}</value>
+    <value>Megérkeztél: {0}</value>
   </data>
   <data name="Notify_ArrivedText" xml:space="preserve">
-    <value>A {0} jÃ¡rat elÃ©rte a megÃ¡llÃ³dat.</value>
+    <value>A {0} járat elérte a megállódat.</value>
   </data>
   <data name="Notify_ChannelAlerts" xml:space="preserve">
-    <value>BuszÃ©rtesÃ­tÃ©sek</value>
+    <value>Buszértesítések</value>
   </data>
   <data name="Notify_ChannelAlertsDesc" xml:space="preserve">
-    <value>Amikor a busz kÃ¶zeledik a megÃ¡llÃ³dhoz</value>
+    <value>Amikor a busz közeledik a megállódhoz</value>
   </data>
   <data name="Notify_ChannelService" xml:space="preserve">
-    <value>HÃ¡ttÃ©rfigyelÃ©s</value>
+    <value>Háttérfigyelés</value>
   </data>
   <data name="Notify_ChannelServiceDesc" xml:space="preserve">
-    <value>Ã‰bren tartja a BusPinget, amÃ­g egy figyelÃ©s aktÃ­v</value>
+    <value>Ébren tartja a BusPinget, amíg egy figyelés aktív</value>
   </data>
   <data name="Alert_Bus" xml:space="preserve">
     <value>{0} busz</value>
@@ -850,12 +850,12 @@
     <value>itt van: {0}</value>
   </data>
   <data name="Alert_JustPassed" xml:space="preserve">
-    <value>Ã©pp elhaladt: {0}</value>
+    <value>épp elhaladt: {0}</value>
   </data>
   <data name="Alert_Message" xml:space="preserve">
-    <value>{0} a(z) {1} jÃ¡raton{2} {3}. {4} perc: {5}.</value>
+    <value>{0} a(z) {1} járaton{2} {3}. {4} perc: {5}.</value>
   </data>
   <data name="Alert_Continues" xml:space="preserve">
-    <value>A buszod az Ã©rkezÃ©s utÃ¡n innen indul: {0}.</value>
+    <value>A buszod az érkezés után innen indul: {0}.</value>
   </data>
 </root>

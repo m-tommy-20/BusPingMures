@@ -109,13 +109,13 @@
     <value>Settings</value>
   </data>
   <data name="Dashboard_Subtitle" xml:space="preserve">
-    <value>Live bus alerts for TÃ¢rgu MureÈ™</value>
+    <value>Live bus alerts for Târgu Mureș</value>
   </data>
   <data name="Dashboard_YourWatches" xml:space="preserve">
     <value>Your watches</value>
   </data>
   <data name="Dashboard_NoWatches" xml:space="preserve">
-    <value>No watches yet â€” add your first route on the Watches tab.</value>
+    <value>No watches yet — add your first route on the Watches tab.</value>
   </data>
   <data name="Dashboard_VehiclesOnRoad" xml:space="preserve">
     <value>{0} vehicles on the road</value>
@@ -127,7 +127,7 @@
     <value>Live data not loaded</value>
   </data>
   <data name="Dashboard_BatteryWarning" xml:space="preserve">
-    <value>Battery optimisation is on â€” alerts may be delayed. Open Settings â†’ Battery guidance.</value>
+    <value>Battery optimisation is on — alerts may be delayed. Open Settings → Battery guidance.</value>
   </data>
   <data name="Dashboard_WatchingOn" xml:space="preserve">
     <value>Background watching is on. Alerts arrive even when the app is closed.</value>
@@ -139,7 +139,7 @@
     <value>Updated {0} watch schedule(s) to the current timetable.</value>
   </data>
   <data name="Dashboard_LiveStale" xml:space="preserve">
-    <value>Live data unavailable â€” showing {0} cached vehicles</value>
+    <value>Live data unavailable — showing {0} cached vehicles</value>
   </data>
   <data name="Dashboard_LiveSeen" xml:space="preserve">
     <value>Live: {0} vehicles seen {1}</value>
@@ -154,10 +154,10 @@
     <value>Background watching stopped.</value>
   </data>
   <data name="Dashboard_LoadingSchedule" xml:space="preserve">
-    <value>Loading scheduleâ€¦</value>
+    <value>Loading schedule…</value>
   </data>
   <data name="Dashboard_ScheduleCount" xml:space="preserve">
-    <value>Schedule: {0} lines Â· {1} stops</value>
+    <value>Schedule: {0} lines · {1} stops</value>
   </data>
   <data name="Dashboard_ScheduleUnavailable" xml:space="preserve">
     <value>Schedule unavailable</value>
@@ -190,7 +190,7 @@
     <value>updated {0}</value>
   </data>
   <data name="Watch_StopsAway" xml:space="preserve">
-    <value>{0} Â· {1} stop(s) away</value>
+    <value>{0} · {1} stop(s) away</value>
   </data>
   <data name="Watch_MinTo" xml:space="preserve">
     <value>{0} min to {1}</value>
@@ -244,10 +244,10 @@
     <value>No scheduled stops for this departure</value>
   </data>
   <data name="Routes_TimelineSummary" xml:space="preserve">
-    <value>Departure {0} from {1} Â· {2} stops Â· arrives {3}</value>
+    <value>Departure {0} from {1} · {2} stops · arrives {3}</value>
   </data>
   <data name="Routes_Detail" xml:space="preserve">
-    <value>{0} scheduled trips Â· {1} stops</value>
+    <value>{0} scheduled trips · {1} stops</value>
   </data>
   <data name="Routes_Trips" xml:space="preserve">
     <value>{0} trips</value>
@@ -310,7 +310,7 @@
     <value>About</value>
   </data>
   <data name="Settings_AboutText" xml:space="preserve">
-    <value>BusPing 1.0 â€” student project. Live data: live.transportlocal.ro. Schedules: GTFS feed from the same host.</value>
+    <value>BusPing 1.0 — student project. Live data: live.transportlocal.ro. Schedules: GTFS feed from the same host.</value>
   </data>
   <data name="Settings_Developer" xml:space="preserve">
     <value>Developer</value>
@@ -355,7 +355,7 @@
     <value>Data</value>
   </data>
   <data name="Settings_DataText" xml:space="preserve">
-    <value>BusPing reads the public GTFS feed and live vehicle positions published by the TÃ¢rgu MureÈ™ local transport operator. The timetable is also checked automatically once a day at startup.</value>
+    <value>BusPing reads the public GTFS feed and live vehicle positions published by the Târgu Mureș local transport operator. The timetable is also checked automatically once a day at startup.</value>
   </data>
   <data name="Settings_RefreshSchedule" xml:space="preserve">
     <value>Refresh schedule now</value>
@@ -370,10 +370,10 @@
     <value>Settings saved</value>
   </data>
   <data name="Settings_DownloadingSchedule" xml:space="preserve">
-    <value>Downloading scheduleâ€¦</value>
+    <value>Downloading schedule…</value>
   </data>
   <data name="Settings_ScheduleUpdated" xml:space="preserve">
-    <value>Updated: {0} lines Â· {1} stops</value>
+    <value>Updated: {0} lines · {1} stops</value>
   </data>
   <data name="Settings_ScheduleReAligned" xml:space="preserve">
     <value>{0} watch schedule(s) re-aligned</value>
@@ -403,7 +403,7 @@
     <value>BusPing is exempt from battery optimisation.</value>
   </data>
   <data name="Settings_BatteryOptimised" xml:space="preserve">
-    <value>Battery optimisation is on â€” background alerts may be delayed or stopped.</value>
+    <value>Battery optimisation is on — background alerts may be delayed or stopped.</value>
   </data>
   <data name="Settings_Exempt" xml:space="preserve">
     <value>Exempt</value>
@@ -457,7 +457,7 @@
     <value>Name your watch</value>
   </data>
   <data name="Editor_NameHint" xml:space="preserve">
-    <value>Optional â€” a default name is created from the line and direction.</value>
+    <value>Optional — a default name is created from the line and direction.</value>
   </data>
   <data name="Editor_WatchNameOptional" xml:space="preserve">
     <value>Watch name (optional)</value>
@@ -490,13 +490,13 @@
     <value>Board</value>
   </data>
   <data name="Editor_BoardingSelected" xml:space="preserve">
-    <value>Boarding âœ“</value>
+    <value>Boarding ✓</value>
   </data>
   <data name="Editor_Warn" xml:space="preserve">
     <value>Warn</value>
   </data>
   <data name="Editor_WarnSelected" xml:space="preserve">
-    <value>Warn âœ“</value>
+    <value>Warn ✓</value>
   </data>
   <data name="Editor_Incoming" xml:space="preserve">
     <value>(incoming)</value>
@@ -523,7 +523,7 @@
     <value>Boarding at {0} ({1}). Now pick stops before it to be warned at.</value>
   </data>
   <data name="Editor_BoardingSummary" xml:space="preserve">
-    <value>Boarding at {0} Â· {1} warning stop(s)</value>
+    <value>Boarding at {0} · {1} warning stop(s)</value>
   </data>
   <data name="Editor_ChooseBoardingFirst" xml:space="preserve">
     <value>Choose a boarding stop first.</value>
@@ -583,7 +583,7 @@
     <value>Clear</value>
   </data>
   <data name="Alerts_Daily" xml:space="preserve">
-    <value>{0} Â· {1} alert(s)</value>
+    <value>{0} · {1} alert(s)</value>
   </data>
   <data name="Alerts_MinTo" xml:space="preserve">
     <value>{0} min to {1}</value>
@@ -622,25 +622,25 @@
     <value>Xiaomi / POCO / Redmi (MIUI, HyperOS)</value>
   </data>
   <data name="Battery_XiaomiText" xml:space="preserve">
-    <value>Settings â†’ Apps â†’ Manage apps â†’ BusPing â†’ Autostart: on. Then Battery saver â†’ No restrictions. Also lock BusPing in the recent-apps list.</value>
+    <value>Settings → Apps → Manage apps → BusPing → Autostart: on. Then Battery saver → No restrictions. Also lock BusPing in the recent-apps list.</value>
   </data>
   <data name="Battery_SamsungTitle" xml:space="preserve">
     <value>Samsung (One UI)</value>
   </data>
   <data name="Battery_SamsungText" xml:space="preserve">
-    <value>Settings â†’ Battery â†’ Background usage limits â†’ remove BusPing from Sleeping apps and Deep sleeping apps.</value>
+    <value>Settings → Battery → Background usage limits → remove BusPing from Sleeping apps and Deep sleeping apps.</value>
   </data>
   <data name="Battery_HuaweiTitle" xml:space="preserve">
     <value>Huawei / Honor</value>
   </data>
   <data name="Battery_HuaweiText" xml:space="preserve">
-    <value>Settings â†’ Battery â†’ App launch â†’ BusPing â†’ Manage manually: enable Auto-launch, Secondary launch and Run in background.</value>
+    <value>Settings → Battery → App launch → BusPing → Manage manually: enable Auto-launch, Secondary launch and Run in background.</value>
   </data>
   <data name="Battery_OnePlusTitle" xml:space="preserve">
     <value>OnePlus / OPPO / Realme</value>
   </data>
   <data name="Battery_OnePlusText" xml:space="preserve">
-    <value>Settings â†’ Battery â†’ Battery optimisation â†’ BusPing â†’ Don't optimise. Allow auto-launch in the app's battery settings.</value>
+    <value>Settings → Battery → Battery optimisation → BusPing → Don't optimise. Allow auto-launch in the app's battery settings.</value>
   </data>
   <data name="Battery_Notice" xml:space="preserve">
     <value>The ongoing 'BusPing is watching' notification is required by Android for background location-style work. Do not hide it: without it the system may stop the watcher.</value>
@@ -655,13 +655,13 @@
     <value>To</value>
   </data>
   <data name="Commute_FromPlaceholder" xml:space="preserve">
-    <value>e.g. PiaÈ›a Trandafirilor</value>
+    <value>e.g. Piața Trandafirilor</value>
   </data>
   <data name="Commute_ToPlaceholder" xml:space="preserve">
     <value>e.g. Shopping City</value>
   </data>
   <data name="Commute_LocationUnavailable" xml:space="preserve">
-    <value>Location unavailable â€” search for your boarding stop.</value>
+    <value>Location unavailable — search for your boarding stop.</value>
   </data>
   <data name="Commute_Departures" xml:space="preserve">
     <value>Departures</value>
@@ -688,7 +688,7 @@
     <value>get off at {0}</value>
   </data>
   <data name="Commute_ActiveDetail" xml:space="preserve">
-    <value>Board at {0} Â· get off at {1}</value>
+    <value>Board at {0} · get off at {1}</value>
   </data>
   <data name="Commute_WalkToStop" xml:space="preserve">
     <value>~{0} min walk to the stop ({1} m)</value>
@@ -703,7 +703,7 @@
     <value>Bus in {0} min</value>
   </data>
   <data name="Commute_LocatingBus" xml:space="preserve">
-    <value>Locating the busâ€¦</value>
+    <value>Locating the bus…</value>
   </data>
   <data name="Commute_LiveUnavailable" xml:space="preserve">
     <value>Live position unavailable; showing the last known state</value>
@@ -715,7 +715,7 @@
     <value>{0} stop(s) until {1}</value>
   </data>
   <data name="Commute_Updating" xml:space="preserve">
-    <value>Updatingâ€¦</value>
+    <value>Updating…</value>
   </data>
   <data name="Commute_WalkMinutes" xml:space="preserve">
     <value>~{0} min walk</value>
@@ -727,10 +727,10 @@
     <value>walk time unavailable</value>
   </data>
   <data name="Commute_BusInRide" xml:space="preserve">
-    <value>Bus in {0} min Â· {1} min ride</value>
+    <value>Bus in {0} min · {1} min ride</value>
   </data>
   <data name="Commute_ScheduledRide" xml:space="preserve">
-    <value>Scheduled {0} Â· {1} min ride</value>
+    <value>Scheduled {0} · {1} min ride</value>
   </data>
   <data name="Commute_Arrive" xml:space="preserve">
     <value>Arrive {0}</value>
@@ -748,7 +748,7 @@
     <value>Line {0}</value>
   </data>
   <data name="Commute_LineTo" xml:space="preserve">
-    <value>Line {0} â†’ {1}</value>
+    <value>Line {0} → {1}</value>
   </data>
   <data name="Commute_StopsRemaining" xml:space="preserve">
     <value>{0} stop(s) remaining</value>
@@ -778,7 +778,7 @@
     <value>Watching your saved buses</value>
   </data>
   <data name="Notify_LineStop" xml:space="preserve">
-    <value>Line {0} Â· {1}</value>
+    <value>Line {0} · {1}</value>
   </data>
   <data name="Notify_Approaching" xml:space="preserve">
     <value>Bus is approaching {0}.</value>
@@ -793,25 +793,25 @@
     <value>Tap "I'm on board" to start the destination countdown.</value>
   </data>
   <data name="Notify_OnboardTitle" xml:space="preserve">
-    <value>Line {0} â†’ {1}</value>
+    <value>Line {0} → {1}</value>
   </data>
   <data name="Notify_OnboardText" xml:space="preserve">
-    <value>{0} stop(s) remaining Â· {1} min</value>
+    <value>{0} stop(s) remaining · {1} min</value>
   </data>
   <data name="Notify_OnboardTextNoEta" xml:space="preserve">
     <value>{0} stop(s) remaining</value>
   </data>
   <data name="Notify_WaitingText" xml:space="preserve">
-    <value>~{0} min walk ({1} m) Â· Bus in {2} min</value>
+    <value>~{0} min walk ({1} m) · Bus in {2} min</value>
   </data>
   <data name="Notify_AtStopText" xml:space="preserve">
-    <value>At the stop Â· Bus in {0} min</value>
+    <value>At the stop · Bus in {0} min</value>
   </data>
   <data name="Notify_BusOnly" xml:space="preserve">
     <value>Bus in {0} min</value>
   </data>
   <data name="Notify_Locating" xml:space="preserve">
-    <value>Locating busâ€¦</value>
+    <value>Locating bus…</value>
   </data>
   <data name="Notify_DestinationSoonTitle" xml:space="preserve">
     <value>{0} stops to {1}</value>

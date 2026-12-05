@@ -16,8 +16,11 @@ if (-not $env:ANDROID_HOME) {
 }
 
 Write-Host "Building BusPing $Version" -ForegroundColor Cyan
+# Rebuild, not incremental: Android caches the bundled resource satellite
+# assemblies, so an incremental build after a resx-only change can keep the
+# previous translations inside the APK.
 dotnet build "$repo\BusPing\BusPing.csproj" -f net10.0-android `
-    -p:EmbedAssembliesIntoApk=true -v q
+    -p:EmbedAssembliesIntoApk=true -t:Rebuild -v q
 if ($LASTEXITCODE -ne 0) {
     throw "Build failed"
 }
