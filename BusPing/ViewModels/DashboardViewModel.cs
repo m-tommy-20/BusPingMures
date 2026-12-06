@@ -62,10 +62,14 @@ public sealed partial class DashboardViewModel : BaseViewModel
     private int _vehicleCount;
 
     [ObservableProperty]
-    private string _vehicleCountText = Loc.F("Dashboard_VehiclesOnRoad", 0);
+    private string _vehicleCountText = Loc.F(
+        "Dashboard_VehiclesOnRoad",
+        Loc.Count(0, "Noun_Vehicle_One", "Noun_Vehicle_Many"));
 
     partial void OnVehicleCountChanged(int value) =>
-        VehicleCountText = Loc.F("Dashboard_VehiclesOnRoad", value);
+        VehicleCountText = Loc.F(
+            "Dashboard_VehiclesOnRoad",
+            Loc.Count(value, "Noun_Vehicle_One", "Noun_Vehicle_Many"));
 
     [ObservableProperty]
     private int _activeWatchCount;
@@ -102,9 +106,14 @@ public sealed partial class DashboardViewModel : BaseViewModel
     protected override void RefreshLocalizedText()
     {
         BatteryWarningText = Loc.T("Dashboard_BatteryWarning");
-        VehicleCountText = Loc.F("Dashboard_VehiclesOnRoad", VehicleCount);
+        VehicleCountText = Loc.F(
+            "Dashboard_VehiclesOnRoad",
+            Loc.Count(VehicleCount, "Noun_Vehicle_One", "Noun_Vehicle_Many"));
         ScheduleStatus = _gtfs.Current is { } data
-            ? Loc.F("Dashboard_ScheduleCount", data.Routes.Count, data.Stops.Count)
+            ? Loc.F(
+                "Dashboard_ScheduleCount",
+                Loc.Count(data.Routes.Count, "Noun_Line_One", "Noun_Line_Many"),
+                Loc.Count(data.Stops.Count, "Noun_Stop_One", "Noun_Stop_Many"))
             : Loc.T("Dashboard_ScheduleNotLoaded");
         UpdateLiveStatusText();
         RebuildCards();
@@ -120,8 +129,12 @@ public sealed partial class DashboardViewModel : BaseViewModel
         }
 
         LiveStatus = _live.IsStale
-            ? Loc.F("Dashboard_LiveStale", VehicleCount)
-            : Loc.F("Dashboard_LiveSeen", VehicleCount,
+            ? Loc.F(
+                "Dashboard_LiveStale",
+                Loc.Count(VehicleCount, "Noun_CachedVehicle_One", "Noun_CachedVehicle_Many"))
+            : Loc.F(
+                "Dashboard_LiveSeen",
+                Loc.Count(VehicleCount, "Noun_VehicleSeen_One", "Noun_VehicleSeen_Many"),
                 _live.LastUpdated?.ToString("HH:mm:ss") ?? "--:--:--");
     }
 
@@ -223,7 +236,9 @@ public sealed partial class DashboardViewModel : BaseViewModel
         var snapped = await _scheduleSync.SnapToCurrentScheduleAsync();
         if (snapped > 0)
         {
-            StatusMessage = Loc.F("Dashboard_Snapped", snapped);
+            StatusMessage = Loc.F(
+                "Dashboard_Snapped",
+                Loc.Count(snapped, "Noun_WatchSchedule_One", "Noun_WatchSchedule_Many"));
         }
 
         await RefreshAsync();
@@ -255,7 +270,9 @@ public sealed partial class DashboardViewModel : BaseViewModel
 
             var vehicles = await _live.GetVehiclesAsync();
             VehicleCount = vehicles.Count;
-            VehicleCountText = Loc.F("Dashboard_VehiclesOnRoad", VehicleCount);
+            VehicleCountText = Loc.F(
+                "Dashboard_VehiclesOnRoad",
+                Loc.Count(VehicleCount, "Noun_Vehicle_One", "Noun_Vehicle_Many"));
             UpdateLiveStatusText();
 
             HasError = _live.LastError is not null;
@@ -322,7 +339,10 @@ public sealed partial class DashboardViewModel : BaseViewModel
         {
             ScheduleStatus = Loc.T("Dashboard_LoadingSchedule");
             var data = await _gtfs.LoadAsync();
-            ScheduleStatus = Loc.F("Dashboard_ScheduleCount", data.Routes.Count, data.Stops.Count);
+            ScheduleStatus = Loc.F(
+                "Dashboard_ScheduleCount",
+                Loc.Count(data.Routes.Count, "Noun_Line_One", "Noun_Line_Many"),
+                Loc.Count(data.Stops.Count, "Noun_Stop_One", "Noun_Stop_Many"));
         }
         catch (Exception ex)
         {

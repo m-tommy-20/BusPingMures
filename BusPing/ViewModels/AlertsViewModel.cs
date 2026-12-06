@@ -85,7 +85,9 @@ public sealed partial class AlertsViewModel : BaseViewModel
                      .Take(14))
         {
             DailySummary.Add(Loc.F(
-                "Alerts_Daily", group.Key.ToString("MMM d", Loc.Culture), group.Count()));
+                "Alerts_Daily",
+                group.Key.ToString("MMM d", Loc.Culture),
+                Loc.Count(group.Count(), "Noun_Alert_One", "Noun_Alert_Many")));
         }
 
         IsEmpty = _events.Count == 0;

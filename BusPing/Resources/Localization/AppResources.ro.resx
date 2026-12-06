@@ -91,7 +91,7 @@
     <value>Autobuzul {0}</value>
   </data>
   <data name="Common_StopsRemaining" xml:space="preserve">
-    <value>{0} stație/stații rămase</value>
+    <value>{0}</value>
   </data>
   <data name="Tab_Home" xml:space="preserve">
     <value>Acasă</value>
@@ -118,7 +118,7 @@
     <value>Nicio urmărire încă — adaugă primul traseu în fila Urmăriri.</value>
   </data>
   <data name="Dashboard_VehiclesOnRoad" xml:space="preserve">
-    <value>{0} vehicule pe traseu</value>
+    <value>{0} pe traseu</value>
   </data>
   <data name="Dashboard_ScheduleNotLoaded" xml:space="preserve">
     <value>Orarul nu este încărcat</value>
@@ -136,13 +136,13 @@
     <value>Urmărirea în fundal este oprită. Pornește-o pentru a primi alerte pe telefon.</value>
   </data>
   <data name="Dashboard_Snapped" xml:space="preserve">
-    <value>{0} urmărire(i) au fost aliniate la orarul actual.</value>
+    <value>Actualizat: {0} la orarul actual.</value>
   </data>
   <data name="Dashboard_LiveStale" xml:space="preserve">
-    <value>Datele live nu sunt disponibile — se afișează {0} vehicule din memoria cache</value>
+    <value>Datele live nu sunt disponibile — se afișează {0}</value>
   </data>
   <data name="Dashboard_LiveSeen" xml:space="preserve">
-    <value>Live: {0} vehicule văzute la {1}</value>
+    <value>Live: {0} la {1}</value>
   </data>
   <data name="Dashboard_WatchingStarted" xml:space="preserve">
     <value>Urmărirea rulează în fundal.</value>
@@ -157,7 +157,7 @@
     <value>Se încarcă orarul…</value>
   </data>
   <data name="Dashboard_ScheduleCount" xml:space="preserve">
-    <value>Orar: {0} linii · {1} stații</value>
+    <value>Orar: {0} · {1}</value>
   </data>
   <data name="Dashboard_ScheduleUnavailable" xml:space="preserve">
     <value>Orarul nu este disponibil</value>
@@ -190,7 +190,7 @@
     <value>actualizat {0}</value>
   </data>
   <data name="Watch_StopsAway" xml:space="preserve">
-    <value>{0} · {1} stație/stații distanță</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Watch_MinTo" xml:space="preserve">
     <value>{0} min până la {1}</value>
@@ -244,13 +244,13 @@
     <value>Nu există stații programate pentru această plecare</value>
   </data>
   <data name="Routes_TimelineSummary" xml:space="preserve">
-    <value>Plecare {0} din {1} · {2} stații · sosire {3}</value>
+    <value>Plecare {0} din {1} · {2} · sosire {3}</value>
   </data>
   <data name="Routes_Detail" xml:space="preserve">
-    <value>{0} curse programate · {1} stații</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Routes_Trips" xml:space="preserve">
-    <value>{0} curse</value>
+    <value>{0}</value>
   </data>
   <data name="Current_At" xml:space="preserve">
     <value>La {0}</value>
@@ -343,7 +343,7 @@
     <value>Interogare la fiecare {0} secunde</value>
   </data>
   <data name="Settings_DefaultWarning" xml:space="preserve">
-    <value>Alertă implicită: cu {0} minute înainte</value>
+    <value>Alertă implicită: {0} înainte</value>
   </data>
   <data name="Settings_NotificationSound" xml:space="preserve">
     <value>Sunet notificare</value>
@@ -373,10 +373,10 @@
     <value>Se descarcă orarul…</value>
   </data>
   <data name="Settings_ScheduleUpdated" xml:space="preserve">
-    <value>Actualizat: {0} linii · {1} stații</value>
+    <value>Actualizat: {0} · {1}</value>
   </data>
   <data name="Settings_ScheduleReAligned" xml:space="preserve">
-    <value>{0} programe de urmărire realiniate</value>
+    <value>{0}</value>
   </data>
   <data name="Settings_UpdateFailed" xml:space="preserve">
     <value>Actualizarea a eșuat</value>
@@ -397,7 +397,7 @@
     <value>Ai deblocat modul dezvoltator.</value>
   </data>
   <data name="Settings_DevTapsRemaining" xml:space="preserve">
-    <value>Încă {0} atingere/atingeri până la modul dezvoltator</value>
+    <value>{0} până la modul dezvoltator</value>
   </data>
   <data name="Settings_BatteryExempt" xml:space="preserve">
     <value>BusPing este exceptat de la optimizarea bateriei.</value>
@@ -523,7 +523,7 @@
     <value>Îmbarcare la {0} ({1}). Acum alege stațiile anterioare pentru alertă.</value>
   </data>
   <data name="Editor_BoardingSummary" xml:space="preserve">
-    <value>Îmbarcare la {0} · {1} stație/stații de alertă</value>
+    <value>Îmbarcare la {0} · {1}</value>
   </data>
   <data name="Editor_ChooseBoardingFirst" xml:space="preserve">
     <value>Alege mai întâi stația de îmbarcare.</value>
@@ -583,7 +583,7 @@
     <value>Șterge</value>
   </data>
   <data name="Alerts_Daily" xml:space="preserve">
-    <value>{0} · {1} alertă/alerte</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Alerts_MinTo" xml:space="preserve">
     <value>{0} min până la {1}</value>
@@ -712,7 +712,7 @@
     <value>Poziția live nu este disponibilă</value>
   </data>
   <data name="Commute_StopsUntil" xml:space="preserve">
-    <value>{0} stație/stații până la {1}</value>
+    <value>{0} până la {1}</value>
   </data>
   <data name="Commute_Updating" xml:space="preserve">
     <value>Se actualizează…</value>
@@ -751,7 +751,7 @@
     <value>Linia {0} → {1}</value>
   </data>
   <data name="Commute_StopsRemaining" xml:space="preserve">
-    <value>{0} stație/stații rămase</value>
+    <value>{0}</value>
   </data>
   <data name="Commute_StopsTo" xml:space="preserve">
     <value>{0} stații până la {1}</value>
@@ -796,10 +796,10 @@
     <value>Linia {0} → {1}</value>
   </data>
   <data name="Notify_OnboardText" xml:space="preserve">
-    <value>{0} stație/stații rămase · {1} min</value>
+    <value>{0} · {1} min</value>
   </data>
   <data name="Notify_OnboardTextNoEta" xml:space="preserve">
-    <value>{0} stație/stații rămase</value>
+    <value>{0}</value>
   </data>
   <data name="Notify_WaitingText" xml:space="preserve">
     <value>~{0} min de mers ({1} m) · Autobuz în {2} min</value>
@@ -814,7 +814,7 @@
     <value>Se localizează autobuzul…</value>
   </data>
   <data name="Notify_DestinationSoonTitle" xml:space="preserve">
-    <value>{0} stații până la {1}</value>
+    <value>{0} până la {1}</value>
   </data>
   <data name="Notify_GetReady" xml:space="preserve">
     <value>Pregătește-te să cobori.</value>
@@ -857,5 +857,101 @@
   </data>
   <data name="Alert_Continues" xml:space="preserve">
     <value>Autobuzul tău pleacă de la {0} după ce sosește.</value>
+  </data>
+  <data name="Noun_ScheduledTrip_One" xml:space="preserve">
+    <value>cursă programată</value>
+  </data>
+  <data name="Noun_Alert_Many" xml:space="preserve">
+    <value>alerte</value>
+  </data>
+  <data name="Noun_WatchScheduleReAligned_One" xml:space="preserve">
+    <value>program de urmărire realiniat</value>
+  </data>
+  <data name="Noun_Vehicle_One" xml:space="preserve">
+    <value>vehicul</value>
+  </data>
+  <data name="Noun_WarningStop_One" xml:space="preserve">
+    <value>stație de alertă</value>
+  </data>
+  <data name="Noun_StopAway_Many" xml:space="preserve">
+    <value>stații distanță</value>
+  </data>
+  <data name="Noun_Alert_One" xml:space="preserve">
+    <value>alertă</value>
+  </data>
+  <data name="Noun_Trip_One" xml:space="preserve">
+    <value>cursă</value>
+  </data>
+  <data name="Noun_Minute_One" xml:space="preserve">
+    <value>minut</value>
+  </data>
+  <data name="Noun_Minute_Many" xml:space="preserve">
+    <value>minute</value>
+  </data>
+  <data name="Noun_WatchSchedule_One" xml:space="preserve">
+    <value>program de urmărire</value>
+  </data>
+  <data name="Noun_StopRemaining_One" xml:space="preserve">
+    <value>stație rămasă</value>
+  </data>
+  <data name="Noun_WatchSchedule_Many" xml:space="preserve">
+    <value>programe de urmărire</value>
+  </data>
+  <data name="Noun_StopRemaining_Many" xml:space="preserve">
+    <value>stații rămase</value>
+  </data>
+  <data name="Noun_WatchScheduleReAligned_Many" xml:space="preserve">
+    <value>programe de urmărire realiniate</value>
+  </data>
+  <data name="Noun_Second_One" xml:space="preserve">
+    <value>secundă</value>
+  </data>
+  <data name="Noun_WarningStop_Many" xml:space="preserve">
+    <value>stații de alertă</value>
+  </data>
+  <data name="Noun_CachedVehicle_One" xml:space="preserve">
+    <value>vehicul din cache</value>
+  </data>
+  <data name="Noun_StopAway_One" xml:space="preserve">
+    <value>stație distanță</value>
+  </data>
+  <data name="Noun_CachedVehicle_Many" xml:space="preserve">
+    <value>vehicule din cache</value>
+  </data>
+  <data name="Noun_TapRemaining_One" xml:space="preserve">
+    <value>atingere rămasă</value>
+  </data>
+  <data name="Noun_VehicleSeen_One" xml:space="preserve">
+    <value>vehicul văzut</value>
+  </data>
+  <data name="Noun_Line_Many" xml:space="preserve">
+    <value>linii</value>
+  </data>
+  <data name="Noun_Trip_Many" xml:space="preserve">
+    <value>curse</value>
+  </data>
+  <data name="Noun_Vehicle_Many" xml:space="preserve">
+    <value>vehicule</value>
+  </data>
+  <data name="Noun_ScheduledTrip_Many" xml:space="preserve">
+    <value>curse programate</value>
+  </data>
+  <data name="Noun_TapRemaining_Many" xml:space="preserve">
+    <value>atingeri rămase</value>
+  </data>
+  <data name="Noun_Line_One" xml:space="preserve">
+    <value>linie</value>
+  </data>
+  <data name="Noun_VehicleSeen_Many" xml:space="preserve">
+    <value>vehicule văzute</value>
+  </data>
+  <data name="Noun_Stop_One" xml:space="preserve">
+    <value>stație</value>
+  </data>
+  <data name="Noun_Second_Many" xml:space="preserve">
+    <value>secunde</value>
+  </data>
+  <data name="Noun_Stop_Many" xml:space="preserve">
+    <value>stații</value>
   </data>
 </root>

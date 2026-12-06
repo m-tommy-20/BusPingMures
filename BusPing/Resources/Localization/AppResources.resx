@@ -91,7 +91,7 @@
     <value>Bus {0}</value>
   </data>
   <data name="Common_StopsRemaining" xml:space="preserve">
-    <value>{0} stop(s) remaining</value>
+    <value>{0}</value>
   </data>
   <data name="Tab_Home" xml:space="preserve">
     <value>Home</value>
@@ -118,7 +118,7 @@
     <value>No watches yet — add your first route on the Watches tab.</value>
   </data>
   <data name="Dashboard_VehiclesOnRoad" xml:space="preserve">
-    <value>{0} vehicles on the road</value>
+    <value>{0} on the road</value>
   </data>
   <data name="Dashboard_ScheduleNotLoaded" xml:space="preserve">
     <value>Schedule not loaded</value>
@@ -136,13 +136,13 @@
     <value>Background watching is off. Start it to receive alerts on your phone.</value>
   </data>
   <data name="Dashboard_Snapped" xml:space="preserve">
-    <value>Updated {0} watch schedule(s) to the current timetable.</value>
+    <value>Updated {0} to the current timetable.</value>
   </data>
   <data name="Dashboard_LiveStale" xml:space="preserve">
-    <value>Live data unavailable — showing {0} cached vehicles</value>
+    <value>Live data unavailable — showing {0}</value>
   </data>
   <data name="Dashboard_LiveSeen" xml:space="preserve">
-    <value>Live: {0} vehicles seen {1}</value>
+    <value>Live: {0} at {1}</value>
   </data>
   <data name="Dashboard_WatchingStarted" xml:space="preserve">
     <value>Watching in the background.</value>
@@ -157,7 +157,7 @@
     <value>Loading schedule…</value>
   </data>
   <data name="Dashboard_ScheduleCount" xml:space="preserve">
-    <value>Schedule: {0} lines · {1} stops</value>
+    <value>Schedule: {0} · {1}</value>
   </data>
   <data name="Dashboard_ScheduleUnavailable" xml:space="preserve">
     <value>Schedule unavailable</value>
@@ -190,7 +190,7 @@
     <value>updated {0}</value>
   </data>
   <data name="Watch_StopsAway" xml:space="preserve">
-    <value>{0} · {1} stop(s) away</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Watch_MinTo" xml:space="preserve">
     <value>{0} min to {1}</value>
@@ -244,13 +244,13 @@
     <value>No scheduled stops for this departure</value>
   </data>
   <data name="Routes_TimelineSummary" xml:space="preserve">
-    <value>Departure {0} from {1} · {2} stops · arrives {3}</value>
+    <value>Departure {0} from {1} · {2} · arrives {3}</value>
   </data>
   <data name="Routes_Detail" xml:space="preserve">
-    <value>{0} scheduled trips · {1} stops</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Routes_Trips" xml:space="preserve">
-    <value>{0} trips</value>
+    <value>{0}</value>
   </data>
   <data name="Current_At" xml:space="preserve">
     <value>At {0}</value>
@@ -343,7 +343,7 @@
     <value>Poll every {0} seconds</value>
   </data>
   <data name="Settings_DefaultWarning" xml:space="preserve">
-    <value>Default warning: {0} minutes before</value>
+    <value>Default warning: {0} before</value>
   </data>
   <data name="Settings_NotificationSound" xml:space="preserve">
     <value>Notification sound</value>
@@ -373,10 +373,10 @@
     <value>Downloading schedule…</value>
   </data>
   <data name="Settings_ScheduleUpdated" xml:space="preserve">
-    <value>Updated: {0} lines · {1} stops</value>
+    <value>Updated: {0} · {1}</value>
   </data>
   <data name="Settings_ScheduleReAligned" xml:space="preserve">
-    <value>{0} watch schedule(s) re-aligned</value>
+    <value>{0}</value>
   </data>
   <data name="Settings_UpdateFailed" xml:space="preserve">
     <value>Update failed</value>
@@ -397,7 +397,7 @@
     <value>You unlocked Developer mode.</value>
   </data>
   <data name="Settings_DevTapsRemaining" xml:space="preserve">
-    <value>{0} more tap(s) until Developer mode</value>
+    <value>{0} until Developer mode</value>
   </data>
   <data name="Settings_BatteryExempt" xml:space="preserve">
     <value>BusPing is exempt from battery optimisation.</value>
@@ -523,7 +523,7 @@
     <value>Boarding at {0} ({1}). Now pick stops before it to be warned at.</value>
   </data>
   <data name="Editor_BoardingSummary" xml:space="preserve">
-    <value>Boarding at {0} · {1} warning stop(s)</value>
+    <value>Boarding at {0} · {1}</value>
   </data>
   <data name="Editor_ChooseBoardingFirst" xml:space="preserve">
     <value>Choose a boarding stop first.</value>
@@ -583,7 +583,7 @@
     <value>Clear</value>
   </data>
   <data name="Alerts_Daily" xml:space="preserve">
-    <value>{0} · {1} alert(s)</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Alerts_MinTo" xml:space="preserve">
     <value>{0} min to {1}</value>
@@ -712,7 +712,7 @@
     <value>Live position unavailable</value>
   </data>
   <data name="Commute_StopsUntil" xml:space="preserve">
-    <value>{0} stop(s) until {1}</value>
+    <value>{0} until {1}</value>
   </data>
   <data name="Commute_Updating" xml:space="preserve">
     <value>Updating…</value>
@@ -751,7 +751,7 @@
     <value>Line {0} → {1}</value>
   </data>
   <data name="Commute_StopsRemaining" xml:space="preserve">
-    <value>{0} stop(s) remaining</value>
+    <value>{0}</value>
   </data>
   <data name="Commute_StopsTo" xml:space="preserve">
     <value>{0} stops to {1}</value>
@@ -796,10 +796,10 @@
     <value>Line {0} → {1}</value>
   </data>
   <data name="Notify_OnboardText" xml:space="preserve">
-    <value>{0} stop(s) remaining · {1} min</value>
+    <value>{0} · {1} min</value>
   </data>
   <data name="Notify_OnboardTextNoEta" xml:space="preserve">
-    <value>{0} stop(s) remaining</value>
+    <value>{0}</value>
   </data>
   <data name="Notify_WaitingText" xml:space="preserve">
     <value>~{0} min walk ({1} m) · Bus in {2} min</value>
@@ -814,7 +814,7 @@
     <value>Locating bus…</value>
   </data>
   <data name="Notify_DestinationSoonTitle" xml:space="preserve">
-    <value>{0} stops to {1}</value>
+    <value>{0} to {1}</value>
   </data>
   <data name="Notify_GetReady" xml:space="preserve">
     <value>Get ready to get off.</value>
@@ -857,5 +857,101 @@
   </data>
   <data name="Alert_Continues" xml:space="preserve">
     <value>Your bus leaves from {0} after it arrives.</value>
+  </data>
+  <data name="Noun_ScheduledTrip_One" xml:space="preserve">
+    <value>scheduled trip</value>
+  </data>
+  <data name="Noun_Alert_Many" xml:space="preserve">
+    <value>alerts</value>
+  </data>
+  <data name="Noun_WatchScheduleReAligned_One" xml:space="preserve">
+    <value>watch schedule re-aligned</value>
+  </data>
+  <data name="Noun_Vehicle_One" xml:space="preserve">
+    <value>vehicle</value>
+  </data>
+  <data name="Noun_WarningStop_One" xml:space="preserve">
+    <value>warning stop</value>
+  </data>
+  <data name="Noun_StopAway_Many" xml:space="preserve">
+    <value>stops away</value>
+  </data>
+  <data name="Noun_Alert_One" xml:space="preserve">
+    <value>alert</value>
+  </data>
+  <data name="Noun_Trip_One" xml:space="preserve">
+    <value>trip</value>
+  </data>
+  <data name="Noun_Minute_One" xml:space="preserve">
+    <value>minute</value>
+  </data>
+  <data name="Noun_Minute_Many" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Noun_WatchSchedule_One" xml:space="preserve">
+    <value>watch schedule</value>
+  </data>
+  <data name="Noun_StopRemaining_One" xml:space="preserve">
+    <value>stop remaining</value>
+  </data>
+  <data name="Noun_WatchSchedule_Many" xml:space="preserve">
+    <value>watch schedules</value>
+  </data>
+  <data name="Noun_StopRemaining_Many" xml:space="preserve">
+    <value>stops remaining</value>
+  </data>
+  <data name="Noun_WatchScheduleReAligned_Many" xml:space="preserve">
+    <value>watch schedules re-aligned</value>
+  </data>
+  <data name="Noun_Second_One" xml:space="preserve">
+    <value>second</value>
+  </data>
+  <data name="Noun_WarningStop_Many" xml:space="preserve">
+    <value>warning stops</value>
+  </data>
+  <data name="Noun_CachedVehicle_One" xml:space="preserve">
+    <value>cached vehicle</value>
+  </data>
+  <data name="Noun_StopAway_One" xml:space="preserve">
+    <value>stop away</value>
+  </data>
+  <data name="Noun_CachedVehicle_Many" xml:space="preserve">
+    <value>cached vehicles</value>
+  </data>
+  <data name="Noun_TapRemaining_One" xml:space="preserve">
+    <value>more tap</value>
+  </data>
+  <data name="Noun_VehicleSeen_One" xml:space="preserve">
+    <value>vehicle seen</value>
+  </data>
+  <data name="Noun_Line_Many" xml:space="preserve">
+    <value>lines</value>
+  </data>
+  <data name="Noun_Trip_Many" xml:space="preserve">
+    <value>trips</value>
+  </data>
+  <data name="Noun_Vehicle_Many" xml:space="preserve">
+    <value>vehicles</value>
+  </data>
+  <data name="Noun_ScheduledTrip_Many" xml:space="preserve">
+    <value>scheduled trips</value>
+  </data>
+  <data name="Noun_TapRemaining_Many" xml:space="preserve">
+    <value>more taps</value>
+  </data>
+  <data name="Noun_Line_One" xml:space="preserve">
+    <value>line</value>
+  </data>
+  <data name="Noun_VehicleSeen_Many" xml:space="preserve">
+    <value>vehicles seen</value>
+  </data>
+  <data name="Noun_Stop_One" xml:space="preserve">
+    <value>stop</value>
+  </data>
+  <data name="Noun_Second_Many" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Noun_Stop_Many" xml:space="preserve">
+    <value>stops</value>
   </data>
 </root>

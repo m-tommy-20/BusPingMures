@@ -679,7 +679,7 @@ public sealed partial class RoutesViewModel : BaseViewModel
                 "Routes_TimelineSummary",
                 $"{first.Departure.Hours:00}:{first.Departure.Minutes:00}",
                 _originName,
-                calls.Count,
+                Loc.Count(calls.Count, "Noun_Stop_One", "Noun_Stop_Many"),
                 $"{last.Arrival.Hours:00}:{last.Arrival.Minutes:00}");
     }
 

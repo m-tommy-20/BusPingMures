@@ -487,7 +487,10 @@ public sealed partial class CommuteViewModel : BaseViewModel
             ActiveStatus = _commute.Status is { IsStale: true }
                 ? Loc.T("Commute_LiveUnavailableShort")
                 : _commute.Status?.StopsRemaining is { } stops
-                    ? Loc.F("Commute_StopsUntil", stops, active.DestinationStopName)
+                    ? Loc.F(
+                        "Commute_StopsUntil",
+                        Loc.Count(stops, "Noun_Stop_One", "Noun_Stop_Many"),
+                        active.DestinationStopName)
                     : Loc.T("Commute_Updating");
         }
 

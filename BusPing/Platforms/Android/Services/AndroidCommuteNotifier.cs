@@ -101,9 +101,10 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
         CancellationToken cancellationToken = default)
     {
         var stops = Math.Max(0, stopsRemaining);
+        var stopText = Loc.Count(stops, "Noun_StopRemaining_One", "Noun_StopRemaining_Many");
         var text = minutes is { } value
-            ? Loc.F("Notify_OnboardText", stops, $"{Math.Max(0, value):0}")
-            : Loc.F("Notify_OnboardTextNoEta", stops);
+            ? Loc.F("Notify_OnboardText", stopText, $"{Math.Max(0, value):0}")
+            : Loc.F("Notify_OnboardTextNoEta", stopText);
         UpdateOngoing(trip, text);
         return Task.CompletedTask;
     }
@@ -113,7 +114,10 @@ public sealed class AndroidCommuteNotifier : ICommuteNotifier
     {
         Show(
             DestinationSoonId,
-            Loc.F("Notify_DestinationSoonTitle", Math.Max(1, stopsRemaining), trip.DestinationStopName),
+            Loc.F(
+                "Notify_DestinationSoonTitle",
+                Loc.Count(Math.Max(1, stopsRemaining), "Noun_Stop_One", "Noun_Stop_Many"),
+                trip.DestinationStopName),
             Loc.T("Notify_GetReady"),
             trip);
         return Task.CompletedTask;

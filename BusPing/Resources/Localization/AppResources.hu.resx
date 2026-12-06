@@ -91,7 +91,7 @@
     <value>{0} busz</value>
   </data>
   <data name="Common_StopsRemaining" xml:space="preserve">
-    <value>{0} megálló van hátra</value>
+    <value>{0}</value>
   </data>
   <data name="Tab_Home" xml:space="preserve">
     <value>Kezdőlap</value>
@@ -118,7 +118,7 @@
     <value>Még nincs figyelés — add hozzá az első járatot a Figyelések fülön.</value>
   </data>
   <data name="Dashboard_VehiclesOnRoad" xml:space="preserve">
-    <value>{0} busz az úton</value>
+    <value>{0} az úton</value>
   </data>
   <data name="Dashboard_ScheduleNotLoaded" xml:space="preserve">
     <value>A menetrend nincs betöltve</value>
@@ -136,13 +136,13 @@
     <value>A háttérfigyelés ki van kapcsolva. Indítsd el, hogy értesítéseket kapj a telefonodra.</value>
   </data>
   <data name="Dashboard_Snapped" xml:space="preserve">
-    <value>{0} figyelés menetrendje frissült az aktuális menetrendhez.</value>
+    <value>Frissítve: {0} az aktuális menetrendhez.</value>
   </data>
   <data name="Dashboard_LiveStale" xml:space="preserve">
-    <value>Az élő adatok nem érhetők el — {0} gyorsítótárazott busz látható</value>
+    <value>Az élő adatok nem érhetők el — {0} látható</value>
   </data>
   <data name="Dashboard_LiveSeen" xml:space="preserve">
-    <value>Élő: {0} busz látható ekkor: {1}</value>
+    <value>Élő: {0} ekkor: {1}</value>
   </data>
   <data name="Dashboard_WatchingStarted" xml:space="preserve">
     <value>A háttérfigyelés elindult.</value>
@@ -157,7 +157,7 @@
     <value>Menetrend betöltése…</value>
   </data>
   <data name="Dashboard_ScheduleCount" xml:space="preserve">
-    <value>Menetrend: {0} járat · {1} megálló</value>
+    <value>Menetrend: {0} · {1}</value>
   </data>
   <data name="Dashboard_ScheduleUnavailable" xml:space="preserve">
     <value>A menetrend nem elérhető</value>
@@ -190,7 +190,7 @@
     <value>frissítve: {0}</value>
   </data>
   <data name="Watch_StopsAway" xml:space="preserve">
-    <value>{0} · {1} megállóra</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Watch_MinTo" xml:space="preserve">
     <value>{0} perc: {1}</value>
@@ -244,13 +244,13 @@
     <value>Ehhez az induláshoz nincsenek megállók</value>
   </data>
   <data name="Routes_TimelineSummary" xml:space="preserve">
-    <value>Indulás {0} innen: {1} · {2} megálló · érkezés: {3}</value>
+    <value>Indulás {0} innen: {1} · {2} · érkezés: {3}</value>
   </data>
   <data name="Routes_Detail" xml:space="preserve">
-    <value>{0} menetrend szerinti járat · {1} megálló</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Routes_Trips" xml:space="preserve">
-    <value>{0} járat</value>
+    <value>{0}</value>
   </data>
   <data name="Current_At" xml:space="preserve">
     <value>Itt: {0}</value>
@@ -343,7 +343,7 @@
     <value>Lekérdezés {0} másodpercenként</value>
   </data>
   <data name="Settings_DefaultWarning" xml:space="preserve">
-    <value>Alapértelmezett figyelmeztetés: {0} perccel előbb</value>
+    <value>Alapértelmezett figyelmeztetés: {0} előbb</value>
   </data>
   <data name="Settings_NotificationSound" xml:space="preserve">
     <value>Értesítési hang</value>
@@ -373,10 +373,10 @@
     <value>Menetrend letöltése…</value>
   </data>
   <data name="Settings_ScheduleUpdated" xml:space="preserve">
-    <value>Frissítve: {0} járat · {1} megálló</value>
+    <value>Frissítve: {0} · {1}</value>
   </data>
   <data name="Settings_ScheduleReAligned" xml:space="preserve">
-    <value>{0} figyelési menetrend újraigazítva</value>
+    <value>{0}</value>
   </data>
   <data name="Settings_UpdateFailed" xml:space="preserve">
     <value>A frissítés sikertelen</value>
@@ -397,7 +397,7 @@
     <value>Feloldottad a fejlesztői módot.</value>
   </data>
   <data name="Settings_DevTapsRemaining" xml:space="preserve">
-    <value>Még {0} koppintás a fejlesztői módig</value>
+    <value>{0} a fejlesztői módig</value>
   </data>
   <data name="Settings_BatteryExempt" xml:space="preserve">
     <value>A BusPing mentesül az akkumulátor-optimalizálás alól.</value>
@@ -523,7 +523,7 @@
     <value>Felszállás: {0} ({1}). Most válaszd ki az előtte lévő figyelmeztető megállókat.</value>
   </data>
   <data name="Editor_BoardingSummary" xml:space="preserve">
-    <value>Felszállás: {0} · {1} figyelmeztető megálló</value>
+    <value>Felszállás: {0} · {1}</value>
   </data>
   <data name="Editor_ChooseBoardingFirst" xml:space="preserve">
     <value>Először válassz felszállási megállót.</value>
@@ -583,7 +583,7 @@
     <value>Törlés</value>
   </data>
   <data name="Alerts_Daily" xml:space="preserve">
-    <value>{0} · {1} értesítés</value>
+    <value>{0} · {1}</value>
   </data>
   <data name="Alerts_MinTo" xml:space="preserve">
     <value>{0} perc: {1}</value>
@@ -712,7 +712,7 @@
     <value>Az élő helyzet nem érhető el</value>
   </data>
   <data name="Commute_StopsUntil" xml:space="preserve">
-    <value>{0} megálló a következőig: {1}</value>
+    <value>{0} a következőig: {1}</value>
   </data>
   <data name="Commute_Updating" xml:space="preserve">
     <value>Frissítés…</value>
@@ -751,7 +751,7 @@
     <value>Járat: {0} → {1}</value>
   </data>
   <data name="Commute_StopsRemaining" xml:space="preserve">
-    <value>{0} megálló van hátra</value>
+    <value>{0}</value>
   </data>
   <data name="Commute_StopsTo" xml:space="preserve">
     <value>{0} megálló ide: {1}</value>
@@ -796,10 +796,10 @@
     <value>{0} járat → {1}</value>
   </data>
   <data name="Notify_OnboardText" xml:space="preserve">
-    <value>{0} megálló hátra · {1} perc</value>
+    <value>{0} · {1} perc</value>
   </data>
   <data name="Notify_OnboardTextNoEta" xml:space="preserve">
-    <value>{0} megálló hátra</value>
+    <value>{0}</value>
   </data>
   <data name="Notify_WaitingText" xml:space="preserve">
     <value>~{0} perc gyalog ({1} m) · Busz {2} perc múlva</value>
@@ -814,7 +814,7 @@
     <value>Busz keresése…</value>
   </data>
   <data name="Notify_DestinationSoonTitle" xml:space="preserve">
-    <value>{0} megálló ide: {1}</value>
+    <value>{0} ide: {1}</value>
   </data>
   <data name="Notify_GetReady" xml:space="preserve">
     <value>Készülj a leszállásra.</value>
@@ -857,5 +857,101 @@
   </data>
   <data name="Alert_Continues" xml:space="preserve">
     <value>A buszod az érkezés után innen indul: {0}.</value>
+  </data>
+  <data name="Noun_ScheduledTrip_One" xml:space="preserve">
+    <value>menetrend szerinti járat</value>
+  </data>
+  <data name="Noun_Alert_Many" xml:space="preserve">
+    <value>értesítés</value>
+  </data>
+  <data name="Noun_WatchScheduleReAligned_One" xml:space="preserve">
+    <value>figyelési menetrend újraigazítva</value>
+  </data>
+  <data name="Noun_Vehicle_One" xml:space="preserve">
+    <value>busz</value>
+  </data>
+  <data name="Noun_WarningStop_One" xml:space="preserve">
+    <value>figyelmeztető megálló</value>
+  </data>
+  <data name="Noun_StopAway_Many" xml:space="preserve">
+    <value>megállóra</value>
+  </data>
+  <data name="Noun_Alert_One" xml:space="preserve">
+    <value>értesítés</value>
+  </data>
+  <data name="Noun_Trip_One" xml:space="preserve">
+    <value>járat</value>
+  </data>
+  <data name="Noun_Minute_One" xml:space="preserve">
+    <value>perc</value>
+  </data>
+  <data name="Noun_Minute_Many" xml:space="preserve">
+    <value>perc</value>
+  </data>
+  <data name="Noun_WatchSchedule_One" xml:space="preserve">
+    <value>figyelési menetrend</value>
+  </data>
+  <data name="Noun_StopRemaining_One" xml:space="preserve">
+    <value>megálló hátra</value>
+  </data>
+  <data name="Noun_WatchSchedule_Many" xml:space="preserve">
+    <value>figyelési menetrend</value>
+  </data>
+  <data name="Noun_StopRemaining_Many" xml:space="preserve">
+    <value>megálló hátra</value>
+  </data>
+  <data name="Noun_WatchScheduleReAligned_Many" xml:space="preserve">
+    <value>figyelési menetrend újraigazítva</value>
+  </data>
+  <data name="Noun_Second_One" xml:space="preserve">
+    <value>másodperc</value>
+  </data>
+  <data name="Noun_WarningStop_Many" xml:space="preserve">
+    <value>figyelmeztető megálló</value>
+  </data>
+  <data name="Noun_CachedVehicle_One" xml:space="preserve">
+    <value>gyorsítótárazott busz</value>
+  </data>
+  <data name="Noun_StopAway_One" xml:space="preserve">
+    <value>megállóra</value>
+  </data>
+  <data name="Noun_CachedVehicle_Many" xml:space="preserve">
+    <value>gyorsítótárazott busz</value>
+  </data>
+  <data name="Noun_TapRemaining_One" xml:space="preserve">
+    <value>koppintás</value>
+  </data>
+  <data name="Noun_VehicleSeen_One" xml:space="preserve">
+    <value>busz látható</value>
+  </data>
+  <data name="Noun_Line_Many" xml:space="preserve">
+    <value>járat</value>
+  </data>
+  <data name="Noun_Trip_Many" xml:space="preserve">
+    <value>járat</value>
+  </data>
+  <data name="Noun_Vehicle_Many" xml:space="preserve">
+    <value>busz</value>
+  </data>
+  <data name="Noun_ScheduledTrip_Many" xml:space="preserve">
+    <value>menetrend szerinti járat</value>
+  </data>
+  <data name="Noun_TapRemaining_Many" xml:space="preserve">
+    <value>koppintás</value>
+  </data>
+  <data name="Noun_Line_One" xml:space="preserve">
+    <value>járat</value>
+  </data>
+  <data name="Noun_VehicleSeen_Many" xml:space="preserve">
+    <value>busz látható</value>
+  </data>
+  <data name="Noun_Stop_One" xml:space="preserve">
+    <value>megálló</value>
+  </data>
+  <data name="Noun_Second_Many" xml:space="preserve">
+    <value>másodperc</value>
+  </data>
+  <data name="Noun_Stop_Many" xml:space="preserve">
+    <value>megálló</value>
   </data>
 </root>

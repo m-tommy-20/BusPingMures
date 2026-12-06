@@ -137,7 +137,9 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     public string PollSecondsText => Loc.F("Settings_PollEvery", PollSeconds);
 
-    public string DefaultLeadText => Loc.F("Settings_DefaultWarning", DefaultLeadMinutes);
+    public string DefaultLeadText => Loc.F(
+        "Settings_DefaultWarning",
+        Loc.Count(DefaultLeadMinutes, "Noun_Minute_One", "Noun_Minute_Many"));
 
     partial void OnPollSecondsChanged(int value) => OnPropertyChanged(nameof(PollSecondsText));
 
@@ -260,7 +262,9 @@ public sealed partial class SettingsViewModel : BaseViewModel
 
     private void ShowCountdownHint(int remaining)
     {
-        DevTapHint = Loc.F("Settings_DevTapsRemaining", remaining);
+        DevTapHint = Loc.F(
+            "Settings_DevTapsRemaining",
+            Loc.Count(remaining, "Noun_TapRemaining_One", "Noun_TapRemaining_Many"));
         ShowDevHint = true;
 
         var version = ++_hintVersion;
@@ -352,8 +356,16 @@ public sealed partial class SettingsViewModel : BaseViewModel
         {
             var data = await _gtfs.LoadAsync(forceRefresh: true);
             var snapped = await _scheduleSync.SnapToCurrentScheduleAsync();
-            ScheduleStatus = Loc.F("Settings_ScheduleUpdated", data.Routes.Count, data.Stops.Count) +
-                             (snapped > 0 ? " · " + Loc.F("Settings_ScheduleReAligned", snapped) : string.Empty);
+            ScheduleStatus =
+                Loc.F(
+                    "Settings_ScheduleUpdated",
+                    Loc.Count(data.Routes.Count, "Noun_Line_One", "Noun_Line_Many"),
+                    Loc.Count(data.Stops.Count, "Noun_Stop_One", "Noun_Stop_Many")) +
+                (snapped > 0
+                    ? " · " + Loc.F(
+                        "Settings_ScheduleReAligned",
+                        Loc.Count(snapped, "Noun_WatchScheduleReAligned_One", "Noun_WatchScheduleReAligned_Many"))
+                    : string.Empty);
             HasError = false;
         }
         catch (Exception ex)

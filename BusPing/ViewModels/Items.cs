@@ -71,10 +71,13 @@ public sealed class RouteItemViewModel : LocalizedObservableObject
 
     public string Title => Route.ShortName;
     public string Subtitle => string.IsNullOrWhiteSpace(Route.LongName)
-        ? Loc.F("Routes_Trips", TripCount)
+        ? Loc.Count(TripCount, "Noun_Trip_One", "Noun_Trip_Many")
         : Route.LongName;
 
-    public string Detail => Loc.F("Routes_Detail", TripCount, StopCount);
+    public string Detail => Loc.F(
+        "Routes_Detail",
+        Loc.Count(TripCount, "Noun_ScheduledTrip_One", "Noun_ScheduledTrip_Many"),
+        Loc.Count(StopCount, "Noun_Stop_One", "Noun_Stop_Many"));
 
     protected override void RefreshLocalizedText()
     {
@@ -256,7 +259,9 @@ public sealed class DashboardWatchCard
         {
             case WatchEvaluationState.OnTrip:
                 StatusTitle = Loc.F(
-                    "Watch_StopsAway", evaluation!.VehicleId!, evaluation.StopsAway ?? 0);
+                    "Watch_StopsAway",
+                    evaluation!.VehicleId!,
+                    Loc.Count(evaluation.StopsAway ?? 0, "Noun_StopAway_One", "Noun_StopAway_Many"));
                 var match = showTechnical
                     ? " · " + Loc.T(evaluation.IsExactTrip ? "Watch_GtfsConfirmed" : "Watch_DirectionDetected")
                     : string.Empty;

@@ -875,7 +875,10 @@ public sealed partial class WatchEditorViewModel : BaseViewModel, IQueryAttribut
         if (boarding is not null)
         {
             var count = Stops.Count(s => s.IsAlert);
-            SelectionSummary = Loc.F("Editor_BoardingSummary", boarding.Name, count);
+            SelectionSummary = Loc.F(
+                "Editor_BoardingSummary",
+                boarding.Name,
+                Loc.Count(count, "Noun_WarningStop_One", "Noun_WarningStop_Many"));
         }
     }
 

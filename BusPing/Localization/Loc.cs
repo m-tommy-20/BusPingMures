@@ -65,6 +65,26 @@ public static class Loc
     public static string F(string key, params object[] args) =>
         string.Format(_culture, T(key), args);
 
+    /// <summary>
+    /// Formats "1 trip" / "2 trips" / Romanian "20 de curse". The noun phrase
+    /// carries its own gender/number, so callers only pass the two resource
+    /// keys that describe the singular and plural noun.
+    /// </summary>
+    public static string Count(int count, string singularKey, string pluralKey)
+    {
+        var noun = T(count == 1 ? singularKey : pluralKey);
+
+        // Romanian inserts "de" for 20 and above, except 101-119, 201-219, ...
+        if (_language == "ro" &&
+            count >= 20 &&
+            (count % 100 == 0 || count % 100 >= 20))
+        {
+            return $"{count} de {noun}";
+        }
+
+        return $"{count} {noun}";
+    }
+
     public static string DisplayName(string code) => code switch
     {
         "en" => "English",
